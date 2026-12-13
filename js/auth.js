@@ -181,7 +181,7 @@ window.Auth = (function () {
     // ver el comentario en progress.js sobre por qué esto hace falta).
     if (window.Progress) {
       window.Progress.setUser(result.user);
-      if (result.user) { await window.Progress.syncFromRemote(); }
+      if (result.user) { Promise.resolve(window.Progress.syncFromRemote()).catch(() => {}); }
     }
     if (window.Vokabelheft && window.Vokabelheft.setUser) {
       window.Vokabelheft.setUser(result.user);

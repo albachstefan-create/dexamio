@@ -73,7 +73,7 @@ window.Hub = (function () {
 
     const clickable = state === 'done' || state === 'open';
     const tag = clickable ? 'a' : 'div';
-    const href = clickable ? ` href="uebung.html?id=${ex.id}"` : '';
+    const href = clickable ? ` href="uebung.html?id=${encodeURIComponent(ex.id)}&exam=${encodeURIComponent(ex.exam)}&module=${encodeURIComponent(ex.module)}"` : '';
     const side = idx % 2 === 0 ? 'left' : 'right';
 
     return `

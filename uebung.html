@@ -44,16 +44,6 @@
   <script src="js/data-lite-manifest.js"></script>
   <script src="js/data-index.js"></script>
   <script src="js/data-loader.js"></script>
-  <script src="js/data/i18n-telc-a2fixes.js"></script>
-  <script src="js/data/i18n-dtz-a2fixes.js"></script>
-  <script src="js/data/i18n-dtz-glossar.js"></script>
-  <script src="js/data/i18n-dtoe-glossar.js"></script>
-  <script src="js/data/i18n-oif-a2fixes.js"></script>
-  <script src="js/data/i18n-oif-glossar.js"></script>
-  <script src="js/data/oesd-glossar-i18n.js"></script>
-  <script src="js/data/i18n-oesd-a2fixes.js"></script>
-  <script src="js/data/i18n-fide-b1.js"></script>
-  <script src="js/data/i18n-fide-a2fixes.js"></script>
   <script src="js/exam-brand.js?v=20261207-1"></script>
   <script src="js/review-core.js"></script>
   <script src="js/progress.js?v=20261127-1"></script>
@@ -81,19 +71,23 @@
   <script>
     /* Schlanke Übungsseite: nur die Daten der Prüfung laden, zu der die ID gehört (Index: js/data-index.js). */
     (function () {
-      var id = new URLSearchParams(location.search).get('id'), exam = null, idx = window.DATA_INDEX || {};
-      if (id) for (var k in idx) { if (('|' + idx[k] + '|').indexOf('|' + id + '|') >= 0) { exam = k; break; } }
+      var qs = new URLSearchParams(location.search);
+      var id = qs.get('id'), exam = qs.get('exam'), mod = qs.get('module'), idx = window.DATA_INDEX || {};
+      if (!exam && id) for (var k in idx) { if (('|' + idx[k] + '|').indexOf('|' + id + '|') >= 0) { exam = k; break; } }
       var order = exam ? [exam] : ['ondaf'].concat(Object.keys(window.DATA_FILES));      // unbekannte ID: alles laden (wie test.html; exercises.js setzt window.EXERCISES und muss zuerst kommen)
-      var rest = ["js/player.js","js/reading-assist.js","js/explain-assist.js"];
+      var i18nAll = ["js/data/i18n-telc-a2fixes.js","js/data/i18n-dtz-a2fixes.js","js/data/i18n-dtz-glossar.js","js/data/i18n-dtoe-glossar.js","js/data/i18n-oif-a2fixes.js","js/data/i18n-oif-glossar.js","js/data/oesd-glossar-i18n.js","js/data/i18n-oesd-a2fixes.js","js/data/i18n-fide-b1.js","js/data/i18n-fide-a2fixes.js"];
+      var i18nNeed = exam ? i18nAll.filter(function (p) { return p.indexOf(exam) !== -1; }) : i18nAll;
+      var rest = ["js/player.js","js/reading-assist.js","js/explain-assist.js"].concat(i18nNeed);
       var pending = 2;
       function doneOne() { if (--pending === 0) Player.mount(document.getElementById('mount')); }
       function loadScript(src, cb) { var s = document.createElement('script'); s.src = src; s.async = false; s.onload = s.onerror = cb; document.body.appendChild(s); }
       function par(list, done) { if (!list.length) { done(); return; } var left = list.length; list.forEach(function (src) { loadScript(src, function () { if (--left === 0) done(); }); }); }
       par(rest, doneOne);
+      var dlOpts = exam ? (mod ? { modules: [mod] } : { id: id }) : undefined;
       (function step(i) {
         if (i >= order.length) { doneOne(); return; }
         if (order[i] === 'ondaf') { loadScript('js/data/exercises.js', function () { step(i + 1); }); return; }
-        DataLoader.load(order[i], function () { step(i + 1); }, exam ? { id: id } : undefined);
+        DataLoader.load(order[i], function () { step(i + 1); }, dlOpts);
       })(0);
     })();
   </script>
