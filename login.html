@@ -34,9 +34,10 @@
         <label for="email" data-i18n="login.emaillabel">Tu email</label>
         <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" data-i18n-placeholder="login.email.ph" autocomplete="email" required>
         <label for="password" id="passwordLabel" style="margin-top:8px;">Passwort</label>
-        <input type="password" id="password" name="password" placeholder="Mind. 6 Zeichen" autocomplete="current-password" minlength="6" required>
+        <input type="password" id="password" name="password" placeholder="Mind. 6 Zeichen" autocomplete="current-password" minlength="6" required style="width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--border);border-radius:var(--radius-input,10px);color:var(--ink);background:var(--surface);margin-bottom:12px;">
         <button type="submit" id="authSubmitBtn" class="btn-check auth-btn">Konto erstellen</button>
         <button type="button" id="magicLinkBtn" class="btn-reset" style="margin-top:8px;width:100%;font-size:13px;">Oder Einmal-Link per E-Mail senden</button>
+        <button type="button" id="quickTestBtn" class="btn-reset" style="margin-top:8px;width:100%;font-size:13px;font-weight:700;border-style:dashed;">⚡ 1-Klick Test-Zugang (15 Übungen/Tag)</button>
       </form>
 
       <div class="auth-divider"><span data-i18n="login.or">o</span></div>
@@ -139,6 +140,16 @@
         if (r.demo) { window.location.href = 'cuenta.html'; return; }
         if (r.ok) show(I18n.t('login.ok.sent'), 'ok');
         else show((r.error && r.error.message) || I18n.t('login.err.sendfail'), 'err');
+      });
+
+      document.getElementById('quickTestBtn').addEventListener('click', async () => {
+        const testEmail = 'tester@dexamio.app', testPw = 'DexamioTest2026!';
+        let r = await Auth.loginPassword(testEmail, testPw);
+        if (!r.ok && !r.demo) {
+          r = await Auth.signupPassword(testEmail, testPw);
+        }
+        if (r.demo || r.session || r.ok) { window.location.href = 'cuenta.html'; return; }
+        show((r.error && r.error.message) || I18n.t('login.err.sendfail'), 'err');
       });
 
       document.getElementById('googleBtn').addEventListener('click', () => {
