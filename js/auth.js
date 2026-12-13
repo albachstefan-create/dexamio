@@ -213,6 +213,13 @@ window.Auth = (function () {
     return { ok: !error, session: !!(data && data.session), user: data && data.user, error };
   }
 
+  async function resetPassword(email) {
+    if (CFG.DEMO_MODE) return { ok: true, demo: true };
+    const redirect = new URL('cuenta.html', window.location.href).href;
+    const { error } = await getClient().auth.resetPasswordForEmail(email, { redirectTo: redirect });
+    return { ok: !error, error };
+  }
+
   async function loginGoogle() {
     if (CFG.DEMO_MODE) { demo.login('demo.google@ejemplo.com'); window.location.href = 'cuenta.html'; return; }
     const redirect = new URL('cuenta.html', window.location.href).href;
@@ -294,5 +301,5 @@ window.Auth = (function () {
     return hh > 0 ? `${hh} h ${mm} min` : `${mm} min`;
   }
 
-  return { init, loginEmail, loginPassword, signupPassword, loginGoogle, logout, getAccess, getEntitlements, canAccessTest, renderHeader, formatHoursLeft, demo, getClient, redeemCode, getGrants };
+  return { init, loginEmail, loginPassword, signupPassword, resetPassword, loginGoogle, logout, getAccess, getEntitlements, canAccessTest, renderHeader, formatHoursLeft, demo, getClient, redeemCode, getGrants };
 })();
