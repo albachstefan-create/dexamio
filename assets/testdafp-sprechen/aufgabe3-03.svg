@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="Grafik zum Thema Energie und Umwelt">
+<rect width="720" height="340" fill="#f8fafc"/>
+<g transform="translate(0,0)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Anteile an der Stromerzeugung in Deutschland, 2022</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Anteil in Prozent</text>
+<path d="M190.0,199.0 L190.0,99.0 A100,100 0 0 1 290.0,199.0 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="233.8" y="159.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">25 %</text>
+<path d="M190.0,199.0 L290.0,199.0 A100,100 0 0 1 153.2,292.0 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+<text x="224.8" y="254.3" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">31 %</text>
+<path d="M190.0,199.0 L153.2,292.0 A100,100 0 0 1 99.5,241.6 Z" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+<text x="147.6" y="248.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">12 %</text>
+<path d="M190.0,199.0 L99.5,241.6 A100,100 0 0 1 93.1,174.1 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+<text x="128.3" y="208.8" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">11 %</text>
+<path d="M190.0,199.0 L93.1,174.1 A100,100 0 0 1 121.5,126.1 Z" fill="#8b5cf6" stroke="#ffffff" stroke-width="2"/>
+<text x="136.6" y="171.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">9 %</text>
+<path d="M190.0,199.0 L121.5,126.1 A100,100 0 0 1 190.0,99.0 Z" fill="#06b6d4" stroke="#ffffff" stroke-width="2"/>
+<text x="167.2" y="145.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">12 %</text>
+<rect x="360" y="83.0" width="14" height="14" rx="2" fill="#2563eb"/>
+<text x="382" y="94.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Windkraft – 25 %</text>
+<rect x="360" y="109.0" width="14" height="14" rx="2" fill="#f59e0b"/>
+<text x="382" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Kohle – 31 %</text>
+<rect x="360" y="135.0" width="14" height="14" rx="2" fill="#10b981"/>
+<text x="382" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Erdgas – 12 %</text>
+<rect x="360" y="161.0" width="14" height="14" rx="2" fill="#ef4444"/>
+<text x="382" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Sonne – 11 %</text>
+<rect x="360" y="187.0" width="14" height="14" rx="2" fill="#8b5cf6"/>
+<text x="382" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Biomasse – 9 %</text>
+<rect x="360" y="213.0" width="14" height="14" rx="2" fill="#06b6d4"/>
+<text x="382" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Sonstige – 12 %</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Statistik (erfundene Daten)</text>
+</g>
+</svg>

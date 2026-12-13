@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+  <meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejercicios por nivel — Dexamio</title>
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261209-4">
+</head>
+<body>
+  <a href="#hubMount" class="skip-link">Zum Inhalt springen</a>
+
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hub-head">
+    <div class="eyebrow" id="pgEyebrow"></div>
+    <h1 id="pgTitle"></h1>
+    <p id="pgLead"></p>
+    <div class="level-pill-row" id="pgPills"></div>
+  </div>
+  <div id="partNav"></div>
+  <div id="hubMount" class="hub-mount"><div class="lvl-empty" data-i18n="lvl.loading">Cargando ejercicios…</div></div>
+
+  <footer class="site-footer"><span data-i18n="site.footer">Proyecto en construcción · hecho a mano por un profesor de alemán, con ayuda de código.</span> · <a href="glossary.html" data-i18n="nav.glossary">Glosario</a></footer>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261207-1"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data/exams.js"></script>
+  <script src="js/data-manifest.js"></script>
+  <script src="js/data-lite-manifest.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/exam-brand.js?v=20261207-1"></script>
+  <script src="js/review-core.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/exam-mode.js"></script>
+  <script src="js/hub.js?v=20261209-3"></script>
+  <script>
+  (async () => {
+    const C = window.LEVELS_CONFIG;
+    const Q = new URLSearchParams(location.search);
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const T = (k, v) => v ? I18n.tf(k, v) : I18n.t(k);
+    const examInfo = id => (window.EXAMS || []).find(e => e.id === id);
+    const modIcon = id => {
+      const base = String(id || '').toLowerCase().split('-')[0];
+      let file = 'stempi.svg';
+      if (base === 'lesen') file = 'stempi-reader.svg';
+      else if (base === 'hoeren') file = 'stempi-listener.svg';
+      else if (base === 'schreiben' || base === 'ctest') file = 'stempi-writer.svg';
+      else if (base === 'sprechen') file = 'stempi-speaker.svg';
+      else if (base === 'sprachbausteine') file = 'stempi-puzzle.svg';
+      else if (base === 'wortschatz' || base === 'grammatik') file = 'stempi-grammar.svg';
+      else if (id === 'werte') file = 'stempi-puzzle.svg';
+      return '<img src="assets/' + file + '" class="mod-stempi-icon" alt="' + esc(base) + '" width="38" height="44">';
+    };
+    const svg = inner => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+    const PART_THEMES = [
+      { c: '#059669', bg: '#ecfdf5', border: '#a7f3d0', badgeBg: '#d1fae5', badgeC: '#065f46' },
+      { c: '#d97706', bg: '#fffbeb', border: '#fde68a', badgeBg: '#fef3c7', badgeC: '#92400e' },
+      { c: '#2563eb', bg: '#eff6ff', border: '#bfdbfe', badgeBg: '#dbeafe', badgeC: '#1e40af' },
+      { c: '#7c3aed', bg: '#faf5ff', border: '#e9d5ff', badgeBg: '#ede9fe', badgeC: '#5b21b6' },
+      { c: '#e11d48', bg: '#fff1f2', border: '#fecdd3', badgeBg: '#ffe4e6', badgeC: '#9f1239' }
+    ];
+    function levelPills(activeLevel, mk) {
+      // pills para saltar de un nivel a otro; mk(level) -> href o null
+      return C.levels.map(l => { const h = mk(l); if (!h) return ''; return '<a href="' + h + '" class="level-pill' + (l === activeLevel ? ' is-current' : '') + '"' + (l === activeLevel ? ' aria-current="page" style="border-color:var(--accent);color:var(--accent);font-weight:700"' : '') + '>' + l + '</a>'; }).join('');
+    }
+
+    const CFG = window.APP_CONFIG;
+    const exam = Q.get('exam'), module_ = Q.get('module');
+    const level = C.levels.indexOf(Q.get('level')) >= 0 ? Q.get('level') : 'A1';
+    const info = examInfo(exam);
+    const modDef = info && (info.modules || []).find(m => m.id === module_);
+    const isGeneral = exam === C.generalExam;   // contenido por nivel (Grammatik): Nivel → Allgemein
+    const valid = !!(modDef && (isGeneral ? (C.general[level] || []).indexOf(module_) >= 0 : (C.label[exam] && (C.menu[level] || []).indexOf(exam) >= 0)));
+    let state = null, access = { status: 'anon', hoursLeft: 0 }, dataReady = !valid;
+    const tryDraw = () => { if (state && dataReady) draw(); };
+    if (valid) { DataLoader.load(exam, () => { dataReady = true; tryDraw(); }, { modules: [module_] }); }
+    state = await Auth.init(); Auth.renderHeader(state);
+    access = Auth.getAccess(state.user, state.profile);
+
+    function draw() {
+      const label = isGeneral ? T('lvl.general') : (valid ? C.label[exam] : (exam || ''));
+      const modName = valid ? (C.modules[module_] || modDef.name) : (module_ || '');
+      document.title = label + ' ' + level + ' · ' + modName + ' — Dexamio';
+      document.getElementById('pgEyebrow').textContent = (label + ' · ' + level + ' · ' + modName).toUpperCase();
+      document.getElementById('pgTitle').textContent = label + ' ' + level + ' · ' + modName;
+      const back = (valid && !isGeneral) ? '<a href="pruefung.html?exam=' + exam + '&level=' + level + '" class="level-pill">' + esc(T('lvl.back.exam', { exam: label, l: level })) + '</a>' : '<a href="nivel.html?level=' + level + '" class="level-pill">' + esc(T('lvl.back.level', { l: level })) + '</a>';
+      if (!valid) { document.getElementById('pgLead').textContent = ''; document.getElementById('pgPills').innerHTML = back; document.getElementById('hubMount').innerHTML = '<div class="lvl-empty">' + esc(T('lvl.empty')) + '</div>'; return; }
+      const mnoteRaw = C.moduleNotes[exam + '|' + level + '|' + module_];
+      const mnote = (mnoteRaw && typeof mnoteRaw === 'object') ? (mnoteRaw[I18n.getLang()] || mnoteRaw.es) : mnoteRaw;
+      document.getElementById('pgLead').innerHTML = esc(T('mod.' + module_ + '.d')) + (mnote ? '<div class="note-more" hidden>' + mnote + '</div><button type="button" class="note-toggle" aria-expanded="false">' + esc(T('part.details')) + ' ▾</button>' : '');
+      (function () { const lead = document.getElementById('pgLead'), tg = lead.querySelector('.note-toggle'), box = lead.querySelector('.note-more');
+        if (tg) tg.addEventListener('click', () => { const open = box.hidden; box.hidden = !open; tg.setAttribute('aria-expanded', open ? 'true' : 'false'); tg.textContent = esc(T(open ? 'part.details.hide' : 'part.details')) + (open ? ' ▴' : ' ▾'); }); })();
+      const list = (window.EXERCISES || []).filter(e => e.exam === exam && e.level === level && e.module === module_);
+      const groups = []; list.forEach(e => { if (e.group && groups.indexOf(e.group) < 0) groups.push(e.group); });
+      const pills = '';
+      const host = document.getElementById('partNav');
+      if (host) host.innerHTML = '';
+      document.getElementById('pgPills').innerHTML = back + (window.ExamMode ? ExamMode.bannerHtml(exam, level, module_) : '') + pills;
+      if (!list.length) { document.getElementById('hubMount').innerHTML = '<div class="lvl-empty">' + esc(T('lvl.empty')) + '</div>'; return; }
+      Hub.render(document.getElementById('hubMount'), exam, access, CFG, module_, level);
+    }
+    tryDraw();
+    document.addEventListener('i18n:applied', () => { if (!valid || window.EXERCISES) { const hm = document.getElementById('hubMount'); draw(); } });
+  })();
+  </script>
+</body>
+</html>

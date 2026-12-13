@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 688" role="img" aria-label="Zwei Grafiken zum Thema Fleischkonsum und Ernährung">
+<rect width="720" height="688" fill="#f8fafc"/>
+<g transform="translate(0,0)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 1</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Fleischverbrauch pro Kopf in Deutschland, 1990–2020</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Kilogramm pro Person und Jahr</text>
+<line x1="70" y1="282.0" x2="692" y2="282.0" stroke="#e2e8f0"/>
+<text x="64" y="286.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">0</text>
+<line x1="70" y1="234.5" x2="692" y2="234.5" stroke="#e2e8f0"/>
+<text x="64" y="238.5" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">20</text>
+<line x1="70" y1="187.0" x2="692" y2="187.0" stroke="#e2e8f0"/>
+<text x="64" y="191.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">40</text>
+<line x1="70" y1="139.5" x2="692" y2="139.5" stroke="#e2e8f0"/>
+<text x="64" y="143.5" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">60</text>
+<line x1="70" y1="92.0" x2="692" y2="92.0" stroke="#e2e8f0"/>
+<text x="64" y="96.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">80</text>
+<rect x="120.8" y="130.0" width="54.0" height="152.0" rx="3" fill="#2563eb"/>
+<text x="147.8" y="125.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">64</text>
+<text x="147.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">1990</text>
+<rect x="276.2" y="139.5" width="54.0" height="142.5" rx="3" fill="#2563eb"/>
+<text x="303.2" y="134.5" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">60</text>
+<text x="303.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2000</text>
+<rect x="431.8" y="139.5" width="54.0" height="142.5" rx="3" fill="#2563eb"/>
+<text x="458.8" y="134.5" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">60</text>
+<text x="458.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2010</text>
+<rect x="587.2" y="158.5" width="54.0" height="123.5" rx="3" fill="#2563eb"/>
+<text x="614.2" y="153.5" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">52</text>
+<text x="614.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2020</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Ernährungsstatistik (erfundene Daten)</text>
+</g>
+<g transform="translate(0,340)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 2</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Wichtigster Grund, weniger Fleisch zu essen, 2020</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Anteil der Befragten in Prozent</text>
+<text x="182" y="110.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" fill="#334155">Tierschutz</text>
+<rect x="190" y="92.0" width="454.3" height="28.4" rx="3" fill="#2563eb"/>
+<text x="650.3" y="110.2" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0f172a">29</text>
+<text x="182" y="154.6" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" fill="#334155">Gesundheit</text>
+<rect x="190" y="136.4" width="438.7" height="28.4" rx="3" fill="#2563eb"/>
+<text x="634.7" y="154.6" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0f172a">28</text>
+<text x="182" y="199.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" fill="#334155">Klimaschutz</text>
+<rect x="190" y="180.8" width="376.0" height="28.4" rx="3" fill="#2563eb"/>
+<text x="572.0" y="199.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0f172a">24</text>
+<text x="182" y="243.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" fill="#334155">Preis</text>
+<rect x="190" y="225.2" width="172.3" height="28.4" rx="3" fill="#2563eb"/>
+<text x="368.3" y="243.4" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0f172a">11</text>
+<text x="182" y="287.8" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end" fill="#334155">Geschmack</text>
+<rect x="190" y="269.6" width="125.3" height="28.4" rx="3" fill="#2563eb"/>
+<text x="321.3" y="287.8" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#0f172a">8</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Verbraucherbefragung (erfundene Daten)</text>
+</g>
+</svg>

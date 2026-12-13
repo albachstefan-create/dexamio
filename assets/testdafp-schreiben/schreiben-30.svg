@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 688" role="img" aria-label="Zwei Grafiken zum Thema Gemeinschaftsgärten in der Stadt">
+<rect width="720" height="688" fill="#f8fafc"/>
+<g transform="translate(0,0)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 1</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Gemeinschaftsgärten in einer Großstadt, 2010–2022</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Anzahl der Gärten</text>
+<line x1="70" y1="282.0" x2="692" y2="282.0" stroke="#e2e8f0"/>
+<text x="64" y="286.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">0</text>
+<line x1="70" y1="244.0" x2="692" y2="244.0" stroke="#e2e8f0"/>
+<text x="64" y="248.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">20</text>
+<line x1="70" y1="206.0" x2="692" y2="206.0" stroke="#e2e8f0"/>
+<text x="64" y="210.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">40</text>
+<line x1="70" y1="168.0" x2="692" y2="168.0" stroke="#e2e8f0"/>
+<text x="64" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">60</text>
+<line x1="70" y1="130.0" x2="692" y2="130.0" stroke="#e2e8f0"/>
+<text x="64" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">80</text>
+<line x1="70" y1="92.0" x2="692" y2="92.0" stroke="#e2e8f0"/>
+<text x="64" y="96.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">100</text>
+<rect x="120.8" y="255.4" width="54.0" height="26.6" rx="3" fill="#2563eb"/>
+<text x="147.8" y="250.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">14</text>
+<text x="147.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2010</text>
+<rect x="276.2" y="223.1" width="54.0" height="58.9" rx="3" fill="#2563eb"/>
+<text x="303.2" y="218.1" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">31</text>
+<text x="303.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2014</text>
+<rect x="431.8" y="171.8" width="54.0" height="110.2" rx="3" fill="#2563eb"/>
+<text x="458.8" y="166.8" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">58</text>
+<text x="458.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2018</text>
+<rect x="587.2" y="99.6" width="54.0" height="182.4" rx="3" fill="#2563eb"/>
+<text x="614.2" y="94.6" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">96</text>
+<text x="614.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2022</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Stadtverwaltung (erfundene Daten)</text>
+</g>
+<g transform="translate(0,340)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 2</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Warum Menschen in Gemeinschaftsgärten mitmachen, 2022</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Anteil der Mitglieder in Prozent</text>
+<path d="M190.0,199.0 L190.0,99.0 A100,100 0 0 1 288.2,217.7 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="237.8" y="163.5" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">28 %</text>
+<path d="M190.0,199.0 L288.2,217.7 A100,100 0 0 1 136.4,283.4 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+<text x="214.6" y="259.9" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">31 %</text>
+<path d="M190.0,199.0 L136.4,283.4 A100,100 0 0 1 97.0,162.2 Z" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+<text x="131.0" y="222.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">22 %</text>
+<path d="M190.0,199.0 L97.0,162.2 A100,100 0 0 1 159.1,103.9 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+<text x="147.6" y="157.8" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">14 %</text>
+<path d="M190.0,199.0 L159.1,103.9 A100,100 0 0 1 190.0,99.0 Z" fill="#8b5cf6" stroke="#ffffff" stroke-width="2"/>
+<rect x="360" y="83.0" width="14" height="14" rx="2" fill="#2563eb"/>
+<text x="382" y="94.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Frisches Gemüse – 28 %</text>
+<rect x="360" y="109.0" width="14" height="14" rx="2" fill="#f59e0b"/>
+<text x="382" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Gemeinschaft – 31 %</text>
+<rect x="360" y="135.0" width="14" height="14" rx="2" fill="#10b981"/>
+<text x="382" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Naturnähe – 22 %</text>
+<rect x="360" y="161.0" width="14" height="14" rx="2" fill="#ef4444"/>
+<text x="382" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Umweltschutz – 14 %</text>
+<rect x="360" y="187.0" width="14" height="14" rx="2" fill="#8b5cf6"/>
+<text x="382" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Sonstiges – 5 %</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Mitgliederbefragung (erfundene Daten)</text>
+</g>
+</svg>

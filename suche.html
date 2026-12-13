@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Themensuche — Dexamio</title>
+  <meta name="description" content="Finde passende Deutsch-Übungen nach Thema, Niveau (A1–C1), Prüfung und Fertigkeit in Sekunden.">
+  <link rel="stylesheet" href="assets/fonts/inter.css">
+  <link rel="stylesheet" href="css/style.css?v=20261206-1">
+  <style>
+    .search-page { max-width: 980px; margin: 28px auto 64px; padding: 0 18px; }
+    .search-hero {
+      background: var(--surface, #fff); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow, 0 4px 18px rgba(15,23,42,.05));
+    }
+    .search-hero h1 { margin: 0 0 6px; font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
+    .search-hero p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+    .search-bar-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      flex: 1 1 280px; min-height: 44px; padding: 10px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface-alt, var(--surface, #f8fafc)); color: var(--ink);
+      font-size: 15px; font-family: inherit;
+    }
+    .search-input::placeholder { color: var(--muted); opacity: 1; }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .search-select {
+      min-height: 44px; padding: 8px 12px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface-alt, var(--surface, #f8fafc)); color: var(--ink);
+      font-size: 14px; font-family: inherit;
+    }
+    html[data-theme="dark"] .search-input,
+    html[data-theme="dark"] .search-select {
+      background: #0f172a; color: #f1f5f9;
+    }
+    .search-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .search-chip {
+      min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      border: 1.5px solid var(--border); background: var(--surface, #fff); color: var(--ink);
+      cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+    }
+    .search-chip:hover { border-color: var(--accent); }
+    .search-chip.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+    .search-status {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; margin: 18px 0 12px; font-size: 13.5px; color: var(--muted);
+    }
+    .search-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .search-card {
+      display: flex; flex-direction: column; gap: 8px; padding: 15px 16px; border-radius: 14px;
+      background: var(--surface, #fff); border: 1.5px solid var(--border);
+      text-decoration: none; color: var(--ink); transition: transform .12s, border-color .15s;
+    }
+    .search-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .search-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; font-weight: 700; }
+    .search-badge {
+      padding: 3px 8px; border-radius: 999px; background: rgba(37, 99, 235, 0.1); color: var(--accent);
+    }
+    .search-badge--lvl { background: rgba(16, 185, 129, 0.12); color: #047857; }
+    html.dark .search-badge--lvl { color: #34d399; }
+    .search-badge--mod { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
+    .search-card-title { font-weight: 700; font-size: 14.5px; line-height: 1.35; }
+    .search-card-id { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .search-more-wrap { text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="search-page">
+    <section class="search-hero">
+      <h1>🔍 Schnelle Themensuche</h1>
+      <p>Durchsuche alle Übungen nach Thema, Grammatikpunkt, Niveau oder Prüfung und starte direkt.</p>
+
+      <div class="search-bar-row">
+        <input id="searchInput" type="search" class="search-input" placeholder="Thema suchen (z. B. Wohnung, Arzt, Personalien, Konjunktiv, Hören…)" autocomplete="off" aria-label="Thema suchen">
+        <select id="examSelect" class="search-select" aria-label="Prüfung filtern">
+          <option value="">Alle Prüfungen</option>
+          <option value="goethe">Goethe-Zertifikat</option>
+          <option value="telc">telc Deutsch</option>
+          <option value="dtz">DTZ</option>
+          <option value="dtoe">DTÖ</option>
+          <option value="oesd">ÖSD</option>
+          <option value="oif">ÖIF</option>
+          <option value="dtb">DTB (Beruf)</option>
+          <option value="pflege">Pflege</option>
+          <option value="testdafp">TestDaF (Papier)</option>
+          <option value="testdafd">TestDaF (Digital)</option>
+          <option value="lid">Leben in Deutschland</option>
+          <option value="kde">Kanton Aargau (KDE)</option>
+          <option value="fide">fide (Schweiz)</option>
+        </select>
+      </div>
+
+      <div class="search-chips" id="topicChips" aria-label="Beliebte Themen">
+        <button type="button" class="search-chip" data-topic="Wohnung">🏠 Wohnung</button>
+        <button type="button" class="search-chip" data-topic="Arzt">🩺 Arzt &amp; Gesundheit</button>
+        <button type="button" class="search-chip" data-topic="Personalien">🪪 Personalien</button>
+        <button type="button" class="search-chip" data-topic="Arbeit">💼 Arbeit &amp; Beruf</button>
+        <button type="button" class="search-chip" data-topic="Einkaufen">🛒 Einkaufen</button>
+        <button type="button" class="search-chip" data-topic="Konjunktiv">📐 Konjunktiv</button>
+        <button type="button" class="search-chip" data-topic="Passiv">⚙️ Passiv</button>
+      </div>
+
+      <div class="search-filters" id="levelFilters" aria-label="Niveau filtern">
+        <button type="button" class="search-chip is-active" data-level="">Alle Niveaus</button>
+        <button type="button" class="search-chip" data-level="A1">A1</button>
+        <button type="button" class="search-chip" data-level="A2">A2</button>
+        <button type="button" class="search-chip" data-level="B1">B1</button>
+        <button type="button" class="search-chip" data-level="B2">B2</button>
+        <button type="button" class="search-chip" data-level="C1">C1</button>
+      </div>
+
+      <div class="search-filters" id="moduleFilters" aria-label="Fertigkeit filtern">
+        <button type="button" class="search-chip is-active" data-module="">Alle Fertigkeiten</button>
+        <button type="button" class="search-chip" data-module="lesen">Lesen</button>
+        <button type="button" class="search-chip" data-module="hoeren">Hören</button>
+        <button type="button" class="search-chip" data-module="schreiben">Schreiben</button>
+        <button type="button" class="search-chip" data-module="sprechen">Sprechen</button>
+        <button type="button" class="search-chip" data-module="wortschatz-grammatik">Wortschatz &amp; Grammatik</button>
+        <button type="button" class="search-chip" data-module="sprachbausteine">Sprachbausteine</button>
+      </div>
+    </section>
+
+    <div class="search-status">
+      <span id="searchCount">⏳ Katalog wird geladen…</span>
+      <span id="searchHint"></span>
+    </div>
+
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-more-wrap" id="searchMoreWrap" hidden>
+      <button type="button" class="btn-reset" id="showMoreBtn">Mehr Ergebnisse anzeigen</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="site.footer">Proyecto en construcción · hecho a mano por un profesor de alemán, con ayuda de código.</span> ·
+    <a href="glossary.html" data-i18n="nav.glossary">Glosario</a> ·
+    <a href="impressum.html">Impressum</a> ·
+    <a href="datenschutz.html">Datenschutz</a>
+  </footer>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/config.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data-lite-manifest.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script>
+  (function () {
+    const EXAMS = (window.DATA_LITE && window.DATA_LITE.exams) || ['goethe', 'telc', 'dtz'];
+    const EXAM_LABEL = {
+      goethe: 'Goethe', telc: 'telc', dtz: 'DTZ', dtoe: 'DTÖ', oesd: 'ÖSD', oif: 'ÖIF',
+      dtb: 'DTB', pflege: 'Pflege', testdafp: 'TestDaF P', testdafd: 'TestDaF D',
+      lid: 'LiD', kde: 'KDE', fide: 'fide'
+    };
+    const MOD_LABEL = {
+      lesen: 'Lesen', hoeren: 'Hören', 'hoeren-antworten': 'Hören',
+      schreiben: 'Schreiben', sprechen: 'Sprechen', 'sprechen-verstehen': 'Sprechen',
+      'lesen-schreiben': 'Lesen & Schreiben', 'wortschatz-grammatik': 'Wortschatz & Grammatik',
+      sprachbausteine: 'Sprachbausteine', werte: 'Werte & Orientierung'
+    };
+
+    const input = document.getElementById('searchInput');
+    const examSelect = document.getElementById('examSelect');
+    const countEl = document.getElementById('searchCount');
+    const hintEl = document.getElementById('searchHint');
+    const resultsEl = document.getElementById('searchResults');
+    const moreWrap = document.getElementById('searchMoreWrap');
+    const showMoreBtn = document.getElementById('showMoreBtn');
+
+    let activeLevel = '';
+    let activeModule = '';
+    let limit = 60;
+    let readyCount = 0;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+    function norm(s) {
+      return String(s || '').toLowerCase()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+    }
+
+    function matchesQuery(ex, tokens) {
+      if (!tokens.length) return true;
+      const hay = norm([ex.id, ex.group, ex.title, ex.module, ex.level, EXAM_LABEL[ex.exam] || ex.exam].join(' '));
+      return tokens.every(t => hay.includes(t) || String([ex.id, ex.group, ex.title].join(' ')).toLowerCase().includes(t));
+    }
+
+    function render() {
+      const all = window.EXERCISES || [];
+      const qRaw = input.value.trim().toLowerCase();
+      const tokens = qRaw ? qRaw.split(/\s+/).filter(Boolean).map(t => norm(t)) : [];
+      const examFilter = examSelect.value;
+
+      const filtered = all.filter(ex => {
+        if (!ex || !ex.id) return false;
+        if (examFilter && ex.exam !== examFilter) return false;
+        if (activeLevel && String(ex.level || '').toUpperCase() !== activeLevel) return false;
+        if (activeModule) {
+          const m = String(ex.module || '');
+          if (activeModule === 'hoeren' && !(m === 'hoeren' || m === 'hoeren-antworten')) return false;
+          else if (activeModule === 'lesen' && !(m === 'lesen' || m === 'lesen-schreiben')) return false;
+          else if (activeModule === 'schreiben' && !(m === 'schreiben' || m === 'lesen-schreiben')) return false;
+          else if (activeModule === 'sprechen' && !(m === 'sprechen' || m === 'sprechen-verstehen')) return false;
+          else if (m !== activeModule && !['hoeren','lesen','schreiben','sprechen'].includes(activeModule)) return false;
+        }
+        return matchesQuery(ex, tokens);
+      });
+
+      const shown = filtered.slice(0, limit);
+      const loadingDone = readyCount >= EXAMS.length;
+      countEl.textContent = `${filtered.length.toLocaleString('de-DE')} Übungen gefunden` +
+        (loadingDone ? ` (aus ${all.length.toLocaleString('de-DE')} total)` : ` · lade Katalog (${readyCount}/${EXAMS.length})…`);
+      hintEl.textContent = filtered.length > shown.length ? `Zeige ${shown.length} von ${filtered.length}` : '';
+
+      if (!shown.length) {
+        resultsEl.innerHTML = `<div style="grid-column:1/-1;padding:28px;text-align:center;border:1.5px dashed var(--border);border-radius:14px;color:var(--muted);">Keine passenden Übungen gefunden. Versuche einen kürzeren Suchbegriff oder setze einen Filter zurück.</div>`;
+        moreWrap.hidden = true;
+        return;
+      }
+
+      resultsEl.innerHTML = shown.map(ex => {
+        const title = ex.title || ex.group || ex.id;
+        const examTxt = EXAM_LABEL[ex.exam] || ex.exam;
+        const modTxt = MOD_LABEL[ex.module] || ex.module || '';
+        return `<a class="search-card" href="uebung.html?id=${encodeURIComponent(ex.id)}">
+          <div class="search-badges">
+            <span class="search-badge">${esc(examTxt)}</span>
+            ${ex.level ? `<span class="search-badge search-badge--lvl">${esc(ex.level)}</span>` : ''}
+            ${modTxt ? `<span class="search-badge search-badge--mod">${esc(modTxt)}</span>` : ''}
+          </div>
+          <div class="search-card-title">${esc(title)}</div>
+          <div class="search-card-id">${esc(ex.id)}</div>
+        </a>`;
+      }).join('');
+
+      moreWrap.hidden = filtered.length <= shown.length;
+    }
+
+    input.addEventListener('input', () => { limit = 60; render(); });
+    examSelect.addEventListener('change', () => { limit = 60; render(); });
+    showMoreBtn.addEventListener('click', () => { limit += 60; render(); });
+
+    document.getElementById('topicChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-topic]');
+      if (!btn) return;
+      input.value = btn.dataset.topic;
+      limit = 60;
+      render();
+    });
+
+    document.getElementById('levelFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-level]');
+      if (!btn) return;
+      activeLevel = btn.dataset.level;
+      e.currentTarget.querySelectorAll('.search-chip').forEach(b => b.classList.toggle('is-active', b === btn));
+      limit = 60;
+      render();
+    });
+
+    document.getElementById('moduleFilters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-module]');
+      if (!btn) return;
+      activeModule = btn.dataset.module;
+      e.currentTarget.querySelectorAll('.search-chip').forEach(b => b.classList.toggle('is-active', b === btn));
+      limit = 60;
+      render();
+    });
+
+    // URL-Parameter ?q=... übernehmen
+    const params = new URLSearchParams(location.search);
+    if (params.get('q')) input.value = params.get('q');
+
+    // Alle Kataloge leichtgewichtig laden
+    EXAMS.forEach(ex => {
+      DataLoader.load(ex, () => {
+        readyCount++;
+        render();
+      }, { modules: [] });
+    });
+  })();
+  </script>
+</body>
+</html>

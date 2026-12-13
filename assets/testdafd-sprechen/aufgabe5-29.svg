@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Folie: Berufswahl">
+<rect width="720" height="360" fill="#f8fafc"/>
+<rect x="8" y="8" width="704" height="344" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="8" y="8" width="704" height="6" rx="3" fill="#2563eb"/>
+<text x="40" y="32" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Folie der Präsentation</text>
+<text x="40" y="82" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#0f172a">Berufswahl</text>
+<line x1="40" y1="100" x2="680" y2="100" stroke="#e2e8f0" stroke-width="2"/>
+<circle cx="62" cy="143" r="5" fill="#2563eb"/><text x="82" y="150" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1e293b">Interessen und Stärken</text>
+<circle cx="62" cy="185" r="5" fill="#2563eb"/><text x="82" y="192" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1e293b">Informationsquellen</text>
+<circle cx="62" cy="227" r="5" fill="#2563eb"/><text x="82" y="234" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1e293b">Praktika und Probearbeiten</text>
+<circle cx="62" cy="269" r="5" fill="#2563eb"/><text x="82" y="276" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1e293b">Ausbildung oder Studium</text>
+<circle cx="62" cy="311" r="5" fill="#2563eb"/><text x="82" y="318" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1e293b">Entscheidung treffen</text>
+</svg>

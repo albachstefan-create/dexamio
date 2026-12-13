@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprachpartner-Matching — Mündliche Prüfung (Sprechen) | Dexamio</title>
+  <meta name="description" content="Sprachpartner-Matching bei Dexamio: Gemeinsam Sprechen für Goethe, telc, DTZ und ÖSD üben.">
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-1">
+<style>
+  .sp-wrap { max-width: 1100px; margin: 28px auto 64px; padding: 0 18px; }
+  .sp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .sp-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 18px;
+  }
+  .sp-filters {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+  }
+  @media (max-width: 820px) { .sp-filters { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 500px) { .sp-filters { grid-template-columns: 1fr; } }
+  .sp-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .sp-input, .sp-select, .sp-textarea {
+    width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+    font: 500 14px/1.4 Inter, sans-serif;
+  }
+  .sp-textarea { min-height: 74px; resize: vertical; }
+  .sp-bar-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 12px 0 16px;
+  }
+  .sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .sp-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .sp-grid { grid-template-columns: 1fr; } }
+
+  .sp-partner {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 18px;
+    display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, transform .15s;
+  }
+  .sp-partner:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .sp-partner--own { border-color: var(--accent); background: var(--tint); }
+  .sp-partner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .sp-avatar {
+    width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; color: #fff; background: var(--accent); flex-shrink: 0;
+  }
+  .sp-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sp-badge {
+    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  }
+  .sp-badge--lvl { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sp-badge--exam { background: var(--tint); color: var(--accent); border-color: var(--accent); }
+  .sp-meta-row { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .sp-focus {
+    font-size: 13.5px; line-height: 1.45; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+  }
+  .sp-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .sp-req-strip {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .sp-req-pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px;
+    border: 1.5px solid var(--accent); background: var(--tint); color: var(--ink); font-size: 13px; font-weight: 600;
+  }
+
+  .sp-modal-bg {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, .58); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 1200;
+  }
+  .sp-modal-bg.open { display: flex; }
+  .sp-modal {
+    width: 100%; max-width: 500px; background: var(--surface); color: var(--ink);
+    border: 1.5px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: 0 18px 42px rgba(0,0,0,.25);
+  }
+  .sp-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .sp-2col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sp-wrap">
+    <div class="sp-head">
+      <div>
+        <div class="eyebrow">DEXAMIO · COMMUNITY &amp; SPRECHEN</div>
+        <h1 style="margin:4px 0;">🤝 Sprachpartner-Matching</h1>
+        <p class="muted" style="margin:0;">Gezielte Suche nach Lernpartnern für die mündliche Prüfung (Sprechen) — nach Niveau &amp; Prüfung.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="spToggleProfileBtn" class="btn btn-primary">+ Mein Suchprofil</button>
+        <a href="stempi-live.html" class="btn btn-ghost">✨ Mit Stempi Live üben</a>
+      </div>
+    </div>
+
+    <!-- EIGENES SUCHPROFIL -->
+    <section id="spProfileCard" class="sp-card" style="display:none;margin-bottom:18px;border-color:var(--accent);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:18px;">Mein Sprechen-Suchprofil veröffentlichen</h2>
+        <button type="button" id="spDeleteProfileBtn" class="btn btn-ghost" style="font-size:12.5px;display:none;">Profil entfernen</button>
+      </div>
+      <div class="sp-2col">
+        <div style="margin-bottom:10px;">
+          <label class="sp-label" for="spMyName">Name / Spitzname</label>
+          <input id="spMyName" class="sp-input" placeholder="z. B. Maria G.">
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="sp-label" for="spMyLang">Muttersprache &amp; Stadt/Zeitzone</label>
+          <input id="spMyLang" class="sp-input" placeholder="z. B. Spanisch · Berlin (MEZ)">
+        </div>
+      </div>
+      <div class="sp-filters" style="margin-bottom:10px;">
+        <div>
+          <label class="sp-label" for="spMyLevel">Niveau</label>
+          <select id="spMyLevel" class="sp-select">
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1" selected>B1</option>
+            <option value="B2">B2</option>
+          </select>
+        </div>
+        <div>
+          <label class="sp-label" for="spMyExam">Zielprüfung</label>
+          <select id="spMyExam" class="sp-select">
+            <option value="goethe">Goethe-Zertifikat</option>
+            <option value="telc">telc Deutsch</option>
+            <option value="dtz">DTZ (Deutsch-Test für Zuwanderer)</option>
+            <option value="dtb">DTB (Deutsch-Test für den Beruf)</option>
+            <option value="pflege">telc Pflege B1·B2</option>
+            <option value="oesd">ÖSD</option>
+            <option value="oif">ÖIF</option>
+            <option value="fide">fide</option>
+            <option value="testdaf">TestDaF</option>
+          </select>
+        </div>
+        <div>
+          <label class="sp-label" for="spMyTime">Verfügbarkeit</label>
+          <select id="spMyTime" class="sp-select">
+            <option value="Abends">Abends (18–21 Uhr)</option>
+            <option value="Nachmittags">Nachmittags (14–18 Uhr)</option>
+            <option value="Vormittags">Vormittags (09–12 Uhr)</option>
+            <option value="Wochenende">Wochenende</option>
+          </select>
+        </div>
+        <div>
+          <label class="sp-label" for="spMyChannel">Treffpunkt / Kanal</label>
+          <input id="spMyChannel" class="sp-input" value="Zoom / Discord">
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="sp-label" for="spMyFocus">Sprechen-Fokus (z. B. Teil 2 Diskussion, Patientengespräch, Prüfung in 3 Wochen)</label>
+        <input id="spMyFocus" class="sp-input" placeholder="z. B. Teil 1 Vorstellung + Teil 3 Gemeinsam etwas planen (Prüfung am 28.05.)">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="spSaveProfileBtn" class="btn btn-primary">✓ Profil speichern &amp; anzeigen</button>
+        <button type="button" id="spCloseProfileBtn" class="btn btn-ghost">Abbrechen</button>
+      </div>
+    </section>
+
+    <!-- FILTER -->
+    <section class="sp-card" style="margin-bottom:16px;">
+      <div class="sp-filters">
+        <div>
+          <label class="sp-label" for="spLevelFilter">Niveau</label>
+          <select id="spLevelFilter" class="sp-select">
+            <option value="all">Alle Niveaus (A1–B2)</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+          </select>
+        </div>
+        <div>
+          <label class="sp-label" for="spExamFilter">Prüfung</label>
+          <select id="spExamFilter" class="sp-select">
+            <option value="all">Alle Prüfungen</option>
+            <option value="goethe">Goethe-Zertifikat</option>
+            <option value="telc">telc Deutsch</option>
+            <option value="dtz">DTZ</option>
+            <option value="dtb">DTB (Beruf)</option>
+            <option value="pflege">telc Pflege</option>
+            <option value="oesd">ÖSD</option>
+            <option value="oif">ÖIF</option>
+            <option value="fide">fide (Schweiz)</option>
+            <option value="testdaf">TestDaF</option>
+          </select>
+        </div>
+        <div>
+          <label class="sp-label" for="spTimeFilter">Verfügbarkeit</label>
+          <select id="spTimeFilter" class="sp-select">
+            <option value="all">Alle Zeiten</option>
+            <option value="Vormittags">Vormittags</option>
+            <option value="Nachmittags">Nachmittags</option>
+            <option value="Abends">Abends</option>
+            <option value="Wochenende">Wochenende</option>
+          </select>
+        </div>
+        <div>
+          <label class="sp-label" for="spQuery">Thema, Teil oder Sprache</label>
+          <input id="spQuery" class="sp-input" placeholder="z. B. Teil 2, Pflege, Spanisch…">
+        </div>
+      </div>
+      <div class="sp-bar-meta" style="margin-bottom:0;">
+        <span id="spCount" class="muted" style="font-weight:700;font-size:13.5px;"></span>
+        <button type="button" id="spResetBtn" class="btn btn-ghost" style="font-size:13px;">Filter zurücksetzen</button>
+      </div>
+    </section>
+
+    <!-- MEINE ANFRAGEN -->
+    <section id="spRequestsWrap" style="display:none;margin-bottom:16px;">
+      <div style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;">Meine gesendeten Tandem-Anfragen</div>
+      <div id="spRequestsList" class="sp-req-strip"></div>
+    </section>
+
+    <!-- PARTNER GRID -->
+    <section id="spGrid" class="sp-grid"></section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="spModal" class="sp-modal-bg" role="dialog" aria-modal="true" aria-labelledby="spModalTitle">
+    <div class="sp-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h2 id="spModalTitle" style="margin:0;font-size:19px;">Tandem-Anfrage senden</h2>
+        <button type="button" id="spModalClose" class="btn btn-ghost" style="padding:4px 10px;">✕</button>
+      </div>
+      <p id="spModalPartnerInfo" class="muted" style="margin:0 0 14px;font-size:13.5px;"></p>
+      <div style="margin-bottom:10px;">
+        <label class="sp-label" for="spModalSlot">Wunschtermin</label>
+        <select id="spModalSlot" class="sp-select">
+          <option value="Heute, 19:00 Uhr (25 Min.)">Heute, 19:00 Uhr (25 Min.)</option>
+          <option value="Morgen, 18:30 Uhr (30 Min.)">Morgen, 18:30 Uhr (30 Min.)</option>
+          <option value="Dieses Wochenende (flexibel)">Dieses Wochenende (flexibel)</option>
+          <option value="Nächste Woche abends">Nächste Woche abends</option>
+        </select>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="sp-label" for="spModalTopic">Prüfungsthema / Sprechen-Teil</label>
+        <input id="spModalTopic" class="sp-input">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label class="sp-label" for="spModalMsg">Kurze Nachricht</label>
+        <textarea id="spModalMsg" class="sp-textarea"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" id="spModalCancel" class="btn btn-ghost">Abbrechen</button>
+        <button type="button" id="spModalSend" class="btn btn-primary">🤝 Anfrage absenden</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+  (async () => {
+    const state = await Auth.init();
+    Auth.renderHeader(state);
+
+    const EXAM_LABELS = {
+      goethe: 'Goethe-Zertifikat',
+      telc: 'telc Deutsch',
+      dtz: 'DTZ',
+      dtb: 'DTB (Beruf)',
+      pflege: 'telc Pflege',
+      oesd: 'ÖSD',
+      oif: 'ÖIF',
+      fide: 'fide',
+      testdaf: 'TestDaF'
+    };
+
+    const DEFAULT_TOPICS = {
+      goethe: 'Teil 1: Gemeinsam etwas planen + Teil 2: Präsentation & Rückfragen',
+      telc: 'Teil 1: Kontaktaufnahme + Teil 2: Thema diskutieren + Teil 3: Planen',
+      dtz: 'Teil 1: Über sich sprechen + Teil 2: Bildbeschreibung + Teil 3: Planen',
+      dtb: 'Teil 1: Berufserfahrung vorstellen + Teil 2: Kundengespräch / Lösung finden',
+      pflege: 'Anamnesegespräch, Übergabe auf Station & Beratungsgespräch mit Angehörigen',
+      oesd: 'Meinungsaustausch, Alltagssituation & Pro-Contra-Diskussion',
+      oif: 'Vorstellung, Alltagsthema & Werte-/Orientierungsfragen',
+      fide: 'Beruf & Alltag in der Schweiz, Telefongespräch & Terminvereinbarung',
+      testdaf: 'Grafikbeschreibung, Stellungnahme & Argumentation im Hochschulkontext'
+    };
+
+    const PARTNERS = [
+      {
+        id: 'p-1', name: 'Camila R.', initials: 'CR', color: '#0d9488',
+        level: 'B2', exam: 'pflege', lang: 'Spanisch · München',
+        time: 'Abends', timeLabel: 'Abends (18–21 Uhr)', channel: 'Zoom / Dexamio',
+        examIn: 'Prüfung in 14 Tagen',
+        focus: 'Patientenübergabe, Pflegeanamnese und Beratungsgespräch — suche Tandem für 30 Min. Rollenspiel.'
+      },
+      {
+        id: 'p-2', name: 'Karim B.', initials: 'KB', color: '#1d4ed8',
+        level: 'B2', exam: 'dtb', lang: 'Arabisch · Hamburg',
+        time: 'Abends', timeLabel: 'Abends (19–21 Uhr)', channel: 'Discord / Zoom',
+        examIn: 'Prüfung in 21 Tagen',
+        focus: 'DTB B2 Teil 1 (Über ein Thema sprechen) & Teil 2 (Reklamation / Team-Meeting).'
+      },
+      {
+        id: 'p-3', name: 'Olena K.', initials: 'OK', color: '#7c3aed',
+        level: 'B1', exam: 'dtz', lang: 'Ukrainisch · Köln',
+        time: 'Nachmittags', timeLabel: 'Nachmittags (15–18 Uhr)', channel: 'Zoom / WhatsApp',
+        examIn: 'Prüfung in 12 Tagen',
+        focus: 'DTZ B1 Bildbeschreibung (Teil 2) und gemeinsam etwas planen (Teil 3) — z. B. Ausflug oder Umzug.'
+      },
+      {
+        id: 'p-4', name: 'Mateo S.', initials: 'MS', color: '#ea580c',
+        level: 'B1', exam: 'goethe', lang: 'Portugiesisch · Frankfurt',
+        time: 'Wochenende', timeLabel: 'Wochenende (10–16 Uhr)', channel: 'Google Meet / Zoom',
+        examIn: 'Prüfung in 28 Tagen',
+        focus: 'Goethe B1 Präsentation (Folie 1–4) gegenseitig anhören und Rückfragen stellen.'
+      },
+      {
+        id: 'p-5', name: 'Lina T.', initials: 'LT', color: '#0284c7',
+        level: 'B2', exam: 'telc', lang: 'Vietnamesisch · Berlin',
+        time: 'Abends', timeLabel: 'Abends (18–20 Uhr)', channel: 'Zoom',
+        examIn: 'Prüfung in 19 Tagen',
+        focus: 'telc B2 Teil 2 (Diskussion) & Teil 3 (Problemlösung). Gerne mit Timer wie in der echten Prüfung!'
+      },
+      {
+        id: 'p-6', name: 'Yusuf D.', initials: 'YD', color: '#16a34a',
+        level: 'A2', exam: 'oif', lang: 'Türkisch · Wien',
+        time: 'Vormittags', timeLabel: 'Vormittags (09–12 Uhr)', channel: 'Zoom / WhatsApp',
+        examIn: 'Prüfung in 16 Tagen',
+        focus: 'ÖIF A2 Vorstellung, Einkaufen/Arztbesuch und einfache Alltagsfragen flüssig beantworten.'
+      },
+      {
+        id: 'p-7', name: 'Claire M.', initials: 'CM', color: '#dc2626',
+        level: 'B1', exam: 'fide', lang: 'Französisch · Zürich',
+        time: 'Nachmittags', timeLabel: 'Nachmittags (14–17 Uhr)', channel: 'Zoom / Teams',
+        examIn: 'Prüfung in 25 Tagen',
+        focus: 'fide B1 Sprechen: Szenarien (Wohnungssuche, Arbeit, Gemeinde) realistisch durchspielen.'
+      },
+      {
+        id: 'p-8', name: 'Ananya P.', initials: 'AP', color: '#9333ea',
+        level: 'B2', exam: 'testdaf', lang: 'Hindi · Aachen',
+        time: 'Wochenende', timeLabel: 'Wochenende (11–18 Uhr)', channel: 'Zoom / Discord',
+        examIn: 'Prüfung in 30 Tagen',
+        focus: 'TestDaF Sprechen Aufgabe 3, 4 & 6: Grafik beschreiben und Pro/Contra unter Zeitdruck trainieren.'
+      },
+      {
+        id: 'p-9', name: 'Sofia N.', initials: 'SN', color: '#db2777',
+        level: 'A1', exam: 'goethe', lang: 'Italienisch · Stuttgart',
+        time: 'Vormittags', timeLabel: 'Vormittags (10–12 Uhr)', channel: 'Zoom',
+        examIn: 'Prüfung in 10 Tagen',
+        focus: 'Goethe A1 Teil 1 (Buchstabieren & Zahlen), Teil 2 (Wortkarten: Bitten & Fragen) ganz entspannt üben.'
+      },
+      {
+        id: 'p-10', name: 'Lukas V.', initials: 'LV', color: '#0f766e',
+        level: 'B1', exam: 'oesd', lang: 'Polnisch · Graz',
+        time: 'Abends', timeLabel: 'Abends (19–21 Uhr)', channel: 'Zoom / Discord',
+        examIn: 'Prüfung in 22 Tagen',
+        focus: 'ÖSD Zertifikat B1: Gemeinsam eine Reise planen und über ein aktuelles Thema diskutieren.'
+      },
+      {
+        id: 'p-11', name: 'Nadia H.', initials: 'NH', color: '#2563eb',
+        level: 'B1', exam: 'dtb', lang: 'Arabisch · Düsseldorf',
+        time: 'Nachmittags', timeLabel: 'Nachmittags (16–18 Uhr)', channel: 'Teams / Zoom',
+        examIn: 'Prüfung in 15 Tagen',
+        focus: 'DTB B1 Sprechen: Beruflichen Alltag beschreiben und mit Kolleginnen eine Lösung vereinbaren.'
+      },
+      {
+        id: 'p-12', name: 'Elena W.', initials: 'EW', color: '#0891b2',
+        level: 'A2', exam: 'telc', lang: 'Rumänisch · Nürnberg',
+        time: 'Wochenende', timeLabel: 'Wochenende (14–18 Uhr)', channel: 'Zoom',
+        examIn: 'Prüfung in 20 Tagen',
+        focus: 'telc A2 Teil 1–3: Über Familie, Hobbys und Wochenendpläne sprechen — ideal für Einsteiger!'
+      }
+    ];
+
+    const PROFILE_KEY = 'dexamio_partner_profile_v1';
+    const REQ_KEY = 'dexamio_partner_requests_v1';
+
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const loadProfile = () => { try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); } catch (_) { return null; } };
+    const loadRequests = () => { try { return JSON.parse(localStorage.getItem(REQ_KEY) || '[]'); } catch (_) { return []; } };
+    const saveRequests = list => { try { localStorage.setItem(REQ_KEY, JSON.stringify(list)); } catch (_) {} };
+
+    const levelSel = document.getElementById('spLevelFilter');
+    const examSel = document.getElementById('spExamFilter');
+    const timeSel = document.getElementById('spTimeFilter');
+    const queryIn = document.getElementById('spQuery');
+
+    // URL-Parameter übernehmen (?exam=...&level=...)
+    const params = new URLSearchParams(location.search);
+    const qLevel = (params.get('level') || '').toUpperCase();
+    const qExam = (params.get('exam') || '').toLowerCase();
+    if (['A1','A2','B1','B2'].includes(qLevel)) levelSel.value = qLevel;
+    if (qExam) {
+      const normalizedExam = qExam.startsWith('testdaf') ? 'testdaf' : qExam;
+      if (EXAM_LABELS[normalizedExam]) examSel.value = normalizedExam;
+    }
+
+    let activeModalPartner = null;
+
+    function renderRequests() {
+      const reqs = loadRequests();
+      const wrap = document.getElementById('spRequestsWrap');
+      const list = document.getElementById('spRequestsList');
+      if (!reqs.length) {
+        wrap.style.display = 'none';
+        list.innerHTML = '';
+        return;
+      }
+      wrap.style.display = 'block';
+      list.innerHTML = reqs.map(r => `
+        <div class="sp-req-pill">
+          <span>🤝 <strong>${esc(r.name)}</strong> (${esc(r.level)} · ${esc(EXAM_LABELS[r.exam] || r.exam)}) — ${esc(r.slot)}</span>
+          <button type="button" class="btn btn-ghost" data-cancel-req="${esc(r.id)}" style="padding:2px 8px;font-size:12px;">✕</button>
+        </div>
+      `).join('');
+      list.querySelectorAll('[data-cancel-req]').forEach(btn => {
+        btn.onclick = () => {
+          saveRequests(loadRequests().filter(x => x.id !== btn.dataset.cancelReq));
+          renderRequests();
+          renderPartners();
+        };
+      });
+    }
+
+    function renderPartners() {
+      const own = loadProfile();
+      const all = own ? [{ ...own, isOwn: true }, ...PARTNERS] : PARTNERS.slice();
+      const reqIds = new Set(loadRequests().map(r => r.id));
+
+      const fLevel = levelSel.value;
+      const fExam = examSel.value;
+      const fTime = timeSel.value;
+      const fQuery = queryIn.value.trim().toLowerCase();
+
+      const filtered = all.filter(p => {
+        if (fLevel !== 'all' && p.level !== fLevel) return false;
+        if (fExam !== 'all' && p.exam !== fExam) return false;
+        if (fTime !== 'all' && p.time !== fTime) return false;
+        if (fQuery) {
+          const hay = `${p.name} ${p.lang} ${p.focus} ${p.level} ${EXAM_LABELS[p.exam] || p.exam}`.toLowerCase();
+          if (!hay.includes(fQuery)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('spCount').textContent = `${filtered.length} passende Lernpartner für Sprechen gefunden`;
+      const grid = document.getElementById('spGrid');
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="sp-card" style="grid-column:1/-1;text-align:center;padding:34px 18px;">
+            <div style="font-size:28px;margin-bottom:8px;">🔍</div>
+            <h3 style="margin:0 0 6px;">Keine passenden Lernpartner für diesen Filter</h3>
+            <p class="muted" style="margin:0 0 14px;">Setze die Filter zurück oder erstelle dein eigenes Suchprofil.</p>
+            <button type="button" id="spEmptyReset" class="btn btn-primary">Alle Lernpartner anzeigen</button>
+          </div>
+        `;
+        document.getElementById('spEmptyReset').onclick = resetFilters;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const sent = reqIds.has(p.id);
+        const examLabel = EXAM_LABELS[p.exam] || p.exam;
+        const practiceHref = `pruefung.html?exam=${encodeURIComponent(p.exam === 'testdaf' ? 'testdafp' : p.exam)}&level=${encodeURIComponent(p.level)}`;
+        return `
+          <article class="sp-partner${p.isOwn ? ' sp-partner--own' : ''}">
+            <div class="sp-partner-top">
+              <div style="display:flex;gap:11px;align-items:center;">
+                <div class="sp-avatar" style="background:${esc(p.color || '#0d9488')}">${esc(p.initials || 'DU')}</div>
+                <div>
+                  <div style="font-weight:800;font-size:15.5px;">${esc(p.name)}${p.isOwn ? ' <span style="font-size:12px;color:var(--accent);">(Dein Profil)</span>' : ''}</div>
+                  <div style="font-size:12.5px;color:var(--muted);">${esc(p.lang)}</div>
+                </div>
+              </div>
+              <div class="sp-badges">
+                <span class="sp-badge sp-badge--lvl">${esc(p.level)}</span>
+                <span class="sp-badge sp-badge--exam">${esc(examLabel)}</span>
+              </div>
+            </div>
+            <div class="sp-meta-row">
+              <span>🕒 ${esc(p.timeLabel || p.time)} · 💬 ${esc(p.channel)}</span>
+              <span>🎯 ${esc(p.examIn || 'Aktive Prüfungsvorbereitung')}</span>
+            </div>
+            <div class="sp-focus">${esc(p.focus)}</div>
+            <div class="sp-actions">
+              ${p.isOwn
+                ? `<button type="button" class="btn btn-ghost" id="spEditOwnBtn" style="font-size:13px;">✏️ Profil bearbeiten</button>`
+                : `<button type="button" class="btn ${sent ? 'btn-ghost' : 'btn-primary'}" data-req-id="${esc(p.id)}" style="font-size:13px;" ${sent ? 'disabled' : ''}>${sent ? '✓ Anfrage gesendet' : '🤝 Anfrage senden'}</button>`
+              }
+              <a href="${practiceHref}" class="btn btn-ghost" style="font-size:12.5px;">Prüfung üben →</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-req-id]').forEach(btn => {
+        btn.onclick = () => {
+          const p = filtered.find(x => x.id === btn.dataset.reqId);
+          if (p) openModal(p);
+        };
+      });
+      const editOwn = document.getElementById('spEditOwnBtn');
+      if (editOwn) editOwn.onclick = openProfileForm;
+    }
+
+    function resetFilters() {
+      levelSel.value = 'all';
+      examSel.value = 'all';
+      timeSel.value = 'all';
+      queryIn.value = '';
+      renderPartners();
+    }
+
+    function openProfileForm() {
+      const card = document.getElementById('spProfileCard');
+      const existing = loadProfile();
+      if (existing) {
+        document.getElementById('spMyName').value = existing.name;
+        document.getElementById('spMyLang').value = existing.lang;
+        document.getElementById('spMyLevel').value = existing.level;
+        document.getElementById('spMyExam').value = existing.exam;
+        document.getElementById('spMyTime').value = existing.time;
+        document.getElementById('spMyChannel').value = existing.channel;
+        document.getElementById('spMyFocus').value = existing.focus;
+        document.getElementById('spDeleteProfileBtn').style.display = 'inline-flex';
+      } else {
+        document.getElementById('spDeleteProfileBtn').style.display = 'none';
+      }
+      card.style.display = 'block';
+    }
+
+    document.getElementById('spToggleProfileBtn').onclick = () => {
+      const card = document.getElementById('spProfileCard');
+      if (card.style.display === 'none') openProfileForm();
+      else card.style.display = 'none';
+    };
+    document.getElementById('spCloseProfileBtn').onclick = () => {
+      document.getElementById('spProfileCard').style.display = 'none';
+    };
+    document.getElementById('spSaveProfileBtn').onclick = () => {
+      const name = document.getElementById('spMyName').value.trim() || 'Lernender (Du)';
+      const parts = name.split(/\s+/);
+      const initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+      const profile = {
+        id: 'own-profile',
+        name,
+        initials,
+        color: '#2563eb',
+        lang: document.getElementById('spMyLang').value.trim() || 'Deutschlernende(r)',
+        level: document.getElementById('spMyLevel').value,
+        exam: document.getElementById('spMyExam').value,
+        time: document.getElementById('spMyTime').value,
+        timeLabel: document.getElementById('spMyTime').options[document.getElementById('spMyTime').selectedIndex].text,
+        channel: document.getElementById('spMyChannel').value.trim() || 'Zoom',
+        examIn: 'Sucht aktives Sprechen-Tandem',
+        focus: document.getElementById('spMyFocus').value.trim() || 'Mündliche Prüfung (Sprechen) gemeinsam trainieren.'
+      };
+      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (_) {}
+      document.getElementById('spProfileCard').style.display = 'none';
+      renderPartners();
+    };
+    document.getElementById('spDeleteProfileBtn').onclick = () => {
+      try { localStorage.removeItem(PROFILE_KEY); } catch (_) {}
+      document.getElementById('spProfileCard').style.display = 'none';
+      renderPartners();
+    };
+
+    function openModal(p) {
+      activeModalPartner = p;
+      const examLabel = EXAM_LABELS[p.exam] || p.exam;
+      document.getElementById('spModalPartnerInfo').textContent =
+        `An: ${p.name} · Niveau ${p.level} · ${examLabel} (${p.timeLabel || p.time})`;
+      document.getElementById('spModalTopic').value = DEFAULT_TOPICS[p.exam] || 'Mündliche Prüfung (Sprechen)';
+      document.getElementById('spModalMsg').value =
+        `Hallo ${p.name.split(' ')[0]}, ich bereite mich ebenfalls auf ${examLabel} (${p.level}) vor und würde gerne die mündliche Prüfung mit dir üben!`;
+      document.getElementById('spModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('spModal').classList.remove('open');
+      activeModalPartner = null;
+    }
+
+    document.getElementById('spModalClose').onclick = closeModal;
+    document.getElementById('spModalCancel').onclick = closeModal;
+    document.getElementById('spModal').addEventListener('click', e => {
+      if (e.target.id === 'spModal') closeModal();
+    });
+    document.getElementById('spModalSend').onclick = () => {
+      if (!activeModalPartner) return;
+      const reqs = loadRequests().filter(r => r.id !== activeModalPartner.id);
+      reqs.unshift({
+        id: activeModalPartner.id,
+        name: activeModalPartner.name,
+        level: activeModalPartner.level,
+        exam: activeModalPartner.exam,
+        slot: document.getElementById('spModalSlot').value,
+        topic: document.getElementById('spModalTopic').value.trim()
+      });
+      saveRequests(reqs);
+      closeModal();
+      renderRequests();
+      renderPartners();
+    };
+
+    [levelSel, examSel, timeSel].forEach(el => el.addEventListener('change', renderPartners));
+    queryIn.addEventListener('input', renderPartners);
+    document.getElementById('spResetBtn').onclick = resetFilters;
+
+    renderRequests();
+    renderPartners();
+  })();
+  </script>
+</body>
+</html>

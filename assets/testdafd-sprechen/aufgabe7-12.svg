@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 254" role="img" aria-label="Aushang: Jugendzentrum: neue Zeiten">
+<rect width="720" height="254" fill="#f8fafc"/>
+<rect x="8" y="8" width="704" height="238" rx="10" fill="#fffbeb" stroke="#d6b656" stroke-width="2"/>
+<rect x="8" y="8" width="704" height="64" rx="10" fill="#fde68a"/>
+<text x="40" y="34" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#92400e">Aushang</text>
+<text x="40" y="60" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#78350f">Jugendzentrum: neue Zeiten</text>
+<text x="40" y="138" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1e293b">Das Jugendzentrum Mitte öffnet ab Januar nur noch</text>
+<text x="40" y="166" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1e293b">dienstags bis donnerstags von 15 bis 18 Uhr. Die</text>
+<text x="40" y="194" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1e293b">Angebote am Wochenende entfallen. Zwei Stellen für</text>
+<text x="40" y="222" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#1e293b">Sozialarbeiter werden gestrichen.</text>
+</svg>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Seite nicht gefunden (404) — Dexamio</title>
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-1">
+<style>
+  .nf-wrap { max-width: 680px; margin: 56px auto 80px; padding: 0 18px; text-align: center; }
+  .nf-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 38px 26px; box-shadow: 0 10px 30px rgba(15,23,42,.06);
+  }
+  .nf-code { font-size: 54px; font-weight: 800; color: var(--accent); line-height: 1; margin: 10px 0 6px; }
+  .nf-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+</style>
+</head>
+<body>
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="nf-wrap">
+    <section class="nf-card">
+      <img src="assets/stempi.svg" alt="Stempi" width="64" height="76">
+      <div class="nf-code">404</div>
+      <h1 style="margin:6px 0 8px;">Diese Seite wurde nicht gefunden</h1>
+      <p class="muted" style="margin:0 auto;max-width:460px;">Der Link existiert nicht oder wurde verschoben. Starte einfach wieder auf der Startseite oder wähle direkt dein Sprachniveau.</p>
+      <div class="nf-actions">
+        <a href="index.html" class="btn btn-primary">← Zur Startseite</a>
+        <a href="suche.html" class="btn btn-ghost">🔍 Themensuche</a>
+        <a href="einstufung.html" class="btn btn-ghost">Einstufungstest</a>
+        <a href="nivel.html?level=B1" class="btn btn-ghost">Prüfungen A1–B2</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span data-i18n="site.footer">Proyecto en construcción · hecho a mano por un profesor de alemán, con ayuda de código.</span> · <a href="glossary.html" data-i18n="nav.glossary">Glosario</a></footer>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script>
+  (async () => { const state = await Auth.init(); Auth.renderHeader(state); })();
+  </script>
+</body>
+</html>

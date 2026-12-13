@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 688" role="img" aria-label="Zwei Grafiken zum Thema Elektromobilität">
+<rect width="720" height="688" fill="#f8fafc"/>
+<g transform="translate(0,0)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 1</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Anteil der Elektroautos an den Neuzulassungen in Deutschland,</text>
+<text x="24" y="70" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">2015–2022</text>
+<text x="24" y="90" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Anteil in Prozent</text>
+<line x1="70" y1="282.0" x2="692" y2="282.0" stroke="#e2e8f0"/>
+<text x="64" y="286.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">0</text>
+<line x1="70" y1="239.0" x2="692" y2="239.0" stroke="#e2e8f0"/>
+<text x="64" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">5</text>
+<line x1="70" y1="196.0" x2="692" y2="196.0" stroke="#e2e8f0"/>
+<text x="64" y="200.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">10</text>
+<line x1="70" y1="153.0" x2="692" y2="153.0" stroke="#e2e8f0"/>
+<text x="64" y="157.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">15</text>
+<line x1="70" y1="110.0" x2="692" y2="110.0" stroke="#e2e8f0"/>
+<text x="64" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">20</text>
+<rect x="120.8" y="276.0" width="54.0" height="6.0" rx="3" fill="#2563eb"/>
+<text x="147.8" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">0,7</text>
+<text x="147.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2015</text>
+<rect x="276.2" y="265.7" width="54.0" height="16.3" rx="3" fill="#2563eb"/>
+<text x="303.2" y="260.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">1,9</text>
+<text x="303.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2018</text>
+<rect x="431.8" y="224.4" width="54.0" height="57.6" rx="3" fill="#2563eb"/>
+<text x="458.8" y="219.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">6,7</text>
+<text x="458.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2020</text>
+<rect x="587.2" y="129.8" width="54.0" height="152.2" rx="3" fill="#2563eb"/>
+<text x="614.2" y="124.8" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">17,7</text>
+<text x="614.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2022</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Statistik (erfundene Daten)</text>
+</g><g transform="translate(0,348)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 2</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Öffentliche Ladepunkte in Deutschland, 2015–2022</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">in Tausend</text>
+<line x1="70" y1="282.0" x2="692" y2="282.0" stroke="#e2e8f0"/>
+<text x="64" y="286.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">0</text>
+<line x1="70" y1="244.0" x2="692" y2="244.0" stroke="#e2e8f0"/>
+<text x="64" y="248.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">20</text>
+<line x1="70" y1="206.0" x2="692" y2="206.0" stroke="#e2e8f0"/>
+<text x="64" y="210.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">40</text>
+<line x1="70" y1="168.0" x2="692" y2="168.0" stroke="#e2e8f0"/>
+<text x="64" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">60</text>
+<line x1="70" y1="130.0" x2="692" y2="130.0" stroke="#e2e8f0"/>
+<text x="64" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">80</text>
+<line x1="70" y1="92.0" x2="692" y2="92.0" stroke="#e2e8f0"/>
+<text x="64" y="96.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">100</text>
+<text x="147.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2015</text>
+<text x="303.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2018</text>
+<text x="458.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2020</text>
+<text x="614.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2022</text>
+<polyline points="147.8,268.7 303.2,249.7 458.8,206.0 614.2,111.0" fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="147.8" cy="268.7" r="4.5" fill="#2563eb"/>
+<text x="147.8" y="258.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">7</text>
+<circle cx="303.2" cy="249.7" r="4.5" fill="#2563eb"/>
+<text x="303.2" y="239.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">17</text>
+<circle cx="458.8" cy="206.0" r="4.5" fill="#2563eb"/>
+<text x="458.8" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">40</text>
+<circle cx="614.2" cy="111.0" r="4.5" fill="#2563eb"/>
+<text x="614.2" y="101.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">90</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Statistik (erfundene Daten)</text>
+</g>
+</svg>

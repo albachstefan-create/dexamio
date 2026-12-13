@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 688" role="img" aria-label="Zwei Grafiken zum Thema Lesen und Bildschirmmedien bei Jugendlichen">
+<rect width="720" height="688" fill="#f8fafc"/>
+<g transform="translate(0,0)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 1</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Tägliche Lesezeit von Jugendlichen in Deutschland, 2005–2020</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Durchschnitt in Minuten pro Tag</text>
+<line x1="70" y1="282.0" x2="692" y2="282.0" stroke="#e2e8f0"/>
+<text x="64" y="286.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">0</text>
+<line x1="70" y1="234.5" x2="692" y2="234.5" stroke="#e2e8f0"/>
+<text x="64" y="238.5" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">10</text>
+<line x1="70" y1="187.0" x2="692" y2="187.0" stroke="#e2e8f0"/>
+<text x="64" y="191.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">20</text>
+<line x1="70" y1="139.5" x2="692" y2="139.5" stroke="#e2e8f0"/>
+<text x="64" y="143.5" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">30</text>
+<line x1="70" y1="92.0" x2="692" y2="92.0" stroke="#e2e8f0"/>
+<text x="64" y="96.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">40</text>
+<text x="147.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2005</text>
+<text x="303.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2010</text>
+<text x="458.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2015</text>
+<text x="614.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2020</text>
+<polyline points="147.8,130.0 303.2,158.5 458.8,191.8 614.2,215.5" fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="147.8" cy="130.0" r="4.5" fill="#2563eb"/>
+<text x="147.8" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">32</text>
+<circle cx="303.2" cy="158.5" r="4.5" fill="#2563eb"/>
+<text x="303.2" y="148.5" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">26</text>
+<circle cx="458.8" cy="191.8" r="4.5" fill="#2563eb"/>
+<text x="458.8" y="181.8" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">19</text>
+<circle cx="614.2" cy="215.5" r="4.5" fill="#2563eb"/>
+<text x="614.2" y="205.5" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">14</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Jugendstudie (erfundene Daten)</text>
+</g>
+<g transform="translate(0,340)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 2</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Womit Jugendliche ihre Freizeit verbringen, 2020</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Anteil der Freizeit in Prozent</text>
+<path d="M190.0,199.0 L190.0,99.0 A100,100 0 0 1 258.5,271.9 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="247.6" y="180.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">38 %</text>
+<path d="M190.0,199.0 L258.5,271.9 A100,100 0 0 1 131.2,279.9 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+<text x="193.9" y="264.9" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">22 %</text>
+<path d="M190.0,199.0 L131.2,279.9 A100,100 0 0 1 90.2,205.3 Z" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+<text x="135.7" y="232.9" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">14 %</text>
+<path d="M190.0,199.0 L90.2,205.3 A100,100 0 0 1 112.9,135.3 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+<text x="131.0" y="183.8" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">12 %</text>
+<path d="M190.0,199.0 L112.9,135.3 A100,100 0 0 1 141.8,111.4 Z" fill="#8b5cf6" stroke="#ffffff" stroke-width="2"/>
+<path d="M190.0,199.0 L141.8,111.4 A100,100 0 0 1 190.0,99.0 Z" fill="#06b6d4" stroke="#ffffff" stroke-width="2"/>
+<text x="174.6" y="142.9" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">8 %</text>
+<rect x="360" y="83.0" width="14" height="14" rx="2" fill="#2563eb"/>
+<text x="382" y="94.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Soziale Medien und Videos – 38 %</text>
+<rect x="360" y="109.0" width="14" height="14" rx="2" fill="#f59e0b"/>
+<text x="382" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Spiele – 22 %</text>
+<rect x="360" y="135.0" width="14" height="14" rx="2" fill="#10b981"/>
+<text x="382" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Musik hören – 14 %</text>
+<rect x="360" y="161.0" width="14" height="14" rx="2" fill="#ef4444"/>
+<text x="382" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Sport – 12 %</text>
+<rect x="360" y="187.0" width="14" height="14" rx="2" fill="#8b5cf6"/>
+<text x="382" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Lesen – 6 %</text>
+<rect x="360" y="213.0" width="14" height="14" rx="2" fill="#06b6d4"/>
+<text x="382" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Sonstiges – 8 %</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Jugendstudie (erfundene Daten)</text>
+</g>
+</svg>

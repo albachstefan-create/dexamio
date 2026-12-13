@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="Grafik zum Thema Mülltrennung und Umwelt">
+<rect width="720" height="340" fill="#f8fafc"/>
+<g transform="translate(0,0)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Zusammensetzung des Haushaltsabfalls, 2021</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Anteil am gesamten Abfall in Prozent</text>
+<path d="M190.0,199.0 L190.0,99.0 A100,100 0 0 1 274.4,252.6 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="244.3" y="173.1" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">34 %</text>
+<path d="M190.0,199.0 L274.4,252.6 A100,100 0 0 1 183.7,298.8 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+<text x="218.1" y="258.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">17 %</text>
+<path d="M190.0,199.0 L183.7,298.8 A100,100 0 0 1 131.2,279.9 Z" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+<text x="169.0" y="261.3" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">9 %</text>
+<path d="M190.0,199.0 L131.2,279.9 A100,100 0 0 1 90.8,211.5 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+<text x="136.6" y="234.6" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">13 %</text>
+<path d="M190.0,199.0 L90.8,211.5 A100,100 0 0 1 190.0,99.0 Z" fill="#8b5cf6" stroke="#ffffff" stroke-width="2"/>
+<text x="143.5" y="162.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">27 %</text>
+<rect x="360" y="83.0" width="14" height="14" rx="2" fill="#2563eb"/>
+<text x="382" y="94.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Bioabfall – 34 %</text>
+<rect x="360" y="109.0" width="14" height="14" rx="2" fill="#f59e0b"/>
+<text x="382" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Papier – 17 %</text>
+<rect x="360" y="135.0" width="14" height="14" rx="2" fill="#10b981"/>
+<text x="382" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Glas – 9 %</text>
+<rect x="360" y="161.0" width="14" height="14" rx="2" fill="#ef4444"/>
+<text x="382" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Verpackungen – 13 %</text>
+<rect x="360" y="187.0" width="14" height="14" rx="2" fill="#8b5cf6"/>
+<text x="382" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Restmüll – 27 %</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Statistik (erfundene Daten)</text>
+</g>
+</svg>

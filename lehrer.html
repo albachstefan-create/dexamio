@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Lehrkräfte — Lehrer-Portal | Dexamio</title>
+  <meta name="description" content="Dexamio Lehrer-Portal: Klassen verwalten, Lernfortschritte verfolgen und Deutschlernende gezielt auf Prüfungen vorbereiten.">
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-1">
+<style>
+  .lp-wrap { max-width: 960px; margin: 28px auto 64px; padding: 0 18px; }
+  .lp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .bonus-banner {
+    background: var(--surface); border: 2px solid var(--border); border-radius: 18px;
+    padding: 16px 18px; margin-bottom: 20px;
+  }
+  .bonus-banner.is-unlocked { border-color: #10b981; background: var(--correct-tint); }
+  .bonus-bar { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .bonus-fill { height: 100%; background: linear-gradient(90deg, #1cb0f6 0%, #10b981 100%); transition: width .3s; }
+  .t-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 18px; margin-bottom: 16px;
+  }
+  .t-form { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr auto; gap: 10px; }
+  @media (max-width: 680px) { .t-form { grid-template-columns: 1fr; } }
+  .t-input, .t-select {
+    padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--ink); font: 500 14px/1.3 Inter, sans-serif; width: 100%; box-sizing: border-box;
+  }
+  .grp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
+  .grp-code { font-family: monospace; font-weight: 800; padding: 4px 10px; border-radius: 8px; background: var(--tint); color: var(--accent); font-size: 13px; }
+  .hw-row, .stu-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); margin-top: 8px; font-size: 14px;
+  }
+  .hw-form { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; margin-top: 10px; }
+  @media (max-width: 640px) { .hw-form { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="lp-wrap">
+    <div class="lp-top">
+      <div>
+        <div class="eyebrow">DEXAMIO · FÜR LEHRKRÄFTE</div>
+        <h1 style="margin:4px 0;">👩‍🏫 Lehrer-Portal</h1>
+        <p class="muted" style="margin:0;">Kursgruppen anlegen, Übungen & Spiele als Hausaufgabe zuweisen und Lernfortschritte verfolgen.</p>
+      </div>
+      <a href="cuenta.html" class="btn btn-ghost">← Konto</a>
+    </div>
+
+    <div id="teacherPreviewNote" class="stempi-preview-notice" style="display:none;margin-bottom:16px;">
+      <span>✨ <b>Vorschau (ohne Profil):</b> Melde dich kostenlos an, um Gruppen zu speichern und den Lehrer-Bonus freizuschalten.</span>
+      <a href="login.html" style="font-weight:700;color:var(--accent);text-decoration:none;">Profil erstellen →</a>
+    </div>
+
+    <div id="bonusBox" class="bonus-banner"></div>
+
+    <div class="t-card">
+      <h3 style="margin:0 0 10px;">+ Neue Kursgruppe erstellen</h3>
+      <form id="newGroupForm" class="t-form">
+        <input id="grpName" class="t-input" type="text" placeholder="Kursname (z. B. telc B1 Abendkurs)" required>
+        <select id="grpExam" class="t-select">
+          <option value="telc">telc Deutsch</option>
+          <option value="goethe">Goethe-Zertifikat</option>
+          <option value="dtz">DTZ</option>
+          <option value="dtb">DTB</option>
+          <option value="oesd">ÖSD</option>
+          <option value="oif">ÖIF</option>
+          <option value="fide">fide</option>
+          <option value="testdafd">TestDaF digital</option>
+        </select>
+        <select id="grpLevel" class="t-select">
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1" selected>B1</option>
+          <option value="B2">B2</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Gruppe anlegen</button>
+      </form>
+    </div>
+
+    <div id="groupsMount"></div>
+  </main>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/lehrer.js"></script>
+  <script>
+  (async () => {
+    const state = await Auth.init();
+    LehrerPortal.setUser(state.user);
+    Auth.renderHeader(state);
+
+    if (!state || !state.user) {
+      document.getElementById('teacherPreviewNote').style.display = 'flex';
+    }
+
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    function render() {
+      const activeCount = LehrerPortal.countActiveStudents();
+      const unlocked = LehrerPortal.isTeacherPremiumUnlocked();
+      const pct = Math.min(100, Math.round((activeCount / 3) * 100));
+      const bonusBox = document.getElementById('bonusBox');
+      bonusBox.className = 'bonus-banner' + (unlocked ? ' is-unlocked' : '');
+      bonusBox.innerHTML = unlocked
+        ? `<div><b>🎉 Lehrer-Bonus freigeschaltet!</b> Du hast ${activeCount} aktive Schüler — kostenloses All-Access-Premium ist für dein Konto aktiv.</div>
+           <div class="bonus-bar"><div class="bonus-fill" style="width:100%"></div></div>`
+        : `<div><b>🎁 Lehrer-Bonus: ${activeCount} / 3 aktive Schüler</b> — Ab 3 aktiven Schülern erhältst du kostenloses Premium für alle Prüfungen!</div>
+           <div class="bonus-bar"><div class="bonus-fill" style="width:${pct}%"></div></div>`;
+
+      const data = LehrerPortal.load();
+      const mount = document.getElementById('groupsMount');
+      if (!data.groups.length) {
+        mount.innerHTML = '<div class="t-card muted">Noch keine Kursgruppen angelegt. Erstelle oben deine erste Gruppe!</div>';
+        return;
+      }
+
+      mount.innerHTML = data.groups.map(g => {
+        const inviteUrl = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}pruefung.html?exam=${encodeURIComponent(g.exam)}&level=${encodeURIComponent(g.level)}&join=${encodeURIComponent(g.code)}`;
+        return `
+          <div class="t-card" data-gid="${esc(g.id)}">
+            <div class="grp-head">
+              <div>
+                <h3 style="margin:0 0 4px;">${esc(g.name)}</h3>
+                <div class="muted" style="font-size:13px;">Prüfung: <b>${esc(g.exam.toUpperCase())} · ${esc(g.level)}</b> · Einladungscode: <span class="grp-code">${esc(g.code)}</span></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost" data-copy="${esc(inviteUrl)}" style="font-size:12px;padding:6px 10px;">🔗 Einladungslink kopieren</button>
+                <button type="button" class="btn btn-ghost" data-add-demo-stu="${esc(g.id)}" style="font-size:12px;padding:6px 10px;">+ Schüler hinzufügen</button>
+                <button type="button" class="btn btn-ghost" data-del-grp="${esc(g.id)}" style="font-size:12px;padding:6px 10px;">🗑️</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <strong style="font-size:14px;">📚 Hausaufgaben (${g.homework.length})</strong>
+              <form class="hw-form" data-hw-form="${esc(g.id)}">
+                <input class="t-input" name="title" type="text" placeholder="Aufgabe (z. B. Lesen Teil 1–3 oder Sprechen-Spiel)" required>
+                <select class="t-select" name="module">
+                  <option value="lesen">Lesen</option>
+                  <option value="hoeren">Hören</option>
+                  <option value="schreiben">Schreiben</option>
+                  <option value="sprechen">Sprechen</option>
+                  <option value="games">Games (Grammatik/Artikel/Sprechen)</option>
+                </select>
+                <button type="submit" class="btn btn-primary" style="padding:8px 14px;">+ Zuweisen</button>
+              </form>
+              ${g.homework.map(hw => `
+                <div class="hw-row">
+                  <span>📌 <b>${esc(hw.title)}</b></span>
+                  <a href="${esc(hw.targetUrl)}" style="font-weight:700;color:var(--accent);text-decoration:none;">Öffnen →</a>
+                </div>
+              `).join('')}
+            </div>
+
+            <div>
+              <strong style="font-size:14px;">👥 Schüler (${g.students.length})</strong>
+              ${g.students.length
+                ? g.students.map(s => `
+                    <div class="stu-row">
+                      <span>👤 <b>${esc(s.name)}</b></span>
+                      <span>⚡ Lvl ${s.level} · ${s.xp} XP · 🎯 Ready: ${s.readyPct}%</span>
+                    </div>
+                  `).join('')
+                : '<div class="muted" style="font-size:13px;margin-top:6px;">Noch keine Schüler — teile den Einladungslink oder teste mit „+ Schüler hinzufügen“.</div>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      mount.querySelectorAll('[data-copy]').forEach(b => {
+        b.onclick = () => {
+          try { navigator.clipboard.writeText(b.dataset.copy); } catch (_) {}
+          b.textContent = '✓ Kopiert!';
+          setTimeout(() => { b.textContent = '🔗 Einladungslink kopieren'; }, 1800);
+        };
+      });
+      mount.querySelectorAll('[data-del-grp]').forEach(b => {
+        b.onclick = () => { LehrerPortal.deleteGroup(b.dataset.delGrp); render(); };
+      });
+      mount.querySelectorAll('[data-add-demo-stu]').forEach(b => {
+        b.onclick = () => {
+          const names = ['Amina K.', 'Mateusz W.', 'Carlos R.', 'Elena M.', 'Yusuf T.'];
+          const pick = names[Math.floor(Math.random() * names.length)];
+          LehrerPortal.addStudent(b.dataset.addDemoStu, {
+            name: pick,
+            level: 2 + Math.floor(Math.random() * 4),
+            xp: 120 + Math.floor(Math.random() * 600),
+            readyPct: 35 + Math.floor(Math.random() * 55)
+          });
+          render();
+        };
+      });
+      mount.querySelectorAll('[data-hw-form]').forEach(f => {
+        f.onsubmit = e => {
+          e.preventDefault();
+          const gid = f.dataset.hwForm;
+          const g = LehrerPortal.load().groups.find(x => x.id === gid);
+          const title = f.querySelector('[name="title"]').value;
+          const mod = f.querySelector('[name="module"]').value;
+          const url = mod === 'games'
+            ? `games-${(g.level || 'A1').toLowerCase()}/index.html?exam=${encodeURIComponent(g.exam)}`
+            : `modul.html?exam=${encodeURIComponent(g.exam)}&level=${encodeURIComponent(g.level)}&module=${encodeURIComponent(mod)}`;
+          LehrerPortal.addHomework(gid, { title, targetUrl: url });
+          render();
+        };
+      });
+    }
+
+    document.getElementById('newGroupForm').onsubmit = e => {
+      e.preventDefault();
+      LehrerPortal.createGroup({
+        name: document.getElementById('grpName').value,
+        exam: document.getElementById('grpExam').value,
+        level: document.getElementById('grpLevel').value
+      });
+      document.getElementById('grpName').value = '';
+      render();
+    };
+
+    render();
+  })();
+  </script>
+</body>
+</html>

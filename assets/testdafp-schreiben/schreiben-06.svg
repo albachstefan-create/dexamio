@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 688" role="img" aria-label="Zwei Grafiken zum Thema Studiengebühren">
+<rect width="720" height="688" fill="#f8fafc"/>
+<g transform="translate(0,0)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 1</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Studierende an deutschen Hochschulen, 2000–2020</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">in Millionen</text>
+<line x1="70" y1="282.0" x2="692" y2="282.0" stroke="#e2e8f0"/>
+<text x="64" y="286.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">0</text>
+<line x1="70" y1="218.7" x2="692" y2="218.7" stroke="#e2e8f0"/>
+<text x="64" y="222.7" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">1</text>
+<line x1="70" y1="155.3" x2="692" y2="155.3" stroke="#e2e8f0"/>
+<text x="64" y="159.3" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">2</text>
+<line x1="70" y1="92.0" x2="692" y2="92.0" stroke="#e2e8f0"/>
+<text x="64" y="96.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">3</text>
+<rect x="105.2" y="168.0" width="54.0" height="114.0" rx="3" fill="#2563eb"/>
+<text x="132.2" y="163.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">1,8</text>
+<text x="132.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2000</text>
+<rect x="229.6" y="155.3" width="54.0" height="126.7" rx="3" fill="#2563eb"/>
+<text x="256.6" y="150.3" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">2</text>
+<text x="256.6" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2005</text>
+<rect x="354.0" y="142.7" width="54.0" height="139.3" rx="3" fill="#2563eb"/>
+<text x="381.0" y="137.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">2,2</text>
+<text x="381.0" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2010</text>
+<rect x="478.4" y="104.7" width="54.0" height="177.3" rx="3" fill="#2563eb"/>
+<text x="505.4" y="99.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">2,8</text>
+<text x="505.4" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2015</text>
+<rect x="602.8" y="98.3" width="54.0" height="183.7" rx="3" fill="#2563eb"/>
+<text x="629.8" y="93.3" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">2,9</text>
+<text x="629.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2020</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Hochschulstatistik (erfundene Daten)</text>
+</g>
+<g transform="translate(0,340)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik 2</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Wie Studierende ihr Studium hauptsächlich finanzieren, 2020</text>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Anteil der Studierenden in Prozent</text>
+<path d="M190.0,199.0 L190.0,99.0 A100,100 0 0 1 243.6,283.4 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="249.5" y="185.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">41 %</text>
+<path d="M190.0,199.0 L243.6,283.4 A100,100 0 0 1 90.2,205.3 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+<text x="161.9" y="258.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">33 %</text>
+<path d="M190.0,199.0 L90.2,205.3 A100,100 0 0 1 131.2,118.1 Z" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+<text x="133.9" y="176.6" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">16 %</text>
+<path d="M190.0,199.0 L131.2,118.1 A100,100 0 0 1 190.0,99.0 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+<text x="170.8" y="144.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff">10 %</text>
+<rect x="360" y="83.0" width="14" height="14" rx="2" fill="#2563eb"/>
+<text x="382" y="94.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Eltern – 41 %</text>
+<rect x="360" y="109.0" width="14" height="14" rx="2" fill="#f59e0b"/>
+<text x="382" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Nebenjob – 33 %</text>
+<rect x="360" y="135.0" width="14" height="14" rx="2" fill="#10b981"/>
+<text x="382" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">BAföG – 16 %</text>
+<rect x="360" y="161.0" width="14" height="14" rx="2" fill="#ef4444"/>
+<text x="382" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0f172a">Stipendien und Sonstiges – 10 %</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Studierendenbefragung (erfundene Daten)</text>
+</g>
+</svg>

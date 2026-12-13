@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-/60-Tage Countdown-Lernpläne — Dexamio</title>
+  <meta name="description" content="Individueller 30- oder 60-Tage-Lernplan bis zu deinem Prüfungstermin – abgestimmt auf dein Niveau und deine Prüfung.">
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-1">
+<style>
+  .cd-wrap { max-width: 920px; margin: 28px auto 64px; padding: 0 18px; }
+  .cd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .cd-controls {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 16px; display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: 10px; margin-bottom: 18px;
+  }
+  @media (max-width: 680px) { .cd-controls { grid-template-columns: 1fr; } }
+  .cd-select {
+    padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--ink); font: 600 14px/1.3 Inter, sans-serif; width: 100%;
+  }
+  .cd-summary {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 16px 18px; margin-bottom: 18px;
+  }
+  .cd-bar { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .cd-fill { height: 100%; background: linear-gradient(90deg, #1cb0f6 0%, #58cc02 100%); transition: width .3s; }
+  .cd-day {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 13px 16px; margin-bottom: 10px; display: flex; justify-content: space-between;
+    align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .cd-day.is-done { border-color: #86efac; background: var(--correct-tint); }
+  .cd-day.is-review { border-left: 4px solid #f59e0b; }
+  .cd-day-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 220px; }
+  .cd-chk { width: 22px; height: 22px; margin-top: 2px; cursor: pointer; accent-color: #059669; flex-shrink: 0; }
+  .cd-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--accent); display: inline-block; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cd-wrap">
+    <div class="cd-head">
+      <div>
+        <div class="eyebrow">DEXAMIO · COUNTDOWN-LERNPLÄNE</div>
+        <h1 style="margin:4px 0;">📅 30-/60-Tage-Lernplan</h1>
+        <p class="muted" style="margin:0;">Fertige Tag-für-Tag-Fahrpläne für deine Prüfung — inkl. Wiederholungstagen und Generalprobe.</p>
+      </div>
+      <a id="backExamBtn" href="pruefung.html?exam=telc&level=B1" class="btn btn-ghost">← Zur Prüfung</a>
+    </div>
+
+    <div id="cdPreviewNote" class="stempi-preview-notice" style="display:none;margin-bottom:16px;">
+      <span>✨ <b>Vorschau (ohne Profil):</b> Abgehakte Tage werden ohne Profil nicht dauerhaft gespeichert.</span>
+      <a href="login.html" style="font-weight:700;color:var(--accent);text-decoration:none;">Profil erstellen →</a>
+    </div>
+
+    <div class="cd-controls">
+      <select id="selExam" class="cd-select" aria-label="Prüfung">
+        <option value="telc">telc Deutsch</option>
+        <option value="goethe">Goethe-Zertifikat</option>
+        <option value="dtz">DTZ</option>
+        <option value="dtb">DTB</option>
+        <option value="oesd">ÖSD</option>
+        <option value="oif">ÖIF</option>
+        <option value="fide">fide</option>
+        <option value="testdafd">TestDaF digital</option>
+        <option value="testdafp">TestDaF Papier</option>
+      </select>
+      <select id="selLevel" class="cd-select" aria-label="Niveau">
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="B1" selected>B1</option>
+        <option value="B2">B2</option>
+        <option value="C1">C1</option>
+      </select>
+      <select id="selDays" class="cd-select" aria-label="Countdown">
+        <option value="14">⚡ 14-Tage-Sprint (~60 Min./Tag)</option>
+        <option value="30" selected>🎯 30-Tage-Plan (~35 Min./Tag)</option>
+        <option value="60">🌱 60-Tage-Plan (~20 Min./Tag)</option>
+        <option value="90">🐣 90-Tage-Mikro (~10–15 Min./Tag)</option>
+      </select>
+    </div>
+
+    <div id="cdSummary" class="cd-summary"></div>
+    <div id="cdDays"></div>
+  </main>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+  (async () => {
+    const state = await Auth.init();
+    Auth.renderHeader(state);
+
+    const Q = new URLSearchParams(location.search);
+    const selExam = document.getElementById('selExam');
+    const selLevel = document.getElementById('selLevel');
+    const selDays = document.getElementById('selDays');
+
+    if (Q.get('exam')) selExam.value = Q.get('exam');
+    if (Q.get('level')) selLevel.value = Q.get('level').toUpperCase();
+    if (Q.get('days') && ['14', '30', '60', '90'].includes(Q.get('days'))) selDays.value = Q.get('days');
+
+    const hasProf = !!(state && state.user);
+    if (!hasProf) document.getElementById('cdPreviewNote').style.display = 'flex';
+
+    function storeKey() {
+      return hasProf ? 'dexamio_countdown_v1_' + state.user.id : 'dexamio_countdown_preview_v1';
+    }
+    function loadDone() {
+      try {
+        const raw = (hasProf ? localStorage : sessionStorage).getItem(storeKey());
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) { return {}; }
+    }
+    function saveDone(obj) {
+      try { (hasProf ? localStorage : sessionStorage).setItem(storeKey(), JSON.stringify(obj)); } catch (_) {}
+    }
+
+    function buildPlan(exam, level, days) {
+      const hasGames = ['A1', 'A2', 'B1'].includes(level);
+      const mins = days === 14 ? '60 Min.' : days === 30 ? '35 Min.' : days === 60 ? '20 Min.' : '10–15 Min.';
+      const cycle = [
+        { mod: 'lesen', tag: 'Lesen', desc: '2–3 Leseaufgaben lösen + unbekannte Wörter ins Vokabelheft speichern' },
+        { mod: 'hoeren', tag: 'Hören', desc: 'Hörverstehen trainieren & Schlüsselwörter notieren' },
+        { mod: 'schreiben', tag: 'Schreiben', desc: '1 Schreibaufgabe mit Timer verfassen & mit Mustertext vergleichen' },
+        { mod: 'sprechen', tag: 'Sprechen', desc: 'Redemittel laut üben & Antwort aufnehmen' },
+        ...(hasGames ? [{ mod: 'games', tag: 'Games & Grammatik', desc: '15 Min. Artikel-, Grammatik- & Sprechen-Spiel mit Stempi' }] : [{ mod: 'wortschatz-grammatik', tag: 'Wortschatz & Grammatik', desc: '2 Grammatik-/Wortschatz-Einheiten trainieren' }])
+      ];
+      const out = [];
+      for (let d = 1; d <= days; d++) {
+        const left = days - d;
+        if (d === days) {
+          out.push({
+            day: d, left, isReview: true, tag: 'Generalprobe',
+            title: `Kompletter Prüfungsmodus (${exam.toUpperCase()} ${level})`,
+            desc: 'Vollständige Simulation unter Zeitdruck — danach Ready-Badge prüfen!',
+            url: `pruefungsmodus.html?exam=${encodeURIComponent(exam)}&level=${encodeURIComponent(level)}`,
+            mins: '90 Min.'
+          });
+        } else if (d % 7 === 0) {
+          out.push({
+            day: d, left, isReview: true, tag: 'Wiederholungstag',
+            title: 'Fehler wiederholen & Vokabelheft-Karteikarten',
+            desc: 'Spaced-Repetition-Warteschlange abarbeiten + gespeicherte Wörter festigen.',
+            url: 'wiederholen.html',
+            mins
+          });
+        } else {
+          const item = cycle[(d - 1) % cycle.length];
+          const url = item.mod === 'games'
+            ? `games-${level.toLowerCase()}/index.html?exam=${encodeURIComponent(exam)}`
+            : `modul.html?exam=${encodeURIComponent(exam)}&level=${encodeURIComponent(level)}&module=${encodeURIComponent(item.mod)}`;
+          out.push({
+            day: d, left, isReview: false, tag: item.tag,
+            title: `${item.tag} · ${exam.toUpperCase()} ${level}`,
+            desc: item.desc,
+            url,
+            mins
+          });
+        }
+      }
+      return out;
+    }
+
+    function render() {
+      const exam = selExam.value;
+      const level = selLevel.value;
+      const days = Number(selDays.value);
+      document.getElementById('backExamBtn').href = `pruefung.html?exam=${encodeURIComponent(exam)}&level=${encodeURIComponent(level)}`;
+
+      const plan = buildPlan(exam, level, days);
+      const doneMap = loadDone();
+      const planKey = `${exam}|${level}|${days}`;
+      const checked = doneMap[planKey] || {};
+      const doneCount = plan.filter(p => checked[p.day]).length;
+      const pct = Math.round((doneCount / days) * 100);
+      const remainingDays = days - doneCount;
+
+      document.getElementById('cdSummary').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span><b>⏳ Noch ${remainingDays} von ${days} Tagen</b> bis zur Prüfung (${exam.toUpperCase()} · ${level})</span>
+          <span><b>${doneCount} / ${days} Tage erledigt (${pct}%)</b></span>
+        </div>
+        <div class="cd-bar"><div class="cd-fill" style="width:${pct}%"></div></div>
+      `;
+
+      document.getElementById('cdDays').innerHTML = plan.map(p => {
+        const isDone = !!checked[p.day];
+        return `
+          <div class="cd-day ${isDone ? 'is-done' : ''} ${p.isReview ? 'is-review' : ''}">
+            <div class="cd-day-left">
+              <input type="checkbox" class="cd-chk" data-day="${p.day}" ${isDone ? 'checked' : ''} aria-label="Tag ${p.day} erledigt">
+              <div>
+                <span class="cd-tag">Tag ${p.day} · ${p.tag} · ~${p.mins}</span>
+                <div style="font-weight:700;font-size:15px;">${p.title}</div>
+                <div class="muted" style="font-size:13px;">${p.desc}</div>
+              </div>
+            </div>
+            <a href="${p.url}" class="btn btn-primary" style="padding:8px 14px;font-size:13px;white-space:nowrap;">Jetzt starten →</a>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.cd-chk').forEach(chk => {
+        chk.onchange = () => {
+          const d = chk.dataset.day;
+          if (!doneMap[planKey]) doneMap[planKey] = {};
+          if (chk.checked) {
+            doneMap[planKey][d] = true;
+            if (hasProf && window.Progress && Progress.recordGameXp) Progress.recordGameXp(10);
+          } else {
+            delete doneMap[planKey][d];
+          }
+          saveDone(doneMap);
+          render();
+        };
+      });
+    }
+
+    selExam.onchange = render;
+    selLevel.onchange = render;
+    selDays.onchange = render;
+    render();
+  })();
+  </script>
+</body>
+</html>

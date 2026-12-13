@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdfa"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="34" fill="#ffffff" stroke="#99f6e4" stroke-width="3"/>
+  <rect x="96" y="102" width="236" height="44" rx="22" fill="#0d9488"/>
+  <text x="214" y="131" text-anchor="middle" font-family="Inter, -apple-system, Arial, sans-serif" font-size="20" font-weight="800" fill="#ffffff">DEXAMIO · A1–B2</text>
+  <text x="96" y="238" font-family="Inter, -apple-system, Arial, sans-serif" font-size="72" font-weight="800" fill="#0f172a">Deutschprüfungen</text>
+  <text x="96" y="324" font-family="Inter, -apple-system, Arial, sans-serif" font-size="72" font-weight="800" fill="#0d9488">online bestehen.</text>
+  <text x="96" y="405" font-family="Inter, -apple-system, Arial, sans-serif" font-size="30" font-weight="500" fill="#475569">Goethe · telc · DTZ · DTB · telc Pflege · ÖSD · ÖIF · fide · TestDaF</text>
+  <text x="96" y="504" font-family="Inter, -apple-system, Arial, sans-serif" font-size="26" font-weight="700" fill="#0f172a">13.157 Übungen · Sofort-Korrektur · 7 Sprachen · Lernpläne</text>
+</svg>

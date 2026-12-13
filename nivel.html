@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+  <meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niveles — Dexamio</title>
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-1">
+</head>
+<body>
+
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hub-head">
+    <div class="eyebrow" id="pgEyebrow"></div>
+    <h1 id="pgTitle"></h1>
+    <p id="pgLead"></p>
+    <div class="level-pill-row" id="pgPills"></div>
+  </div>
+  <div id="appMount"></div>
+
+  <footer class="site-footer"><span data-i18n="site.footer">Proyecto en construcción · hecho a mano por un profesor de alemán, con ayuda de código.</span> · <a href="glossary.html" data-i18n="nav.glossary">Glosario</a></footer>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data/exams.js"></script>
+  <script src="js/data-manifest.js"></script>
+  <script src="js/data-lite-manifest.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/exam-brand.js"></script>
+  <script src="js/review-core.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+  (async () => {
+    const C = window.LEVELS_CONFIG;
+    const Q = new URLSearchParams(location.search);
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const T = (k, v) => v ? I18n.tf(k, v) : I18n.t(k);
+    const examInfo = id => (window.EXAMS || []).find(e => e.id === id);
+    const modIcon = id => {
+      const base = String(id || '').toLowerCase().split('-')[0];
+      let file = 'stempi.svg';
+      if (base === 'lesen') file = 'stempi-reader.svg';
+      else if (base === 'hoeren') file = 'stempi-listener.svg';
+      else if (base === 'schreiben' || base === 'ctest') file = 'stempi-writer.svg';
+      else if (base === 'sprechen') file = 'stempi-speaker.svg';
+      else if (base === 'sprachbausteine') file = 'stempi-puzzle.svg';
+      else if (base === 'wortschatz' || base === 'grammatik') file = 'stempi-grammar.svg';
+      else if (id === 'werte') file = 'stempi-puzzle.svg';
+      return '<img src="assets/' + file + '" class="mod-stempi-icon" alt="' + esc(base) + '" width="38" height="44">';
+    };
+    const svg = inner => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+    const DOT = ['var(--ill-mint)','var(--ill-gold)','var(--ill-coral)'];
+    function levelPills(activeLevel, mk) {
+      // pills para saltar de un nivel a otro; mk(level) -> href o null
+      return C.levels.map(l => { const h = mk(l); if (!h) return ''; return '<a href="' + h + '" class="level-pill' + (l === activeLevel ? ' is-current' : '') + '"' + (l === activeLevel ? ' aria-current="page" style="border-color:var(--accent);color:var(--accent);font-weight:700"' : '') + '>' + l + '</a>'; }).join('');
+    }
+
+    const level = C.levels.indexOf(Q.get('level')) >= 0 ? Q.get('level') : 'A1';
+    const state = await Auth.init(); Auth.renderHeader(state);
+
+    function draw() {
+      document.title = T('hub.nivel') + ' ' + level + ' — Dexamio';
+      document.getElementById('pgEyebrow').textContent = (T('hub.nivel') + ' ' + level).toUpperCase() + ' · ' + T('lvl.general').toUpperCase();
+      document.getElementById('pgTitle').textContent = T('hub.nivel') + ' ' + level;
+      document.getElementById('pgLead').textContent = T('lvl.pick.p');
+      document.getElementById('pgPills').innerHTML = levelPills(level, l => 'nivel.html?level=' + l);
+      const exams = C.menu[level] || [];
+      const extras = (C.extra && C.extra[level]) || [];
+      const general = (C.general && C.general[level]) || [];
+      const mount = document.getElementById('appMount');
+      if (!exams.length && !extras.length && !general.length) { mount.innerHTML = '<div class="lvl-empty">' + esc(T('lvl.empty')) + '</div>'; return; }
+      const grid = 'style="max-width:var(--max); margin:0 auto 40px; padding:0 24px; box-sizing:border-box;"';
+      const h2 = t => '<h2 style="max-width:var(--max); margin:0 auto 14px; padding:0 24px; box-sizing:border-box; font-size:20px;">' + esc(t) + '</h2>';
+      // Contenido por nivel (Grammatik): se cuenta con los datos del "examen" interno 'allgemein'
+      const genCards = general.map(mid => {
+        const n = (window.EXERCISES || []).filter(e => e.exam === C.generalExam && e.level === level && e.module === mid).length;
+        return '<a class="test-card" href="modul.html?exam=' + C.generalExam + '&level=' + level + '&module=' + mid + '">' +
+          '<div class="icon-badge">' + modIcon(mid) + '</div>' +
+          '<h3>' + esc(C.modules[mid] || mid) + ' · ' + level + '</h3>' +
+          '<p>' + esc(T('mod.' + mid + '.d')) + '</p>' +
+          '<div class="meta"><span>' + esc(n ? T('lvl.n', { n: n }) : '') + '</span></div>' +
+          '<div class="go">' + esc(T('card.go')) + '</div></a>'; }).join('');
+    const examLogo = id => {
+      const cfg = {
+        telc:     { bg: '#e11d48', fg: '#ffffff', txt: 'telc' },
+        goethe:   { bg: '#15803d', fg: '#ffffff', txt: 'GOETHE' },
+        oif:      { bg: '#dc2626', fg: '#ffffff', txt: 'ÖIF' },
+        oesd:     { bg: '#b91c1c', fg: '#ffffff', txt: 'ÖSD' },
+        fide:     { bg: '#dc2626', fg: '#ffffff', txt: '✚ fide' },
+        kde:      { bg: '#0284c7', fg: '#ffffff', txt: 'KDE' },
+        dtz:      { bg: '#1d4ed8', fg: '#ffffff', txt: 'DTZ' },
+        dtb:      { bg: '#0369a1', fg: '#ffffff', txt: 'DTB' },
+        dtoe:     { bg: '#991b1b', fg: '#ffffff', txt: 'DTÖ' },
+        pflege:   { bg: '#0d9488', fg: '#ffffff', txt: '✚ Pflege' },
+        testdafp: { bg: '#4338ca', fg: '#ffffff', txt: 'TestDaF' },
+        testdafd: { bg: '#2563eb', fg: '#ffffff', txt: 'TestDaF' },
+        lid:      { bg: '#1e293b', fg: '#fbbf24', txt: 'LiD' },
+        ondaf:    { bg: '#0891b2', fg: '#ffffff', txt: 'onSET' }
+      }[id] || { bg: '#334155', fg: '#ffffff', txt: String(id || '').toUpperCase() };
+      return '<span style="display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:10px;background:' + cfg.bg + ';color:' + cfg.fg + ';font-weight:800;font-size:12px;letter-spacing:.03em;box-shadow:0 2px 6px rgba(0,0,0,.18);">' + esc(cfg.txt) + '</span>';
+    };
+    const examCards = exams.map(id => { const e = examInfo(id) || {};
+          return '<a class="test-card" href="' + ((C.choice && C.choice[id]) ? C.choice[id] + '?level=' + level : 'pruefung.html?exam=' + id + '&level=' + level) + '">' +
+            '<div style="margin-bottom:10px;">' + examLogo(id) + '</div>' +
+            '<h3>' + esc(C.label[id]) + ' ' + level + '</h3>' +
+            '<p><b>' + esc(C.full[id]) + '</b><br>' + esc(T('ex.' + id + '.d')) + '</p>' +
+            '<div class="go">' + esc(T('card.go')) + '</div></a>'; }).join('') +
+        extras.map(x => '<a class="test-card" href="' + x.href + '">' +
+            '<div style="margin-bottom:10px;">' + examLogo(x.exam) + '</div>' +
+            '<h3>' + esc(x.label) + '</h3>' +
+            '<p>' + esc(T('ex.' + x.exam + '.d')) + '</p>' +
+            '<div class="go">' + esc(T('card.go')) + '</div></a>').join('');
+      mount.innerHTML = (genCards ? h2(T('lvl.general.h')) + '<div class="card-grid" ' + grid + '>' + genCards + '</div>' : '') +
+        ((examCards) ? (genCards ? h2(T('lvl.exams.h')) : '') + '<div class="card-grid" ' + grid + '>' + examCards + '</div>' : '');
+    }
+    // La gramática por nivel necesita los datos de 'allgemein' para mostrar el contador
+    if ((C.general && C.general[level] || []).length) DataLoader.load(C.generalExam, draw, { modules: [] }); else draw();
+    document.addEventListener('i18n:applied', draw);
+  })();
+  </script>
+</body>
+</html>

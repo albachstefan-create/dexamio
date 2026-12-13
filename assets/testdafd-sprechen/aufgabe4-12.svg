@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="Grafik zum Thema Arbeit und Beruf">
+<rect width="720" height="340" fill="#f8fafc"/>
+<g transform="translate(0,0)">
+<rect x="8" y="6" width="704" height="328" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#64748b">Grafik</text>
+<text x="24" y="52" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Durchschnittliche Wochenarbeitszeit von Vollzeitbeschäftigten,</text>
+<text x="24" y="70" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">2000–2022</text>
+<text x="24" y="90" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">in Stunden pro Woche</text>
+<line x1="70" y1="282.0" x2="692" y2="282.0" stroke="#e2e8f0"/>
+<text x="64" y="286.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">0</text>
+<line x1="70" y1="247.6" x2="692" y2="247.6" stroke="#e2e8f0"/>
+<text x="64" y="251.6" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">10</text>
+<line x1="70" y1="213.2" x2="692" y2="213.2" stroke="#e2e8f0"/>
+<text x="64" y="217.2" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">20</text>
+<line x1="70" y1="178.8" x2="692" y2="178.8" stroke="#e2e8f0"/>
+<text x="64" y="182.8" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">30</text>
+<line x1="70" y1="144.4" x2="692" y2="144.4" stroke="#e2e8f0"/>
+<text x="64" y="148.4" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">40</text>
+<line x1="70" y1="110.0" x2="692" y2="110.0" stroke="#e2e8f0"/>
+<text x="64" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#64748b">50</text>
+<rect x="120.8" y="141.0" width="54.0" height="141.0" rx="3" fill="#2563eb"/>
+<text x="147.8" y="136.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">41</text>
+<text x="147.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2000</text>
+<rect x="276.2" y="143.0" width="54.0" height="139.0" rx="3" fill="#2563eb"/>
+<text x="303.2" y="138.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">40,4</text>
+<text x="303.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2008</text>
+<rect x="431.8" y="144.4" width="54.0" height="137.6" rx="3" fill="#2563eb"/>
+<text x="458.8" y="139.4" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">40</text>
+<text x="458.8" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2015</text>
+<rect x="587.2" y="146.1" width="54.0" height="135.9" rx="3" fill="#2563eb"/>
+<text x="614.2" y="141.1" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="600" fill="#0f172a">39,5</text>
+<text x="614.2" y="298" font-family="Arial, Helvetica, sans-serif" font-size="11.5" text-anchor="middle" fill="#334155">2022</text>
+<text x="24" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Quelle: Statistik (erfundene Daten)</text>
+</g>
+</svg>

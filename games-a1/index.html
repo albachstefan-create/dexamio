@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 Spiele — Grammatik · Artikel · Vokabular | Dexamio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #131f24;
+    --muted: #5b6770;
+    --border: #e2e8f0;
+    --accent: #1cb0f6;
+    --accent-dark: #0e8cc7;
+    --green: #58cc02;
+    --green-dark: #46a302;
+    --red: #ff4b4b;
+    --red-dark: #d93535;
+    --gold: #ffc800;
+    --der: #2563eb;
+    --der-bg: #eff6ff;
+    --die: #e11d48;
+    --die-bg: #fff1f2;
+    --das: #059669;
+    --das-bg: #ecfdf5;
+    --radius: 18px;
+  }
+  html[data-theme="dark"] {
+    --bg: #0b1120;
+    --card: #111827;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+  }
+  html[data-theme="dark"] .topbar,
+  html[data-theme="dark"] .hud,
+  html[data-theme="dark"] .mode-tab,
+  html[data-theme="dark"] .opt-btn,
+  html[data-theme="dark"] .word-tile,
+  html[data-theme="dark"] .match-card,
+  html[data-theme="dark"] .chip,
+  html[data-theme="dark"] .select-pill,
+  html[data-theme="dark"] .back-btn,
+  html[data-theme="dark"] .icon-btn,
+  html[data-theme="dark"] .btn-secondary {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .mode-tab.active {
+    background: linear-gradient(135deg, #1e293b 0%, #0f2942 100%);
+  }
+  html[data-theme="dark"] .redemittel-box,
+  html[data-theme="dark"] .sentence-slot,
+  html[data-theme="dark"] .stat-card {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .play-frame-bar,
+  html[data-theme="dark"] .exam-pill {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .progress-track {
+    background: #334155;
+  }
+  html[data-theme="dark"] .stempi-speak-box {
+    background: #1e293b;
+    border-color: #854d0e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all .15s;
+  }
+  .back-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .exam-pill {
+    background: #eef6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    letter-spacing: .03em;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .select-pill {
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .icon-btn {
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  .wrap {
+    max-width: 820px;
+    width: 100%;
+    margin: 24px auto 48px;
+    padding: 0 18px;
+    flex: 1;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 860px) {
+    .mode-tabs { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { margin: 14px auto 32px; padding: 0 12px; }
+    .mode-tab { padding: 9px 10px; gap: 7px; border-radius: 12px; }
+    .mode-tab .emoji { font-size: 19px; }
+    .mode-tab strong { font-size: 13px; }
+    .mode-tab small { display: none; }
+    .sub-controls { flex-wrap: nowrap; gap: 8px; }
+    .sub-controls .chip-group {
+      flex: 1;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .sub-controls .chip-group::-webkit-scrollbar { display: none; }
+    .chip { flex-shrink: 0; min-height: 38px; display: inline-flex; align-items: center; }
+    .stage { padding: 18px 14px; }
+    .play-frame { height: 620px; }
+  }
+  .stempi-speak-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border: 1.5px solid #fde68a;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .stempi-speak-box img { flex-shrink: 0; }
+  .redemittel-box {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .redemittel-box ul { margin: 6px 0 0 18px; padding: 0; }
+  .rec-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .rec-btn {
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: none;
+    border-bottom: 4px solid #b91c1c;
+    background: #ef4444;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rec-btn.recording {
+    background: #131f24;
+    border-bottom-color: #000;
+    animation: pulseRec 1.1s infinite;
+  }
+  @keyframes pulseRec {
+    0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.45); }
+    50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+  }
+  .rec-status {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .muster-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #ecfdf5;
+    border: 1.5px solid #a7f3d0;
+    color: #065f46;
+    font-size: 14px;
+    display: none;
+  }
+  .muster-box.show { display: block; }
+  .play-frame-wrap {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(19, 31, 36, .05);
+  }
+  .play-frame-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .play-frame {
+    width: 100%;
+    height: 760px;
+    border: none;
+    display: block;
+    background: #fff;
+  }
+  .mode-tab {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+  }
+  .mode-tab:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .mode-tab.active {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, #fff 0%, #eaf8ff 100%);
+    box-shadow: 0 6px 18px rgba(28, 176, 246, .14);
+  }
+  .mode-tab .emoji { font-size: 24px; }
+  .mode-tab strong { display: block; font-size: 15px; color: var(--ink); }
+  .mode-tab small { display: block; font-size: 12px; color: var(--muted); }
+
+  .hud {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .hud-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .progress-track {
+    flex: 1;
+    min-width: 140px;
+    height: 12px;
+    background: #e9eef5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green) 0%, #7ae823 100%);
+    width: 0%;
+    transition: width .3s ease;
+    border-radius: 999px;
+  }
+
+  .sub-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .stage {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 24px;
+    box-shadow: 0 10px 30px rgba(19, 31, 36, .05);
+  }
+  .lesson-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    margin-bottom: 12px;
+  }
+  .prompt-title {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 4px 0 8px;
+    line-height: 1.3;
+  }
+  .prompt-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0 0 20px;
+  }
+
+  /* Artikel 3-button row */
+  .artikel-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .art-btn {
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    border-radius: 16px;
+    padding: 18px 12px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    background: #fff;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .art-btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 3px; }
+  .art-btn[data-art="der"] { color: var(--der); border-color: #bfdbfe; background: var(--der-bg); }
+  .art-btn[data-art="die"] { color: var(--die); border-color: #fecdd3; background: var(--die-bg); }
+  .art-btn[data-art="das"] { color: var(--das); border-color: #a7f3d0; background: var(--das-bg); }
+  .art-btn.correct { background: var(--green) !important; color: #fff !important; border-color: var(--green-dark) !important; }
+  .art-btn.wrong { background: var(--red) !important; color: #fff !important; border-color: var(--red-dark) !important; }
+
+  /* 4-option grid */
+  .opts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 560px) {
+    .opts-grid, .mode-tabs { grid-template-columns: 1fr; }
+    .artikel-btns { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 15px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all .12s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #f8fcff; }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .opt-btn.correct { background: #ecfdf5; border-color: var(--green); color: #166534; }
+  .opt-btn.wrong { background: #fef2f2; border-color: var(--red); color: #991b1b; }
+
+  /* Satzbau Puzzle */
+  .sentence-slot {
+    min-height: 64px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #f8fafc;
+    margin-bottom: 16px;
+  }
+  .tile-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .word-tile {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .word-tile.used { opacity: .3; pointer-events: none; }
+  .word-tile.placed { background: #eaf8ff; border-color: var(--accent); }
+
+  /* Match Pairs */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .match-card {
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all .12s;
+  }
+  .match-card.selected { border-color: var(--accent); background: #e0f4ff; transform: scale(1.02); }
+  .match-card.matched { border-color: var(--green); background: #ecfdf5; color: #166534; opacity: .65; pointer-events: none; }
+  .match-card.shake { border-color: var(--red); background: #fef2f2; animation: shake .3s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* Feedback banner */
+  .feedback {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .feedback.show { display: flex; }
+  .feedback.ok { background: #ecfdf5; border: 1.5px solid #86efac; color: #166534; }
+  .feedback.bad { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; }
+  .btn-primary {
+    padding: 11px 20px;
+    border-radius: 12px;
+    border: none;
+    border-bottom: 4px solid var(--accent-dark);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-primary:hover { filter: brightness(1.04); }
+  .btn-green {
+    background: var(--green);
+    border-bottom-color: var(--green-dark);
+  }
+  .btn-secondary {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .summary-box {
+    text-align: center;
+    padding: 18px 10px;
+  }
+  .summary-box h2 { font-size: 28px; margin: 10px 0 6px; }
+  .summary-stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .stat-card {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 20px;
+    min-width: 120px;
+  }
+  .stat-card strong { display: block; font-size: 24px; color: var(--accent-dark); }
+  .stat-card span { font-size: 12px; color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a id="backLink" href="../pruefung.html?exam=goethe&level=A1" class="back-btn">← <span id="backText">Zurück</span></a>
+      <span id="examBadge" class="exam-pill">A1 · GAMES</span>
+    </div>
+    <div class="topbar-right">
+      <select id="bookFilter" class="select-pill" aria-label="Themenbereich">
+        <option value="all">Alle Themen</option>
+        <option value="1">Alltag, Essen & Freizeit</option>
+        <option value="2">Beruf, Gesundheit & Stadt</option>
+      </select>
+      <select id="langSel" class="select-pill" aria-label="Sprache">
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="en">English</option>
+      </select>
+      <a href="../vokabelheft.html" class="back-btn" style="padding:6px 10px;font-size:13px;">📘 Vokabelheft</a>
+      <button id="themeBtn" class="icon-btn" title="Theme">🌙</button>
+      <button id="soundBtn" class="icon-btn" title="Sound">🔊</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="mode-tabs">
+      <button class="mode-tab" data-mode="grammatik">
+        <span class="emoji">🧩</span>
+        <div>
+          <strong id="tabGramTitle">Grammatik-Spiel</strong>
+          <small id="tabGramSub">Satzbau & Lücken</small>
+        </div>
+      </button>
+      <button class="mode-tab" data-mode="artikel">
+        <span class="emoji">🏷️</span>
+        <div>
+          <strong id="tabArtTitle">Artikel-Spiel</strong>
+          <small id="tabArtSub">der · die · das · ein/kein</small>
+        </div>
+      </button>
+      <button class="mode-tab" data-mode="vokabular">
+        <span class="emoji">🗂️</span>
+        <div>
+          <strong id="tabVokTitle">Vokabular-Spiel</strong>
+          <small id="tabVokSub">Paar-Match & Blitz-Quiz</small>
+        </div>
+      </button>
+      <button class="mode-tab" data-mode="sprechen">
+        <span class="emoji">🗣️</span>
+        <div>
+          <strong id="tabSprekTitle">Sprechen-Spiel</strong>
+          <small id="tabSprekSub">Stempi & Aufnahme</small>
+        </div>
+      </button>
+      <button class="mode-tab" data-mode="wiesagtman">
+        <span class="emoji">🎤</span>
+        <div>
+          <strong id="tabPlayTitle">Wie sagt man?</strong>
+          <small id="tabPlaySub">2–3 Spieler · Live-Mikrofon</small>
+        </div>
+      </button>
+    </div>
+
+    <div id="hudBar" class="hud">
+      <div class="hud-stat">⭐ <span id="scoreVal">0</span> XP</div>
+      <div class="hud-stat">🔥 <span id="streakVal">0</span></div>
+      <div class="progress-track"><div id="progFill" class="progress-fill"></div></div>
+      <div class="hud-stat"><span id="roundVal">1 / 12</span></div>
+    </div>
+
+    <div id="subControls" class="sub-controls">
+      <div id="subModeChips" class="chip-group"></div>
+      <button id="restartBtn" class="btn-secondary">↻ Neue Runde</button>
+    </div>
+
+    <section id="stage" class="stage"></section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/vokabelheft.js"></script>
+  <script src="data-a1.js"></script>
+  <script>
+  (async function () {
+    if (window.Auth && Auth.init) { try { await Auth.init(); } catch (_) {} }
+    const D = window.GAMES_A1_DATA;
+    const Q = new URLSearchParams(location.search);
+    const exam = (Q.get('exam') || 'goethe').toLowerCase();
+    const examNames = { goethe: 'Goethe A1', telc: 'telc A1', oif: 'ÖIF A1', oesd: 'ÖSD A1', fide: 'fide A1' };
+
+    let mode = ['grammatik', 'artikel', 'vokabular', 'sprechen', 'wiesagtman'].includes(Q.get('mode')) ? Q.get('mode') : 'grammatik';
+    let subMode = 'mix';
+    let sprechenThemaId = D.sprechenThemen[0].id;
+    let book = 'all';
+    let lang = (localStorage.getItem('nivelo_lang') || 'de');
+    if (!['de', 'fr', 'es', 'en'].includes(lang)) lang = 'en';
+    let soundOn = true;
+
+    const backLink = document.getElementById('backLink');
+    backLink.href = '../pruefung.html?exam=' + encodeURIComponent(exam) + '&level=A1';
+    document.getElementById('examBadge').textContent = (examNames[exam] || 'A1') + ' · Games';
+
+    const langSel = document.getElementById('langSel');
+    langSel.value = lang;
+    const bookFilter = document.getElementById('bookFilter');
+    const soundBtn = document.getElementById('soundBtn');
+    const stage = document.getElementById('stage');
+    const subChips = document.getElementById('subModeChips');
+
+    const UI = {
+      de: {
+        back: 'Zurück zu ' + (examNames[exam] || 'A1'),
+        restart: '↻ Neue Runde',
+        check: 'Prüfen',
+        next: 'Weiter →',
+        clear: 'Leeren',
+        puzzleHint: 'Klicke die Wörter in der richtigen Reihenfolge an:',
+        matchHint: 'Verbinde die deutschen Wörter mit der passenden Bedeutung:',
+        doneTitle: 'Runde geschafft!',
+        xp: 'Punkte',
+        acc: 'Genauigkeit',
+        bestStreak: 'Beste Serie',
+        retryMissed: 'Fehler wiederholen',
+        newRound: 'Neue Runde spielen',
+        correct: 'Richtig!',
+        wrong: 'Fast!'
+      },
+      es: {
+        back: 'Volver a ' + (examNames[exam] || 'A1'),
+        restart: '↻ Nueva ronda',
+        check: 'Comprobar',
+        next: 'Siguiente →',
+        clear: 'Limpiar',
+        puzzleHint: 'Haz clic en las palabras en el orden correcto:',
+        matchHint: 'Une cada palabra alemana con su significado:',
+        doneTitle: '¡Ronda completada!',
+        xp: 'Puntos',
+        acc: 'Precisión',
+        bestStreak: 'Mejor racha',
+        retryMissed: 'Repasar errores',
+        newRound: 'Jugar otra ronda',
+        correct: '¡Correcto!',
+        wrong: '¡Casi!'
+      },
+      en: {
+        back: 'Back to ' + (examNames[exam] || 'A1'),
+        restart: '↻ New round',
+        check: 'Check',
+        next: 'Next →',
+        clear: 'Clear',
+        puzzleHint: 'Tap the words in the right order:',
+        matchHint: 'Match each German word with its meaning:',
+        doneTitle: 'Round complete!',
+        xp: 'Points',
+        acc: 'Accuracy',
+        bestStreak: 'Best streak',
+        retryMissed: 'Practice mistakes',
+        newRound: 'Play new round',
+        correct: 'Correct!',
+        wrong: 'Not quite!'
+      },
+      fr: {
+        back: 'Retour à ' + (examNames[exam] || 'A1'),
+        restart: '↻ Nouvelle manche',
+        check: 'Vérifier',
+        next: 'Suivant →',
+        clear: 'Effacer',
+        puzzleHint: 'Cliquez sur les mots dans le bon ordre :',
+        matchHint: 'Associez chaque mot allemand à sa traduction :',
+        doneTitle: 'Manche terminée !',
+        xp: 'Points',
+        acc: 'Précision',
+        bestStreak: 'Meilleure série',
+        retryMissed: 'Revoir les erreurs',
+        newRound: 'Rejouer',
+        correct: 'Correct !',
+        wrong: 'Presque !'
+      }
+    };
+
+    const t = k => (UI[lang] && UI[lang][k]) || UI.de[k];
+
+    // Tiny WebAudio feedback
+    let audioCtx = null;
+    function beep(ok) {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = ok ? 'triangle' : 'sawtooth';
+        o.frequency.setValueAtTime(ok ? 580 : 220, audioCtx.currentTime);
+        if (ok) o.frequency.exponentialRampToValueAtTime(860, audioCtx.currentTime + 0.11);
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.17);
+      } catch (_) {}
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const byBook = item => book === 'all' || String(item.book) === String(book);
+
+    let queue = [];
+    let idx = 0;
+    let score = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let correctCount = 0;
+    let totalAnswered = 0;
+    let missed = [];
+    let locked = false;
+
+    function buildSubChips() {
+      if (mode === 'wiesagtman') { subChips.innerHTML = ''; return; }
+      if (mode === 'sprechen') {
+        subChips.innerHTML = D.sprechenThemen.map(th =>
+          `<button class="chip ${sprechenThemaId === th.id ? 'active' : ''}" data-thema="${th.id}">${th.icon} ${th.title}</button>`
+        ).join('');
+        subChips.querySelectorAll('.chip').forEach(btn => {
+          btn.onclick = () => { sprechenThemaId = btn.dataset.thema; startRound(); };
+        });
+        return;
+      }
+      const defs = {
+        grammatik: [
+          { id: 'mix', label: 'Mix (Puzzle + Lücken)' },
+          { id: 'puzzle', label: '🧩 Satzbau-Puzzle' },
+          { id: 'quiz', label: '⚡ Lücken-Blitz' }
+        ],
+        artikel: [
+          { id: 'mix', label: 'Mix (der/die/das + Satz)' },
+          { id: 'nouns', label: '🏷️ der · die · das' },
+          { id: 'sentences', label: '📝 ein / kein / Akkusativ' }
+        ],
+        vokabular: [
+          { id: 'mix', label: 'Mix (Match + Quiz)' },
+          { id: 'match', label: '🔗 Paar-Match' },
+          { id: 'quiz', label: '⚡ Blitz-Quiz' }
+        ]
+      }[mode];
+      subChips.innerHTML = defs.map(d =>
+        `<button class="chip ${subMode === d.id ? 'active' : ''}" data-sub="${d.id}">${d.label}</button>`
+      ).join('');
+      subChips.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => { subMode = btn.dataset.sub; startRound(); };
+      });
+    }
+
+    function startRound(customQueue) {
+      document.getElementById('backText').textContent = t('back');
+      document.getElementById('restartBtn').textContent = t('restart');
+      document.querySelectorAll('.mode-tab').forEach(el => {
+        el.classList.toggle('active', el.dataset.mode === mode);
+      });
+      const isPlay = mode === 'wiesagtman';
+      document.getElementById('hudBar').style.display = isPlay ? 'none' : 'flex';
+      document.getElementById('subControls').style.display = isPlay ? 'none' : 'flex';
+      bookFilter.style.display = (isPlay || mode === 'sprechen') ? 'none' : '';
+      soundBtn.style.display = isPlay ? 'none' : '';
+      if (isPlay) {
+        stage.className = 'play-frame-wrap';
+        const playUrl = `../play-a1/index.html?exam=${encodeURIComponent(exam)}&from=dexamio`;
+        stage.innerHTML = `
+          <div class="play-frame-bar">
+            <span>🎤 Wie sagt man?</span>
+            <a href="${playUrl}" target="_blank" rel="noopener" class="back-btn" style="padding:5px 10px;font-size:12px;">↗ Vollbild</a>
+          </div>
+          <iframe class="play-frame" src="${playUrl}" allow="microphone"></iframe>
+        `;
+        return;
+      }
+      stage.className = 'stage';
+      buildSubChips();
+
+      idx = 0; score = 0; streak = 0; bestStreak = 0; correctCount = 0; totalAnswered = 0;
+      if (customQueue && customQueue.length) {
+        queue = customQueue;
+        missed = [];
+      } else {
+        missed = [];
+        if (mode === 'artikel') {
+          const nouns = shuffle(D.artikelNouns.filter(byBook)).map(x => ({ kind: 'art-noun', data: x }));
+          const sents = shuffle(D.artikelSentences.filter(byBook)).map(x => ({ kind: 'art-sent', data: x }));
+          if (subMode === 'nouns') queue = nouns.slice(0, 14);
+          else if (subMode === 'sentences') queue = sents.slice(0, 12);
+          else queue = shuffle([...nouns.slice(0, 8), ...sents.slice(0, 4)]);
+        } else if (mode === 'grammatik') {
+          const puz = shuffle(D.grammatikPuzzles.filter(byBook)).map(x => ({ kind: 'gram-puzzle', data: x }));
+          const qz = shuffle(D.grammatikQuiz.filter(byBook)).map(x => ({ kind: 'gram-quiz', data: x }));
+          if (subMode === 'puzzle') queue = puz.slice(0, 10);
+          else if (subMode === 'quiz') queue = qz.slice(0, 12);
+          else queue = shuffle([...puz.slice(0, 5), ...qz.slice(0, 7)]);
+        } else if (mode === 'sprechen') {
+          const th = D.sprechenThemen.find(t => t.id === sprechenThemaId) || D.sprechenThemen[0];
+          queue = th.cards.map((c, i) => ({ kind: 'sprechen-card', data: { ...c, themaTitle: th.title, themaIcon: th.icon, partNum: i + 1, totalParts: th.cards.length } }));
+        } else {
+          const sets = shuffle(D.vokabularSets.filter(byBook)).map(x => ({ kind: 'vok-match', data: x }));
+          const qz = shuffle(D.vokabularQuiz.filter(byBook)).map(x => ({ kind: 'vok-quiz', data: x }));
+          if (subMode === 'match') queue = sets.slice(0, 4);
+          else if (subMode === 'quiz') queue = qz.slice(0, 12);
+          else queue = shuffle([...sets.slice(0, 2), ...qz.slice(0, 8)]);
+        }
+      }
+      renderCurrent();
+    }
+
+    function updateHud() {
+      document.getElementById('scoreVal').textContent = score;
+      document.getElementById('streakVal').textContent = streak;
+      const total = Math.max(1, queue.length);
+      document.getElementById('roundVal').textContent = Math.min(idx + 1, total) + ' / ' + total;
+      document.getElementById('progFill').style.width = Math.round((idx / total) * 100) + '%';
+    }
+
+    function recordResult(ok, item, detailText) {
+      totalAnswered++;
+      if (ok) {
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        correctCount++;
+        score += 10 + Math.min(streak, 5) * 2;
+      } else {
+        streak = 0;
+        missed.push(item);
+      }
+      beep(ok);
+      updateHud();
+      const fb = document.getElementById('feedbackBox');
+      if (fb) {
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+        document.getElementById('feedbackText').innerHTML = `<strong>${ok ? t('correct') : t('wrong')}</strong> ${detailText || ''}`;
+      }
+    }
+
+    function renderCurrent() {
+      locked = false;
+      updateHud();
+      if (idx >= queue.length) { renderSummary(); return; }
+      const item = queue[idx];
+      if (item.kind === 'art-noun') renderArtNoun(item);
+      else if (item.kind === 'art-sent') renderArtSent(item);
+      else if (item.kind === 'gram-puzzle') renderGramPuzzle(item);
+      else if (item.kind === 'gram-quiz' || item.kind === 'vok-quiz') renderMcQuiz(item);
+      else if (item.kind === 'vok-match') renderVokMatch(item);
+      else if (item.kind === 'sprechen-card') renderSprechenCard(item);
+    }
+
+    function feedbackHtml() {
+      return `<div id="feedbackBox" class="feedback">
+        <div id="feedbackText"></div>
+        <button id="nextBtn" class="btn-primary">${t('next')}</button>
+      </div>`;
+    }
+
+    function bindNext() {
+      const btn = document.getElementById('nextBtn');
+      if (btn) btn.onclick = () => { idx++; renderCurrent(); };
+    }
+
+    function renderArtNoun(item) {
+      const x = item.data;
+      const tr = lang === 'es' ? x.es : lang === 'en' ? x.en : `${x.es} / ${x.en}`;
+      stage.innerHTML = `
+        <span class="lesson-badge">A1 · Artikel</span>
+        <div class="prompt-title">___ ${x.w}</div>
+        <p class="prompt-sub">${tr}</p>
+        <div class="artikel-btns">
+          <button class="art-btn" data-art="der">1 · der</button>
+          <button class="art-btn" data-art="die">2 · die</button>
+          <button class="art-btn" data-art="das">3 · das</button>
+        </div>
+        ${feedbackHtml()}
+      `;
+      stage.querySelectorAll('.art-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (locked) return;
+          locked = true;
+          const pick = btn.dataset.art;
+          const ok = pick === x.a;
+          stage.querySelectorAll('.art-btn').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.art === x.a) b.classList.add('correct');
+            else if (b === btn && !ok) b.classList.add('wrong');
+          });
+          recordResult(ok, item, `<b>${x.a} ${x.w}</b> (Pl.: ${x.pl}) — ${x.tip} <button type=\"button\" class=\"btn-secondary\" style=\"padding:4px 9px;font-size:12px;margin-left:6px;\" onclick=\"Vokabelheft.add({word:'${x.a} ${x.w}',note:'${x.es} / ${x.en}'});this.textContent='✓ Gespeichert'\">📘 + Vokabelheft</button>`);
+        };
+      });
+      bindNext();
+    }
+
+    function renderArtSent(item) {
+      const x = item.data;
+      const opts = shuffle(x.opts);
+      stage.innerHTML = `
+        <span class="lesson-badge">A1 · Artikel im Satz</span>
+        <div class="prompt-title">${x.q}</div>
+        <p class="prompt-sub">Artikel im Satz</p>
+        <div class="opts-grid">
+          ${opts.map((o, i) => `<button class="opt-btn" data-val="${o}"><span class="opt-key">${i + 1}</span><span>${o}</span></button>`).join('')}
+        </div>
+        ${feedbackHtml()}
+      `;
+      stage.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (locked) return;
+          locked = true;
+          const pick = btn.dataset.val;
+          const ok = pick === x.ans;
+          stage.querySelectorAll('.opt-btn').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.val === x.ans) b.classList.add('correct');
+            else if (b === btn && !ok) b.classList.add('wrong');
+          });
+          recordResult(ok, item, x.exp);
+        };
+      });
+      bindNext();
+    }
+
+    function renderMcQuiz(item) {
+      const x = item.data;
+      const correctVal = x.opts[x.ans];
+      const opts = shuffle(x.opts);
+      stage.innerHTML = `
+        <span class="lesson-badge">A1 · Artikel im Satz</span>
+        <div class="prompt-title">${x.q}</div>
+        <p class="prompt-sub">${item.kind === 'gram-quiz' ? 'Grammatik' : 'Vokabular'}</p>
+        <div class="opts-grid">
+          ${opts.map((o, i) => `<button class="opt-btn" data-val="${o}"><span class="opt-key">${i + 1}</span><span>${o}</span></button>`).join('')}
+        </div>
+        ${feedbackHtml()}
+      `;
+      stage.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (locked) return;
+          locked = true;
+          const pick = btn.dataset.val;
+          const ok = pick === correctVal;
+          stage.querySelectorAll('.opt-btn').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.val === correctVal) b.classList.add('correct');
+            else if (b === btn && !ok) b.classList.add('wrong');
+          });
+          recordResult(ok, item, x.exp);
+        };
+      });
+      bindNext();
+    }
+
+    function renderGramPuzzle(item) {
+      const x = item.data;
+      const bank = shuffle(x.tiles.map((text, i) => ({ id: i, text })));
+      let picked = [];
+
+      function paint() {
+        const slot = document.getElementById('puzSlot');
+        const bankEl = document.getElementById('puzBank');
+        slot.innerHTML = picked.map((p, pos) =>
+          `<button class="word-tile placed" data-pos="${pos}">${p.text}</button>`
+        ).join('');
+        bankEl.innerHTML = bank.map(b => {
+          const isUsed = picked.some(p => p.id === b.id);
+          return `<button class="word-tile ${isUsed ? 'used' : ''}" data-id="${b.id}">${b.text}</button>`;
+        }).join('');
+
+        slot.querySelectorAll('.word-tile').forEach(el => {
+          el.onclick = () => {
+            if (locked) return;
+            picked.splice(Number(el.dataset.pos), 1);
+            paint();
+          };
+        });
+        bankEl.querySelectorAll('.word-tile').forEach(el => {
+          el.onclick = () => {
+            if (locked) return;
+            const obj = bank.find(b => b.id === Number(el.dataset.id));
+            if (obj && !picked.some(p => p.id === obj.id)) {
+              picked.push(obj);
+              paint();
+            }
+          };
+        });
+      }
+
+      stage.innerHTML = `
+        <span class="lesson-badge">A1 · Satzbau</span>
+        <p class="prompt-sub">${t('puzzleHint')}</p>
+        <div id="puzSlot" class="sentence-slot"></div>
+        <div id="puzBank" class="tile-bank"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="checkPuzBtn" class="btn-primary btn-green">${t('check')}</button>
+          <button id="clearPuzBtn" class="btn-secondary">${t('clear')}</button>
+        </div>
+        ${feedbackHtml()}
+      `;
+      paint();
+
+      document.getElementById('clearPuzBtn').onclick = () => { if (!locked) { picked = []; paint(); } };
+      document.getElementById('checkPuzBtn').onclick = () => {
+        if (locked || !picked.length) return;
+        locked = true;
+        const built = picked.map(p => p.text).join(' ');
+        const ok = built === x.ans;
+        recordResult(ok, item, `<b>${x.ans}</b> — ${x.exp}`);
+      };
+      bindNext();
+    }
+
+    function renderVokMatch(item) {
+      const set = item.data;
+      const subset = shuffle(set.items).slice(0, 6);
+      const left = shuffle(subset.map((w, i) => ({ id: i, text: w.de })));
+      const right = shuffle(subset.map((w, i) => ({ id: i, text: lang === 'en' ? w.en : w.es })));
+      let selL = null;
+      let selR = null;
+      let matchedIds = new Set();
+
+      stage.innerHTML = `
+        <span class="lesson-badge">${set.topic}</span>
+        <p class="prompt-sub">${t('matchHint')}</p>
+        <div class="match-grid">
+          <div class="match-col" id="colL">
+            ${left.map(c => `<button class="match-card" data-side="L" data-id="${c.id}">${c.text}</button>`).join('')}
+          </div>
+          <div class="match-col" id="colR">
+            ${right.map(c => `<button class="match-card" data-side="R" data-id="${c.id}">${c.text}</button>`).join('')}
+          </div>
+        </div>
+        ${feedbackHtml()}
+      `;
+
+      function tryPair() {
+        if (selL === null || selR === null) return;
+        const lBtn = stage.querySelector(`#colL [data-id="${selL}"]`);
+        const rBtn = stage.querySelector(`#colR [data-id="${selR}"]`);
+        if (selL === selR) {
+          matchedIds.add(selL);
+          lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+          lBtn.classList.add('matched'); rBtn.classList.add('matched');
+          score += 10; streak++; if (streak > bestStreak) bestStreak = streak;
+          beep(true);
+          updateHud();
+          selL = null; selR = null;
+          if (matchedIds.size === subset.length) {
+            totalAnswered++; correctCount++;
+            const fb = document.getElementById('feedbackBox');
+            fb.className = 'feedback show ok';
+            document.getElementById('feedbackText').innerHTML = `<strong>${t('correct')}</strong> ${set.topic}`;
+          }
+        } else {
+          streak = 0; beep(false); updateHud();
+          lBtn.classList.add('shake'); rBtn.classList.add('shake');
+          setTimeout(() => {
+            lBtn.classList.remove('selected', 'shake');
+            rBtn.classList.remove('selected', 'shake');
+          }, 350);
+          selL = null; selR = null;
+        }
+      }
+
+      stage.querySelectorAll('.match-card').forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.id);
+          if (matchedIds.has(id)) return;
+          if (btn.dataset.side === 'L') {
+            stage.querySelectorAll('#colL .match-card').forEach(b => b.classList.remove('selected'));
+            selL = id; btn.classList.add('selected');
+          } else {
+            stage.querySelectorAll('#colR .match-card').forEach(b => b.classList.remove('selected'));
+            selR = id; btn.classList.add('selected');
+          }
+          tryPair();
+        };
+      });
+      bindNext();
+    }
+
+    function renderSprechenCard(item) {
+      const x = item.data;
+      let mediaRec = null;
+      let chunks = [];
+      let recTimer = null;
+      let sec = 0;
+      let recog = null;
+      let transcriptText = '';
+
+      stage.innerHTML = `
+        <span class="lesson-badge">${x.themaIcon} ${x.themaTitle} · Teil ${x.partNum}/${x.totalParts}</span>
+        <div class="stempi-speak-box">
+          <img src="../assets/stempi-speaker.svg" alt="Stempi" width="54" height="64">
+          <div>
+            <strong style="display:block;font-size:15px;margin-bottom:4px;">Stempi fragt dich:</strong>
+            <div style="font-size:20px;font-weight:800;line-height:1.35;">${x.q}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <button id="ttsBtn" class="btn-secondary">🔊 Stempi vorlesen lassen</button>
+          <button id="musterBtn" class="btn-secondary">💡 Musterantwort zeigen</button>
+        </div>
+        <div class="redemittel-box">
+          <strong>Hilfreiche Redemittel (A1):</strong>
+          <ul>${x.redemittel.map(r => `<li>${r}</li>`).join('')}</ul>
+        </div>
+        <div id="musterBox" class="muster-box">
+          <strong>Musterantwort:</strong> ${x.muster}
+        </div>
+        <div class="rec-controls">
+          <button id="recBtn" class="rec-btn">🎙️ Aufnahme starten</button>
+          <span id="recStatus" class="rec-status">Bereit für deine Aufnahme</span>
+        </div>
+        <div id="audioPlayback"></div>
+        <div id="transcriptBox" style="font-size:13px;color:var(--muted);margin-top:6px;"></div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="speakDoneBtn" class="btn-primary btn-green">✓ Gesprochen & +15 XP</button>
+        </div>
+      `;
+
+      document.getElementById('ttsBtn').onclick = () => {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(x.q);
+          u.lang = 'de-DE';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        }
+      };
+
+      document.getElementById('musterBtn').onclick = () => {
+        document.getElementById('musterBox').classList.toggle('show');
+      };
+
+      const recBtn = document.getElementById('recBtn');
+      const recStatus = document.getElementById('recStatus');
+      const playback = document.getElementById('audioPlayback');
+      const trBox = document.getElementById('transcriptBox');
+
+      function stopAll() {
+        if (recTimer) { clearInterval(recTimer); recTimer = null; }
+        if (recog) { try { recog.stop(); } catch (_) {} recog = null; }
+        if (mediaRec && mediaRec.state !== 'inactive') { mediaRec.stop(); }
+        recBtn.classList.remove('recording');
+        recBtn.textContent = '🎙️ Nochmal aufnehmen';
+      }
+
+      recBtn.onclick = async () => {
+        if (mediaRec && mediaRec.state === 'recording') {
+          stopAll();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          recStatus.textContent = 'Mikrofon im Browser nicht verfügbar — sprich laut und klicke auf „Gesprochen“!';
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = [];
+          transcriptText = '';
+          mediaRec = new MediaRecorder(stream);
+          mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          mediaRec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(chunks, { type: 'audio/webm' });
+            const url = URL.createObjectURL(blob);
+            playback.innerHTML = `<audio controls src="${url}" style="width:100%;margin-top:8px;"></audio>`;
+            recStatus.textContent = `Aufnahme gespeichert (${sec}s) — hör sie dir an!`;
+          };
+          mediaRec.start();
+          sec = 0;
+          recBtn.classList.add('recording');
+          recBtn.textContent = '⏹️ Aufnahme stoppen';
+          recStatus.textContent = 'Aufnahme läuft… 0s';
+          recTimer = setInterval(() => { sec++; recStatus.textContent = `Aufnahme läuft… ${sec}s`; }, 1000);
+
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SR) {
+            try {
+              recog = new SR();
+              recog.lang = 'de-DE';
+              recog.continuous = true;
+              recog.interimResults = true;
+              recog.onresult = ev => {
+                transcriptText = Array.from(ev.results).map(r => r[0].transcript).join(' ');
+                trBox.innerHTML = `<strong>Erkannt:</strong> „${transcriptText}“`;
+              };
+              recog.start();
+            } catch (_) {}
+          }
+        } catch (err) {
+          recStatus.textContent = 'Mikrofon-Zugriff nicht erteilt — du kannst trotzdem laut üben und +15 XP sammeln!';
+        }
+      };
+
+      document.getElementById('speakDoneBtn').onclick = () => {
+        stopAll();
+        totalAnswered++;
+        correctCount++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        score += 15;
+        beep(true);
+        idx++;
+        renderCurrent();
+      };
+    }
+
+    function renderSummary() {
+      document.getElementById('progFill').style.width = '100%';
+      const acc = totalAnswered ? Math.round((correctCount / totalAnswered) * 100) : 100;
+      const gp = (window.Progress && Progress.recordGameXp && score > 0) ? Progress.recordGameXp(score) : { previewOnly: true, xpEarned: score };
+      const xpMsg = gp.previewOnly
+        ? `<p style="font-size:13px;color:var(--muted);margin:0 0 14px;">✨ <b>Vorschau (ohne Profil):</b> +${score} XP werden im Gratis-Test nicht gespeichert. <a href="../login.html" style="color:var(--accent-dark);font-weight:700;">Profil erstellen →</a></p>`
+        : `<p style="font-size:14px;color:#059669;font-weight:700;margin:0 0 14px;">⚡ +${gp.xpEarned} XP deinem Profil gutgeschrieben! (Level ${gp.levelInfo.level} · ${gp.levelInfo.totalXp} XP)${gp.leveledUp ? ' 🎉 LEVEL UP!' : ''}</p>`;
+      stage.innerHTML = `
+        <div class="summary-box">
+          <img src="../assets/stempi-happy.svg" alt="Stempi" width="76" height="90">
+          <h2>${t('doneTitle')}</h2>
+          <div class="summary-stats">
+            <div class="stat-card"><strong>${score}</strong><span>${t('xp')}</span></div>
+            <div class="stat-card"><strong>${acc}%</strong><span>${t('acc')}</span></div>
+            <div class="stat-card"><strong>🔥 ${bestStreak}</strong><span>${t('bestStreak')}</span></div>
+          </div>
+          ${xpMsg}
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            ${missed.length ? `<button id="retryMissedBtn" class="btn-secondary">${t('retryMissed')} (${missed.length})</button>` : ''}
+            <button id="playAgainBtn" class="btn-primary btn-green">${t('newRound')}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('playAgainBtn').onclick = () => startRound();
+      const rm = document.getElementById('retryMissedBtn');
+      if (rm) rm.onclick = () => startRound(missed.slice());
+    }
+
+    // Event bindings
+    document.querySelectorAll('.mode-tab').forEach(el => {
+      el.onclick = () => { mode = el.dataset.mode; subMode = 'mix'; startRound(); };
+    });
+    bookFilter.onchange = () => { book = bookFilter.value; startRound(); };
+    langSel.onchange = () => {
+      lang = langSel.value;
+      localStorage.setItem('nivelo_lang', lang);
+      startRound();
+    };
+    const themeBtn = document.getElementById('themeBtn');
+    function applyGameTheme(t) {
+      const v = t === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', v);
+      const fr = document.querySelector('.play-frame');
+      if (fr && fr.contentDocument && fr.contentDocument.documentElement) {
+        fr.contentDocument.documentElement.setAttribute('data-theme', v);
+      }
+      if (themeBtn) themeBtn.textContent = v === 'dark' ? '☀️' : '🌙';
+    }
+    applyGameTheme(localStorage.getItem('dexamio_theme'));
+    if (themeBtn) themeBtn.onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('dexamio_theme', next);
+      applyGameTheme(next);
+    };
+    soundBtn.onclick = () => { soundOn = !soundOn; soundBtn.textContent = soundOn ? '🔊' : '🔇'; };
+    document.getElementById('restartBtn').onclick = () => startRound();
+
+    // Keyboard shortcuts 1-4 & Enter for Next
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const nb = document.getElementById('nextBtn');
+        if (nb && document.getElementById('feedbackBox')?.classList.contains('show')) nb.click();
+      }
+      if (['1', '2', '3', '4'].includes(e.key) && !locked) {
+        const n = Number(e.key) - 1;
+        const artBtns = stage.querySelectorAll('.art-btn');
+        if (artBtns[n]) artBtns[n].click();
+        const optBtns = stage.querySelectorAll('.opt-btn');
+        if (optBtns[n]) optBtns[n].click();
+      }
+    });
+
+    startRound();
+  })();
+  </script>
+</body>
+</html>

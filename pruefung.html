@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+  <meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen por nivel — Dexamio</title>
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-1">
+</head>
+<body>
+  <a href="#appMount" class="skip-link">Zum Inhalt springen</a>
+
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hub-head">
+    <div class="eyebrow" id="pgEyebrow"></div>
+    <h1 id="pgTitle"></h1>
+    <p id="pgLead"></p>
+    <div class="level-pill-row" id="pgPills"></div>
+  </div>
+  <div id="appMount"><div class="lvl-empty" data-i18n="lvl.loading">Cargando ejercicios…</div></div>
+
+  <footer class="site-footer"><span data-i18n="site.footer">Proyecto en construcción · hecho a mano por un profesor de alemán, con ayuda de código.</span> · <a href="glossary.html" data-i18n="nav.glossary">Glosario</a></footer>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data/exams.js?v=20261207-1"></script>
+  <script src="js/data-manifest.js"></script>
+  <script src="js/data-lite-manifest.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/exam-brand.js"></script>
+  <script src="js/review-core.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/exam-mode.js"></script>
+  <script>
+  (async () => {
+    const C = window.LEVELS_CONFIG;
+    const Q = new URLSearchParams(location.search);
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const T = (k, v) => v ? I18n.tf(k, v) : I18n.t(k);
+    const examInfo = id => (window.EXAMS || []).find(e => e.id === id);
+    const modIcon = id => {
+      const base = String(id || '').toLowerCase().split('-')[0];
+      let file = 'stempi.svg';
+      if (base === 'lesen') file = 'stempi-reader.svg';
+      else if (base === 'hoeren') file = 'stempi-listener.svg';
+      else if (base === 'schreiben' || base === 'ctest') file = 'stempi-writer.svg';
+      else if (base === 'sprechen') file = 'stempi-speaker.svg';
+      else if (base === 'sprachbausteine') file = 'stempi-puzzle.svg';
+      else if (base === 'wortschatz' || base === 'grammatik') file = 'stempi-grammar.svg';
+      else if (id === 'werte') file = 'stempi-puzzle.svg';
+      return '<img src="assets/' + file + '" class="mod-stempi-icon" alt="' + esc(base) + '" width="38" height="44">';
+    };
+    const DOT = ['var(--ill-mint)','var(--ill-gold)','var(--ill-coral)'];
+    function levelPills(activeLevel, mk) {
+      // pills para saltar de un nivel a otro; mk(level) -> href o null
+      return C.levels.map(l => { const h = mk(l); if (!h) return ''; return '<a href="' + h + '" class="level-pill' + (l === activeLevel ? ' is-current' : '') + '"' + (l === activeLevel ? ' aria-current="page" style="border-color:var(--accent);color:var(--accent);font-weight:700"' : '') + '>' + l + '</a>'; }).join('');
+    }
+
+    const exam = Q.get('exam');
+    const level = C.levels.indexOf(Q.get('level')) >= 0 ? Q.get('level') : 'A1';
+    const info = examInfo(exam);
+    const valid = !!(info && C.label[exam] && (C.menu[level] || []).indexOf(exam) >= 0);
+    const state = await Auth.init(); Auth.renderHeader(state);
+
+    function draw() {
+      const mount = document.getElementById('appMount');
+      const label = valid ? C.label[exam] : (exam || '');
+      document.title = label + ' ' + level + ' — Dexamio';
+      document.getElementById('pgEyebrow').textContent = (valid ? C.full[exam] : label).toUpperCase() + ' · ' + (T('hub.nivel') + ' ' + level).toUpperCase();
+      document.getElementById('pgTitle').textContent = label + ' · ' + level;
+      const back = '<a href="nivel.html?level=' + level + '" class="level-pill">' + esc(T('lvl.back.level', { l: level })) + '</a>';
+      if (!valid) { document.getElementById('pgLead').textContent = ''; document.getElementById('pgPills').innerHTML = back; mount.innerHTML = '<div class="lvl-empty">' + esc(T('lvl.empty')) + '</div>'; return; }
+      const noteRaw = C.notes[exam + '|' + level];
+      const note = (noteRaw && typeof noteRaw === 'object') ? (noteRaw[I18n.getLang()] || noteRaw.es) : noteRaw;
+      document.getElementById('pgLead').innerHTML = esc(T('ex.' + exam + '.d')) + (note ? '<br><br>' + note : '');
+      const others = C.levels.filter(l => l !== level && (C.menu[l] || []).indexOf(exam) >= 0);
+      document.getElementById('pgPills').innerHTML = back + (others.length ? '<span class="lvl-switch-label">' + esc(T('lvl.otherlevels')) + '</span>' + others.map(l => '<a href="pruefung.html?exam=' + exam + '&level=' + l + '" class="level-pill">' + l + '</a>').join('') : '');
+
+      const mods = (info.modules || []).map(m => ({ m, n: window.EXERCISES.filter(e => e.exam === exam && e.level === level && e.module === m.id).length }))
+        .filter(x => x.n > 0 || x.m.needsAudio);
+      if (!mods.length) { mount.innerHTML = '<div class="lvl-empty">' + esc(T('lvl.empty')) + '</div>'; return; }
+      const lang = (window.I18n && I18n.getLang) ? I18n.getLang() : 'es';
+      const totalStars = window.Progress && Progress.getStempiStars ? Progress.getStempiStars().total : 0;
+      const totalExamEx = mods.reduce((acc, x) => acc + x.n, 0);
+      const maxExamStars = Math.max(30, totalExamEx * 6);
+      const examStarPct = Math.min(100, Math.round((totalStars / maxExamStars) * 100));
+      const xpInfo = (window.Progress && Progress.getXpSummary) ? Progress.getXpSummary() : { hasProfile: false };
+      const readyInfo = (state && state.user && window.Progress && Progress.getLevelReadiness)
+        ? Progress.getLevelReadiness(level, exam)
+        : null;
+      const readyBadgeHtml = readyInfo
+        ? (readyInfo.ready
+            ? '<span class="xp-ready-badge is-ready">🏆 ' + esc(label + ' ' + level) + ' Ready!</span>'
+            : '<span class="xp-ready-badge is-progress">🎯 ' + esc(label + ' ' + level) + ' Ready: ' + readyInfo.passed + '/' + readyInfo.target + ' (' + readyInfo.pct + '%)</span>')
+        : '';
+      const readyPillarsHtml = readyInfo
+        ? '<div class="stempi-ready-pillars">' +
+            '<span class="ready-pillar ' + (readyInfo.pillars.modules ? 'is-ok' : '') + '">' + (readyInfo.pillars.modules ? '✓' : '○') + ' ' + (lang === 'fr' ? 'Tous les modules' : lang === 'en' ? 'All modules' : lang === 'es' ? 'Todos los módulos' : 'Alle Teile') + ' (' + readyInfo.modulesDone + '/' + readyInfo.modulesTotal + ')</span>' +
+            '<span class="ready-pillar ' + (readyInfo.pillars.avg ? 'is-ok' : '') + '">' + (readyInfo.pillars.avg ? '✓' : '○') + ' Ø ≥ 70% (' + readyInfo.avgPct + '%)</span>' +
+            '<span class="ready-pillar ' + (readyInfo.pillars.mock ? 'is-ok' : '') + '">' + (readyInfo.pillars.mock ? '✓' : '○') + ' ' + (lang === 'fr' ? '1 examen blanc réussi' : lang === 'en' ? '1 mock exam passed' : lang === 'es' ? '1 simulacro aprobado' : '1× Prüfungsmodus bestanden') + '</span>' +
+          '</div>'
+        : '';
+      const modStats = (state && state.user && window.Progress && Progress.getModuleStats)
+        ? Progress.getModuleStats(exam, level)
+        : {};
+      const nextFocus = (state && state.user && window.Progress && Progress.getNextFocus)
+        ? Progress.getNextFocus(exam, level, mods.filter(x => x.n > 0).map(x => x.m.id))
+        : null;
+      const nextFocusHtml = nextFocus
+        ? '<div class="stempi-next-focus">' +
+            '<span>🧭 <b>' + (lang === 'fr' ? 'Prochain objectif :' : lang === 'en' ? 'Next focus:' : lang === 'es' ? 'Siguiente enfoque:' : 'Nächster Fokus:') + '</b> ' +
+            esc(C.modules[nextFocus.module] || nextFocus.module) +
+            (nextFocus.avgPct !== null
+              ? ' (' + (lang === 'fr' ? 'précision' : lang === 'en' ? 'accuracy' : lang === 'es' ? 'precisión' : 'Genauigkeit') + ': ' + nextFocus.avgPct + '% · ' + nextFocus.tried + '/' + nextFocus.total + ')'
+              : ' (' + (lang === 'fr' ? 'pas encore pratiqué' : lang === 'en' ? 'not practiced yet' : lang === 'es' ? 'aún sin practicar' : 'noch nicht geübt') + ')') +
+            '</span>' +
+            '<a href="modul.html?exam=' + esc(exam) + '&level=' + esc(level) + '&module=' + esc(nextFocus.module) + '" class="next-focus-link">' +
+              (lang === 'fr' ? 'Pratiquer →' : lang === 'en' ? 'Practice →' : lang === 'es' ? 'Practicar →' : 'Jetzt üben →') +
+            '</a>' +
+            '<a href="lernplan.html?exam=' + esc(exam) + '&level=' + esc(level) + '" class="next-focus-link" style="margin-left:8px;">📅 ' +
+              (lang === 'fr' ? 'Plan 30/60 j.' : lang === 'en' ? '30/60-day plan' : lang === 'es' ? 'Plan 30/60 días' : '30-/60-Tage-Plan') +
+            '</a>' +
+            '<a href="stempi-live.html" class="next-focus-link" style="margin-left:8px;">✨ Stempi Live & Briefkorrektur</a>' +
+          '</div>'
+        : '';
+      const xpHeroHtml = (state && state.user && xpInfo.hasProfile)
+        ? '<div class="stempi-xp-hero-bar">' +
+            '<div class="stempi-xp-hero-top">' +
+              '<span>⚡ Level ' + xpInfo.level + ' · ' + xpInfo.totalXp + ' XP ' + readyBadgeHtml + '</span>' +
+              '<span>🎯 ' + (lang === 'fr' ? "Aujourd'hui" : lang === 'en' ? 'Today' : lang === 'es' ? 'Hoy' : 'Heute') + ': ' + xpInfo.dailyXp + ' / ' + xpInfo.dailyGoal + ' XP · ' + xpInfo.remainingXp + ' XP → Lvl ' + (xpInfo.level + 1) + '</span>' +
+            '</div>' +
+            '<div class="stempi-xp-track"><div class="stempi-xp-fill" style="width:' + xpInfo.pctToNext + '%"></div></div>' +
+            readyPillarsHtml +
+            nextFocusHtml +
+          '</div>'
+        : '<div class="stempi-preview-notice">' +
+            '<span>✨ <b>' + (lang === 'fr' ? 'Test gratuit (aperçu) :' : lang === 'en' ? 'Free test (preview):' : lang === 'es' ? 'Prueba gratis (vista previa):' : 'Gratis-Test (Vorschau):') + '</b> ' + (lang === 'fr' ? 'Sans profil, aucun point ni progrès enregistré.' : lang === 'en' ? 'Without a profile, no points or progress are saved.' : lang === 'es' ? 'Sin perfil no se guardan puntos ni progreso.' : 'Ohne Profil werden keine Punkte oder Fortschritte gespeichert.') + '</span>' +
+            '<a href="login.html" style="font-weight:700;color:var(--accent-dark,#0e8cc7);text-decoration:none;">' + (lang === 'fr' ? 'Créer un profil gratuit →' : lang === 'en' ? 'Create free profile →' : lang === 'es' ? 'Crear perfil gratis →' : 'Kostenloses Profil erstellen →') + '</a>' +
+          '</div>';
+      const heroHtml = '<div class="stempi-exam-hero" style="max-width:var(--max); margin:0 auto 28px; padding:0 24px; box-sizing:border-box;">' +
+        '<div class="stempi-exam-hero-inner">' +
+          '<div class="stempi-exam-hero-avatar">' +
+            '<img src="assets/stempi-happy.svg" alt="Stempi" width="68" height="82" class="stempi-bounce">' +
+            '<span class="stempi-hero-sparkle">✨</span>' +
+          '</div>' +
+          '<div class="stempi-exam-hero-text">' +
+            '<span class="stempi-hero-badge">' + esc(T('stempi.badge')) + '</span>' +
+            '<h2 class="stempi-hero-title">' + esc(T('stempi.exam.banner.title', { exam: label, level: level })) + '</h2>' +
+            '<p class="stempi-hero-lead">' + esc(T('stempi.exam.banner.sub')) + '</p>' +
+            xpHeroHtml +
+          '</div>' +
+        '</div>' +
+      '</div>';
+      const gamesCardHtml = (level === 'A1' || level === 'A2' || level === 'B1') ? (
+        '<a class="test-card" data-module="games" href="' + (level === 'B1' ? 'games-b1/index.html' : level === 'A2' ? 'games-a2/index.html' : 'games-a1/index.html') + '?exam=' + esc(exam) + '" style="border-color:var(--accent); background:linear-gradient(135deg, #ffffff 0%, #E5F6FD 100%);">' +
+          '<div class="test-card-top-bar">' +
+            '<div class="icon-badge"><img src="assets/stempi-happy.svg" class="mod-stempi-icon" alt="Games" width="38" height="44"></div>' +
+            '<span class="test-card-mod-tag" style="background:#FFC800;color:#131F24;">' + (lang === 'de' ? 'GAMES · ' + level : lang === 'fr' ? 'JEUX · ' + level : lang === 'en' ? 'GAMES · ' + level : 'JUEGOS · ' + level) + '</span>' +
+          '</div>' +
+          '<h3>Games</h3>' +
+          '<p>' + (level === 'B1'
+            ? (lang === 'de'
+              ? 'Sprechen-Spiel mit Stempi & Aufnahme (14 Themen), Grammatik- (Nebensätze, Passiv, Konjunktiv II), Artikel- & Vokabular-Training.'
+              : lang === 'fr'
+              ? 'Jeu d’expression orale avec Stempi (14 thèmes), Grammaire (passif, subjonctif II), Articles & Vocabulaire B1.'
+              : lang === 'en'
+              ? 'Speaking Game with Stempi & recording (14 topics), Grammar (clauses, passive, Konjunktiv II), Article & Vocabulary Training.'
+              : 'Juego de Sprechen con Stempi y grabación (14 temas), Gramática (pasiva, subjuntivo II), Artículos y Vocabulario B1.')
+            : level === 'A2'
+            ? (lang === 'de'
+              ? 'Sprechen-Spiel mit Stempi & Aufnahme (14 Themen), Grammatik-, Artikel- & Deklinations- sowie Vokabular-Training.'
+              : lang === 'fr'
+              ? 'Jeu d’expression orale avec Stempi, Grammaire, Articles & Déclinaisons et Vocabulaire A2.'
+              : lang === 'en'
+              ? 'Speaking Game with Stempi & recording (14 topics), Grammar, Article & Declension, and Vocabulary Training.'
+              : 'Juego de Sprechen con Stempi y grabación (14 temas), Gramática, Artículos y Vocabulario A2.')
+            : (lang === 'de'
+              ? '„Wie sagt man?“ (Live-Mikrofon), Sprechen-Spiel mit Stempi & Aufnahme, Grammatik-, Artikel- (der · die · das) & Vokabular-Training.'
+              : lang === 'fr'
+              ? '« Wie sagt man ? » (micro en direct), Jeu d’expression orale avec Stempi, Grammaire, Articles (der · die · das) & Vocabulaire.'
+              : lang === 'en'
+              ? '“Wie sagt man?” (live mic), Speaking Game with Stempi & recording, Grammar, Article (der · die · das) & Vocabulary Training.'
+              : '«¿Cómo se dice?» (micrófono en vivo), Juego de Sprechen con Stempi y grabación, Gramática, Artículos y Vocabulario.')) + '</p>' +
+          '<div class="meta"><span>' + (level === 'A1'
+            ? (lang === 'de' ? '5 Spiele · A1' : lang === 'fr' ? '5 jeux · A1' : lang === 'en' ? '5 games · A1' : '5 juegos · A1')
+            : (lang === 'de' ? '4 Spiele · ' + level : lang === 'fr' ? '4 jeux · ' + level : lang === 'en' ? '4 games · ' + level : '4 juegos · ' + level)) + '</span></div>' +
+          '<div class="go"><span>' + (lang === 'de' ? 'Jetzt spielen' : lang === 'fr' ? 'Jouer maintenant' : lang === 'en' ? 'Play now' : 'Jugar ahora') + '</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>' +
+        '</a>'
+      ) : '';
+      const bewerbungCardHtml = (exam === 'dtb' || exam === 'pflege') ? (
+        '<a class="test-card" data-module="games" href="bewerbung.html" style="border-color:var(--accent); background:linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);">' +
+          '<div class="test-card-top-bar">' +
+            '<div class="icon-badge"><img src="assets/stempi-writer.svg" class="mod-stempi-icon" alt="Bewerbung" width="38" height="44"></div>' +
+            '<span class="test-card-mod-tag" style="background:#0d9488;color:#fff;">KARRIERE · DEUTSCH</span>' +
+          '</div>' +
+          '<h3>Bewerbungs-Tool</h3>' +
+          '<p>Deutscher Lebenslauf &amp; Motivationsschreiben nach Norm — perfekt nach bestandener DTB- oder Pflege-Prüfung.</p>' +
+          '<div class="meta"><span>Lebenslauf + Anschreiben</span></div>' +
+          '<div class="go"><span>Jetzt erstellen</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>' +
+        '</a>'
+      ) : '';
+      const sprachpartnerCardHtml = (
+        '<a class="test-card" data-module="sprechen" href="sprachpartner.html?exam=' + encodeURIComponent(exam) + '&level=' + encodeURIComponent(level) + '">' +
+          '<div class="test-card-top-bar">' +
+            '<div class="icon-badge"><img src="assets/stempi-speaker.svg" class="mod-stempi-icon" alt="Sprachpartner" width="38" height="44"></div>' +
+            '<span class="test-card-mod-tag" style="background:var(--accent);color:#fff;">COMMUNITY · SPRECHEN</span>' +
+          '</div>' +
+          '<h3>Sprachpartner-Matching</h3>' +
+          '<p>Finde gezielt Lernpartner für die mündliche Prüfung (' + esc(level) + ' · ' + esc(C.examName || exam.toUpperCase()) + ').</p>' +
+          '<div class="meta"><span>Tandem nach Niveau &amp; Prüfung</span></div>' +
+          '<div class="go"><span>Partner finden</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>' +
+        '</a>'
+      );
+      mount.innerHTML = heroHtml + '<div class="card-grid" style="max-width:var(--max); margin:0 auto 56px; padding:0 24px; box-sizing:border-box;">' +
+        mods.map(({ m, n }) => {
+          const name = C.modules[m.id] || m.name; const soon = n === 0;
+          const href = 'modul.html?exam=' + exam + '&level=' + level + '&module=' + m.id;
+          return '<a class="test-card' + (soon ? ' test-card--soon' : '') + '" data-module="' + esc(m.id) + '"' + (soon ? '' : ' href="' + href + '"') + '>' +
+            '<div class="test-card-top-bar">' +
+              '<div class="icon-badge">' + modIcon(m.id) + '</div>' +
+              '<span class="test-card-mod-tag">' + esc(name.toUpperCase()) + '</span>' +
+            '</div>' +
+            '<h3>' + esc(name) + '</h3>' +
+            '<p>' + esc(T('mod.' + m.id + '.d')) + '</p>' +
+            '<div class="meta"><span>' + esc(soon ? (m.needsAudio ? T('lvl.audio') : T('lvl.soon')) : T('lvl.n', { n: n })) + '</span>' +
+              ((!soon && modStats[m.id] && modStats[m.id].tried > 0)
+                ? '<span class="mod-acc-pill ' + (modStats[m.id].avgPct >= 70 ? 'is-good' : 'is-warn') + '">Ø ' + modStats[m.id].avgPct + '% · ' + modStats[m.id].tried + '/' + modStats[m.id].total + '</span>'
+                : '') +
+            '</div>' +
+            (soon ? '' : '<div class="go"><span>' + esc(String(T('card.go') || '').replace(/\s*→\s*$/, '')) + '</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>') + '</a>'; }).join('') + gamesCardHtml + bewerbungCardHtml + sprachpartnerCardHtml + '</div>' + (window.ExamMode ? ExamMode.entryCardsHtml(exam, level) : '');
+    }
+    if (valid) {
+      DataLoader.load(exam, () => { draw(); }, { modules: [] });
+    } else { draw(); }
+    document.addEventListener('i18n:applied', () => { if (!valid || window.EXERCISES) draw(); });
+  })();
+  </script>
+</body>
+</html>

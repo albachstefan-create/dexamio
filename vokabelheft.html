@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Vokabelheft — Dexamio</title>
+  <meta name="description" content="Dein persönliches Vokabelheft bei Dexamio: gespeicherte Wörter, Artikel und Beispiele gezielt wiederholen.">
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-1">
+<style>
+  .vh-wrap { max-width: 860px; margin: 28px auto 64px; padding: 0 18px; }
+  .vh-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .vh-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .vh-tab {
+    padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: #fff; font: 700 14px/1 Inter, sans-serif; cursor: pointer; color: var(--ink);
+  }
+  .vh-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .vh-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 18px; margin-bottom: 16px;
+  }
+  .vh-form { display: grid; grid-template-columns: 1.2fr 1.4fr auto; gap: 10px; }
+  @media (max-width: 640px) { .vh-form { grid-template-columns: 1fr; } }
+  .vh-input {
+    padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--border);
+    font: 500 14px/1.3 Inter, sans-serif; width: 100%; box-sizing: border-box;
+  }
+  .vh-list { display: flex; flex-direction: column; gap: 10px; }
+  .vh-item {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: #fff;
+  }
+  .vh-word { font-size: 17px; font-weight: 800; color: var(--ink); }
+  .vh-note { font-size: 14px; color: #0e7490; font-weight: 600; margin-top: 2px; }
+  .vh-ctx { font-size: 13px; color: var(--muted); margin-top: 4px; font-style: italic; }
+  .vh-meta { display: flex; gap: 6px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .vh-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+  .vh-del { background: none; border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+  .vh-flashcard {
+    text-align: center; padding: 34px 20px; border-radius: 20px; border: 2px solid var(--border);
+    background: linear-gradient(135deg, #fff 0%, #f8fafc 100%); cursor: pointer;
+  }
+  .vh-flash-word { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+  .vh-flash-actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vh-wrap">
+    <div class="vh-head">
+      <div>
+        <div class="eyebrow">DEXAMIO · WORTSCHATZ</div>
+        <h1 style="margin:4px 0;">📘 Mein Vokabelheft</h1>
+        <p class="muted" style="margin:0;">Markiere Wörter in Übungen oder füge eigene Wörter hinzu und übe sie als Karteikarten.</p>
+      </div>
+      <a href="cuenta.html" class="btn btn-ghost">← Konto</a>
+    </div>
+
+    <div id="vhPreviewNote" class="stempi-preview-notice" style="display:none;margin-bottom:16px;">
+      <span>✨ <b>Vorschau (ohne Profil):</b> Ohne Profil wird dein Vokabelheft nach dem Schließen nicht gespeichert.</span>
+      <a href="login.html" style="font-weight:700;color:var(--accent-dark,#0e8cc7);text-decoration:none;">Kostenloses Profil erstellen →</a>
+    </div>
+
+    <div class="vh-tabs">
+      <button class="vh-tab active" data-tab="list">📋 Meine Wörter (<span id="vhCount">0</span>)</button>
+      <button class="vh-tab" data-tab="cards">🗂️ Karteikarten-Training</button>
+    </div>
+
+    <section id="tabList">
+      <div class="vh-card">
+        <form id="vhAddForm" class="vh-form">
+          <input id="vhWordIn" class="vh-input" type="text" placeholder="Deutsches Wort (z. B. die Bewerbung)" required>
+          <input id="vhNoteIn" class="vh-input" type="text" placeholder="Übersetzung / Notiz (optional)">
+          <button type="submit" class="btn btn-primary">+ Speichern</button>
+        </form>
+      </div>
+      <div id="vhItems" class="vh-list"></div>
+    </section>
+
+    <section id="tabCards" style="display:none;">
+      <div id="vhFlashStage"></div>
+    </section>
+  </main>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/vokabelheft.js"></script>
+  <script>
+  (async () => {
+    const state = await Auth.init();
+    if (window.Vokabelheft) Vokabelheft.setUser(state.user);
+    Auth.renderHeader(state);
+
+    if (!state || !state.user) {
+      document.getElementById('vhPreviewNote').style.display = 'flex';
+    }
+
+    let activeTab = 'list';
+    let cardIdx = 0;
+    let flipped = false;
+
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    function renderList() {
+      const items = Vokabelheft.list();
+      document.getElementById('vhCount').textContent = items.length;
+      const box = document.getElementById('vhItems');
+      if (!items.length) {
+        box.innerHTML = '<div class="vh-card muted"><p style="margin:0 0 12px;">Noch keine Wörter gespeichert. Markiere in einer Übung ein Wort oder trage oben eines ein!</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-primary" href="suche.html">🔍 Übung finden →</a><a class="btn btn-ghost" href="index.html#examenes">Zu den Prüfungen</a></div></div>';
+        return;
+      }
+      box.innerHTML = items.map(it => `
+        <div class="vh-item">
+          <div>
+            <div class="vh-word">${esc(it.word)}</div>
+            ${it.note ? `<div class="vh-note">${esc(it.note)}</div>` : ''}
+            ${it.context ? `<div class="vh-ctx">„${esc(it.context)}“</div>` : ''}
+            <div class="vh-meta">
+              ${it.level ? `<span class="vh-badge">${esc(it.level)}</span>` : ''}
+              ${it.exam ? `<span class="vh-badge">${esc(it.exam.toUpperCase())}</span>` : ''}
+              <span class="vh-badge">✓ ${it.known || 0}× gewusst</span>
+            </div>
+          </div>
+          <button class="vh-del" data-del="${esc(it.id)}" title="Löschen">🗑️</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = () => { Vokabelheft.remove(btn.dataset.del); renderList(); };
+      });
+    }
+
+    function renderCards() {
+      const items = Vokabelheft.list();
+      const stage = document.getElementById('vhFlashStage');
+      if (!items.length) {
+        stage.innerHTML = '<div class="vh-card muted">Füge zuerst mindestens ein Wort hinzu, um mit den Karteikarten zu üben.</div>';
+        return;
+      }
+      if (cardIdx >= items.length) cardIdx = 0;
+      const it = items[cardIdx];
+      stage.innerHTML = `
+        <div class="vh-flashcard" id="flashFlip">
+          <div class="vh-badge" style="display:inline-block;margin-bottom:10px;">Karte ${cardIdx + 1} / ${items.length}</div>
+          <div class="vh-flash-word">${esc(it.word)}</div>
+          ${flipped
+            ? `<div>${it.note ? `<div class="vh-note" style="font-size:18px;">${esc(it.note)}</div>` : ''}${it.context ? `<div class="vh-ctx" style="margin-top:8px;">„${esc(it.context)}“</div>` : (!it.note ? '<div class="muted">Keine Notiz hinterlegt</div>' : '')}</div>`
+            : '<div class="muted">Tippen zum Umdrehen</div>'}
+          <div class="vh-flash-actions">
+            <button type="button" class="btn btn-ghost" id="btnAgain">🔄 Nochmal üben</button>
+            <button type="button" class="btn btn-primary" id="btnKnown">${it.xpAwarded ? '✓ Gewusst (XP erhalten)' : '✓ Gewusst (+5 XP)'}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('flashFlip').onclick = e => {
+        if (e.target.closest('button')) return;
+        flipped = !flipped;
+        renderCards();
+      };
+      document.getElementById('btnAgain').onclick = () => {
+        Vokabelheft.markReviewed(it.id, false);
+        flipped = false; cardIdx = (cardIdx + 1) % items.length;
+        renderCards();
+      };
+      document.getElementById('btnKnown').onclick = () => {
+        const res = Vokabelheft.markReviewed(it.id, true);
+        if (res && res.awardedXp && window.Progress && Progress.recordGameXp) Progress.recordGameXp(5);
+        flipped = false; cardIdx = (cardIdx + 1) % items.length;
+        renderCards();
+      };
+    }
+
+    document.getElementById('vhAddForm').onsubmit = e => {
+      e.preventDefault();
+      const w = document.getElementById('vhWordIn').value;
+      const n = document.getElementById('vhNoteIn').value;
+      Vokabelheft.add({ word: w, note: n });
+      document.getElementById('vhWordIn').value = '';
+      document.getElementById('vhNoteIn').value = '';
+      renderList();
+    };
+
+    document.querySelectorAll('.vh-tab').forEach(btn => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.vh-tab').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('tabList').style.display = activeTab === 'list' ? 'block' : 'none';
+        document.getElementById('tabCards').style.display = activeTab === 'cards' ? 'block' : 'none';
+        if (activeTab === 'cards') renderCards(); else renderList();
+      };
+    });
+
+    renderList();
+  })();
+  </script>
+</body>
+</html>

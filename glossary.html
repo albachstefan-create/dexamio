@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glosario de términos gramaticales — Dexamio</title>
+  <meta name="description" content="Wichtige Prüfungsbegriffe und Grammatik-Erklärungen für Deutschprüfungen (A1–C1) übersichtlich nachschlagen.">
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="css/style.css?v=20261206-1">
+</head>
+<body>
+
+  <header class="site-header site-header--bar">
+    <div class="header-inner">
+      <a href="index.html" class="brand"><img src="assets/stempi.svg" alt="Stempi" width="24" height="29" class="brand-mascot"> Dexamio</a>
+      <nav class="site-nav" aria-label="Niveles" data-nav-levels></nav>
+      <div class="header-actions">
+        <select id="langSwitcher" class="lang-switcher" aria-label="Idioma / Language"></select>
+        <a href="login.html" id="authNavLink" class="btn-nav btn-nav--outline" aria-label="Ingresar" data-i18n-aria-label="header.login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.8 8.6L16.2 12l-3.4 3.4"/></svg><span class="btn-nav-label" data-i18n="header.login">Ingresar</span></a>
+        <a href="index.html#precios" class="btn-nav btn-nav--primary" data-i18n="header.prices">Precios</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hub-head">
+    <div class="eyebrow" data-i18n="glossary.eyebrow">TÉRMINOS GRAMATICALES</div>
+    <h1 data-i18n="glossary.h1">Glosario de términos de gramática alemana</h1>
+    <p data-i18n="glossary.lead">Los términos que aparecen en las explicaciones de los ejercicios (Dativ, Perfekt, Umlaut...), traducidos a los idiomas de la interfaz. El nombre alemán del término es el que se usa siempre en las explicaciones — acá solo lo aclaramos en tu idioma.</p>
+  </div>
+
+  <div class="section-inner" style="max-width:820px; margin:0 auto 60px;">
+    <table class="glossary-table">
+      <thead>
+        <tr><th data-i18n="glossary.col.term">Término (alemán)</th><th data-i18n="glossary.col.meaning">Significado</th></tr>
+      </thead>
+      <tbody id="glossaryBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="site-footer"><span data-i18n="site.footer">Proyecto en construcción · hecho a mano por un profesor de alemán, con ayuda de código.</span> · <a href="glossary.html" data-i18n="nav.glossary">Glosario</a></footer>
+
+  <script src="js/i18n.js?v=20261206-1"></script>
+  <script src="js/nav.js?v=20261206-1"></script>
+  <script src="js/data/glossary.js"></script>
+  <script>
+    function renderGlossary() {
+      const lang = I18n.getLang();
+      const body = document.getElementById('glossaryBody');
+      const terms = Object.keys(window.GLOSSARY).sort((a, b) => a.localeCompare(b, 'de'));
+      body.innerHTML = terms.map(term => {
+        const meaning = window.GLOSSARY[term][lang] || window.GLOSSARY[term].es;
+        return `<tr><td><b>${term}</b></td><td>${meaning}</td></tr>`;
+      }).join('');
+    }
+    document.addEventListener('DOMContentLoaded', renderGlossary);
+    document.addEventListener('i18n:applied', renderGlossary);
+  </script>
+</body>
+</html>

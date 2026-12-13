@@ -1,0 +1,24 @@
+# Cache-Regeln und HTTP-Security-Header für Netlify und Cloudflare Pages (andere Hosts: gleiche Idee, siehe HOSTING.md). Komprimierung (Brotli/gzip) machen diese Hosts automatisch.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://plausible.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://*.lemonsqueezy.com https://checkout.stripe.com; object-src 'none'; upgrade-insecure-requests
+# Schlanke Datenpakete: Dateinamen werden mit ?v=<Inhalts-Hash> abgerufen (js/data-lite-manifest.js) → dauerhaft cachebar, ändert sich der Inhalt, ändert sich der Hash.
+/js/data-lite/*
+  Cache-Control: public, max-age=31536000, immutable
+# Das Manifest enthält den Hash und muss immer frisch sein:
+/js/data-lite-manifest.js
+  Cache-Control: no-cache
+/css/*
+  Cache-Control: public, max-age=2592000
+/js/*.js
+  Cache-Control: public, max-age=2592000
+/*.html
+  Cache-Control: no-cache
+# Bilder und Audio ändern sich selten:
+/assets/*
+  Cache-Control: public, max-age=2592000
