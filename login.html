@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="login.title">Iniciar sesión — Dexamio</title>
 <link rel="stylesheet" href="assets/fonts/inter.css">
-<link rel="stylesheet" href="css/style.css?v=20261213-4">
+<link rel="stylesheet" href="css/style.css?v=20261213-5">
 <style>
   .auth-pw-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
   .auth-pw-head label{ margin:0; }
@@ -43,7 +43,7 @@
       <h1 data-i18n="login.h1">Entrá o creá tu cuenta</h1>
       <p class="auth-lead" id="authLead">Con tu email y contraseña — o con un enlace de acceso.</p>
 
-      <div class="auth-tabs" id="authTabs" role="tablist"><button type="button" role="tab" data-mode="new"></button><button type="button" role="tab" data-mode="login"></button></div>
+      <div class="auth-tabs" id="authTabs" role="tablist"><button type="button" role="tab" data-mode="new" class="on" aria-selected="true">New here</button><button type="button" role="tab" data-mode="login" aria-selected="false">I have an account</button></div>
       <div id="authStep2">
         <p class="auth-step" id="authStep2Label" hidden></p>
       <form id="loginForm" class="auth-form" novalidate>
@@ -103,9 +103,6 @@
   <script src="js/rank-widget.js"></script>
   <script>
     (async () => {
-      const state = await Auth.init();
-      if (state.user) { window.location.href = 'cuenta.html'; return; }
-
       // Konto erstellen: ZUERST die Selbsteinschätzung (alle Bereiche vom schwächsten zum stärksten), DANN E-Mail/Google. Die Reihenfolge wird vor der Anmeldung gemerkt
       // (nivelo_pending_rank_v1) und vom Konto (cuenta.html) übernommen. «Ich habe ein Konto»: direkt anmelden.
       const LT = { de: { neu: 'Neu hier', login: 'Ich habe ein Konto', lead: 'Mit E-Mail und Passwort — oder per Einmal-Link.', opt: 'Optional: Stärken & Schwächen für den Startplan wählen', pwLbl: 'Passwort', pwPh: 'Mind. 6 Zeichen', btnNew: 'Konto erstellen', btnLogin: 'Anmelden', forgot: 'Passwort vergessen?', forgotOk: 'Wir haben dir einen Link zum Zurücksetzen des Passworts an deine E-Mail gesendet.', magic: '✉️ Einmal-Link per E-Mail senden', pwErr: 'Bitte ein Passwort mit mindestens 6 Zeichen eingeben.', confirmMsg: 'Konto erstellt! Bitte bestätige kurz den Link in deiner E-Mail (oder melde dich direkt an).' },
@@ -140,6 +137,9 @@
       document.getElementById('rankBox').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'rankPick') draft = RankWidget.pick(draft, b.dataset.m); else if (b.dataset.act === 'rankReset') draft = []; drawAuth(); });
       document.addEventListener('i18n:applied', drawAuth);
       drawAuth();
+
+      const state = await Auth.init();
+      if (state.user) { window.location.href = 'cuenta.html'; return; }
 
       const msg = document.getElementById('authMsg');
       function show(text, kind) { msg.textContent = text; msg.className = 'auth-msg ' + kind; msg.hidden = false; }

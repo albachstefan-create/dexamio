@@ -4020,6 +4020,9 @@ html{ scroll-behavior:smooth; }
 .auth-tabs{ display:flex; gap:6px; background:var(--tint); border-radius:var(--radius-pill); padding:4px; margin:14px 0 18px; }
 .auth-tabs button{ flex:1; border:0; background:none; font:inherit; font-weight:700; color:var(--ink-secondary); border-radius:var(--radius-pill); padding:9px 12px; cursor:pointer; }
 .auth-tabs button.on{ background:var(--surface); color:var(--accent); box-shadow:var(--shadow-sm); }
+html[data-theme="dark"] .auth-tabs{ background:#1e293b; }
+html[data-theme="dark"] .auth-tabs button{ color:#cbd5e1; }
+html[data-theme="dark"] .auth-tabs button.on{ background:#0f172a; color:#38bdf8; }
 .auth-rank h2{ font-size:1.05rem; margin:0 0 8px; } .auth-rank .acc-chips{ margin:8px 0 10px; } .auth-step{ margin:14px 0 8px; color:var(--ink); }
 
 /* Lernplan: Tagesziel, Wortschatz-Heft (Tag 1), Aufgaben mit Status und Schritten */
