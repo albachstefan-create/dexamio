@@ -980,12 +980,14 @@ a.btn-reset{ padding:10px 4px; }
 .auth-card h1{ font-size:24px; font-weight:700; margin:0 0 6px; color:var(--ink); }
 .auth-lead{ font-size:14px; color:var(--muted); margin:0 0 22px; line-height:1.5; }
 .auth-form label{ display:block; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px; }
-.auth-form input[type=email]{
+.auth-form input[type=email],
+.auth-form input[type=password]{
   width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 12px;
   border:1px solid var(--border); border-radius:var(--radius-input); color:var(--ink); background:var(--surface);
   margin-bottom:12px; outline:none;
 }
-.auth-form input[type=email]:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--tint); }
+.auth-form input[type=email]:focus,
+.auth-form input[type=password]:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--tint); }
 .auth-btn{ width:100%; text-align:center; display:inline-block; text-decoration:none; }
 .auth-divider{ display:flex; align-items:center; gap:12px; margin:18px 0; color:var(--placeholder); font-size:12px; }
 .auth-divider::before,.auth-divider::after{ content:''; flex:1; height:1px; background:var(--border); }

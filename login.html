@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="login.title">Iniciar sesión — Dexamio</title>
 <link rel="stylesheet" href="assets/fonts/inter.css">
-<link rel="stylesheet" href="css/style.css?v=20261206-1">
+<link rel="stylesheet" href="css/style.css?v=20261213-4">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
   <main class="auth-wrap">
     <div class="auth-card">
       <h1 data-i18n="login.h1">Entrá o creá tu cuenta</h1>
-      <p class="auth-lead" data-i18n="login.lead">Con un solo email. Sin contraseña: te mandamos un enlace de acceso.</p>
+      <p class="auth-lead" id="authLead">Con tu email y contraseña — o con un enlace de acceso.</p>
 
       <div class="auth-tabs" id="authTabs" role="tablist"><button type="button" role="tab" data-mode="new"></button><button type="button" role="tab" data-mode="login"></button></div>
       <div id="authStep2">
@@ -81,13 +81,13 @@
 
       // Konto erstellen: ZUERST die Selbsteinschätzung (alle Bereiche vom schwächsten zum stärksten), DANN E-Mail/Google. Die Reihenfolge wird vor der Anmeldung gemerkt
       // (nivelo_pending_rank_v1) und vom Konto (cuenta.html) übernommen. «Ich habe ein Konto»: direkt anmelden.
-      const LT = { de: { neu: 'Neu hier', login: 'Ich habe ein Konto', opt: 'Optional: Stärken & Schwächen für den Startplan wählen', pwLbl: 'Passwort', pwPh: 'Mind. 6 Zeichen', btnNew: 'Konto erstellen', btnLogin: 'Anmelden', magic: 'Oder Einmal-Link per E-Mail senden', pwErr: 'Bitte ein Passwort mit mindestens 6 Zeichen eingeben.', confirmMsg: 'Konto erstellt! Bitte bestätige kurz den Link in deiner E-Mail (oder melde dich direkt an).' },
-                   en: { neu: 'New here', login: 'I have an account', opt: 'Optional: choose strengths & focus areas for your plan', pwLbl: 'Password', pwPh: 'At least 6 characters', btnNew: 'Create account', btnLogin: 'Log in', magic: 'Or send me a one-time login link', pwErr: 'Please enter a password with at least 6 characters.', confirmMsg: 'Account created! Please check your email to confirm (if required) and log in.' },
-                   es: { neu: 'Soy nuevo', login: 'Ya tengo cuenta', opt: 'Opcional: elegir fortalezas y áreas de enfoque', pwLbl: 'Contraseña', pwPh: 'Mínimo 6 caracteres', btnNew: 'Crear cuenta', btnLogin: 'Iniciar sesión', magic: 'O enviarme enlace por email', pwErr: 'Ingresá una contraseña de al menos 6 caracteres.', confirmMsg: '¡Cuenta creada! Revisá tu email si pide confirmación e iniciá sesión.' },
-                   fr: { neu: 'Nouveau ici', login: 'J’ai déjà un compte', opt: 'Optionnel : choisir vos points forts et priorités', pwLbl: 'Mot de passe', pwPh: '6 caractères min.', btnNew: 'Créer un compte', btnLogin: 'Se connecter', magic: 'Ou envoyer un lien par e-mail', pwErr: 'Veuillez saisir un mot de passe d’au moins 6 caractères.', confirmMsg: 'Compte créé ! Vérifiez votre e-mail si une confirmation est demandée.' },
-                   tr: { neu: 'Yeni kullanıcı', login: 'Hesabım var', opt: 'İsteğe bağlı: çalışma planı için odak alanlarını seç', pwLbl: 'Şifre', pwPh: 'En az 6 karakter', btnNew: 'Hesap oluştur', btnLogin: 'Giriş yap', magic: 'Veya e-posta ile tek kullanımlık bağlantı gönder', pwErr: 'Lütfen en az 6 karakterli bir şifre girin.', confirmMsg: 'Hesap oluşturuldu!' },
-                   pl: { neu: 'Nowy tutaj', login: 'Mam już konto', opt: 'Opcjonalnie: wybierz mocne strony do planu nauki', pwLbl: 'Hasło', pwPh: 'Min. 6 znaków', btnNew: 'Utwórz konto', btnLogin: 'Zaloguj się', magic: 'Lub wyślij jednorazowy link e-mailem', pwErr: 'Wpisz hasło o długości co najmniej 6 znaków.', confirmMsg: 'Konto utworzone!' },
-                   hi: { neu: 'यहाँ नए हैं', login: 'मेरा खाता है', opt: 'वैकल्पिक: अध्ययन योजना के लिए मुख्य विषय चुनें', pwLbl: 'पासवर्ड', pwPh: 'कम से कम 6 अक्षर', btnNew: 'खाता बनाएँ', btnLogin: 'लॉग इन करें', magic: 'या ईमेल से वन-टाइम लिंक भेजें', pwErr: 'कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।', confirmMsg: 'खाता बन गया!' } };
+      const LT = { de: { neu: 'Neu hier', login: 'Ich habe ein Konto', lead: 'Mit E-Mail und Passwort — oder per Einmal-Link.', opt: 'Optional: Stärken & Schwächen für den Startplan wählen', pwLbl: 'Passwort', pwPh: 'Mind. 6 Zeichen', btnNew: 'Konto erstellen', btnLogin: 'Anmelden', magic: 'Oder Einmal-Link per E-Mail senden', pwErr: 'Bitte ein Passwort mit mindestens 6 Zeichen eingeben.', confirmMsg: 'Konto erstellt! Bitte bestätige kurz den Link in deiner E-Mail (oder melde dich direkt an).' },
+                   en: { neu: 'New here', login: 'I have an account', lead: 'With email and password — or a one-time login link.', opt: 'Optional: choose strengths & focus areas for your plan', pwLbl: 'Password', pwPh: 'At least 6 characters', btnNew: 'Create account', btnLogin: 'Log in', magic: 'Or send me a one-time login link', pwErr: 'Please enter a password with at least 6 characters.', confirmMsg: 'Account created! Please check your email to confirm (if required) and log in.' },
+                   es: { neu: 'Soy nuevo', login: 'Ya tengo cuenta', lead: 'Con tu email y contraseña — o con un enlace de acceso.', opt: 'Opcional: elegir fortalezas y áreas de enfoque', pwLbl: 'Contraseña', pwPh: 'Mínimo 6 caracteres', btnNew: 'Crear cuenta', btnLogin: 'Iniciar sesión', magic: 'O enviarme enlace por email', pwErr: 'Ingresá una contraseña de al menos 6 caracteres.', confirmMsg: '¡Cuenta creada! Revisá tu email si pide confirmación e iniciá sesión.' },
+                   fr: { neu: 'Nouveau ici', login: 'J’ai déjà un compte', lead: 'Avec e-mail et mot de passe — ou par lien unique.', opt: 'Optionnel : choisir vos points forts et priorités', pwLbl: 'Mot de passe', pwPh: '6 caractères min.', btnNew: 'Créer un compte', btnLogin: 'Se connecter', magic: 'Ou envoyer un lien par e-mail', pwErr: 'Veuillez saisir un mot de passe d’au moins 6 caractères.', confirmMsg: 'Compte créé ! Vérifiez votre e-mail si une confirmation est demandée.' },
+                   tr: { neu: 'Yeni kullanıcı', login: 'Hesabım var', lead: 'E-posta ve şifreyle — veya tek kullanımlık bağlantıyla.', opt: 'İsteğe bağlı: çalışma planı için odak alanlarını seç', pwLbl: 'Şifre', pwPh: 'En az 6 karakter', btnNew: 'Hesap oluştur', btnLogin: 'Giriş yap', magic: 'Veya e-posta ile tek kullanımlık bağlantı gönder', pwErr: 'Lütfen en az 6 karakterli bir şifre girin.', confirmMsg: 'Hesap oluşturuldu!' },
+                   pl: { neu: 'Nowy tutaj', login: 'Mam już konto', lead: 'E-mailem i hasłem — lub jednorazowym linkiem.', opt: 'Opcjonalnie: wybierz mocne strony do planu nauki', pwLbl: 'Hasło', pwPh: 'Min. 6 znaków', btnNew: 'Utwórz konto', btnLogin: 'Zaloguj się', magic: 'Lub wyślij jednorazowy link e-mailem', pwErr: 'Wpisz hasło o długości co najmniej 6 znaków.', confirmMsg: 'Konto utworzone!' },
+                   hi: { neu: 'यहाँ नए हैं', login: 'मेरा खाता है', lead: 'ईमेल और पासवर्ड से — या वन-टाइम लिंक से।', opt: 'वैकल्पिक: अध्ययन योजना के लिए मुख्य विषय चुनें', pwLbl: 'पासवर्ड', pwPh: 'कम से कम 6 अक्षर', btnNew: 'खाता बनाएँ', btnLogin: 'लॉग इन करें', magic: 'या ईमेल से वन-टाइम लिंक भेजें', pwErr: 'कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।', confirmMsg: 'खाता बन गया!' } };
       const lt = () => LT[I18n.getLang()] || LT.en;
       let mode = 'new', draft = [];
       const PEND = 'nivelo_pending_rank_v1';
@@ -98,7 +98,8 @@
         if (rankDetails) rankDetails.hidden = mode !== 'new';
         const optSum = document.getElementById('rankOptSummary');
         if (optSum && x.opt) optSum.textContent = x.opt;
-        const pwLbl = document.getElementById('passwordLabel'), pwIn = document.getElementById('password'), subBtn = document.getElementById('authSubmitBtn'), magicBtn = document.getElementById('magicLinkBtn');
+        const pwLbl = document.getElementById('passwordLabel'), pwIn = document.getElementById('password'), subBtn = document.getElementById('authSubmitBtn'), magicBtn = document.getElementById('magicLinkBtn'), leadEl = document.getElementById('authLead');
+        if (leadEl && x.lead) leadEl.textContent = x.lead;
         if (pwLbl) pwLbl.textContent = x.pwLbl;
         if (pwIn) { pwIn.placeholder = x.pwPh; pwIn.autocomplete = mode === 'new' ? 'new-password' : 'current-password'; }
         if (subBtn) subBtn.textContent = mode === 'new' ? x.btnNew : x.btnLogin;
