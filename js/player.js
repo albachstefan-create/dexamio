@@ -516,7 +516,7 @@ window.Player = (function () {
     if (!exercise) { renderNotFound(mountEl); return; }
 
     // 1) cuota diaria según tier (anon 5 · registrado 15 · premium ilimitado)
-    const access = Auth.getAccess(state.user, state.profile);
+    const access = Auth.getAccess(state.user, state.profile, exercise.exam, exercise.level);
     const tierInfo = Progress.limitFor(access, CFG);
     if (!tierInfo.unlimited) {
       const quota = Progress.getQuota(tierInfo.limit);

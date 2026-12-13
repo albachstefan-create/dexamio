@@ -91,7 +91,7 @@
     const tryDraw = () => { if (state && dataReady) draw(); };
     if (valid) { DataLoader.load(exam, () => { dataReady = true; tryDraw(); }, { modules: [module_] }); }
     state = await Auth.init(); Auth.renderHeader(state);
-    access = Auth.getAccess(state.user, state.profile);
+    access = Auth.getAccess(state.user, state.profile, exam, level);
 
     function draw() {
       const label = isGeneral ? T('lvl.general') : (valid ? C.label[exam] : (exam || ''));

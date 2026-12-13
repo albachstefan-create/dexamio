@@ -100,7 +100,7 @@ window.FideSprechenA2Engine = (function () {
     const CFG = window.APP_CONFIG;
     try {
       const state = await Auth.init();
-      const access = Auth.getAccess(state.user, state.profile);
+      const access = Auth.getAccess(state.user, state.profile, ex.exam, ex.level);
       const tierInfo = Progress.limitFor(access, CFG);
       if (!tierInfo.unlimited) {
         const quota = Progress.getQuota(tierInfo.limit);

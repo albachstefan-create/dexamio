@@ -289,7 +289,7 @@ window.ExamMode = (function () {
     // (Papier-Prüfungsmodus und Hören sind davon nicht betroffen.) Die Prüfung gilt nur im Browser/Konto; echte Durchsetzung bräuchte eine serverseitige Regel.
     function gate() {
       if (!cfg || !cfg.digital || (pcfg && pcfg.audio)) return { ok: true };
-      const access = Auth.getAccess(state.user, state.profile);
+      const access = Auth.getAccess(state.user, state.profile, exam, level);
       if (!access || access.status === 'anon') return { ok: false, reason: 'anon' };
       if (access.status === 'premium') return { ok: true, premium: true };
       if (state.user && Progress.hasExamRun(state.user.id, exam, part)) return { ok: false, reason: 'used' };
@@ -325,7 +325,7 @@ window.ExamMode = (function () {
       if (!g.ok) { intro(); return; }   // auch bei direktem Aufruf: Sperre gilt
       const picks = pickExercises(exam, part, pcfg, { ids, seed });
       if (picks.length < tasksNeeded(pcfg)) { mount.innerHTML = '<div class="xm-wrap"><div class="xm-box">' + esc(t('em.noTasks')) + '</div></div>'; return; }
-      const access = Auth.getAccess(state.user, state.profile), tier = Progress.limitFor(access, window.APP_CONFIG);
+      const access = Auth.getAccess(state.user, state.profile, exam, level), tier = Progress.limitFor(access, window.APP_CONFIG);
       if (!tier.unlimited) {
         const q = Progress.getQuota(tier.limit), need = picks.filter(p => !q.alreadyOpened(p.ex.id)).length;
         if (need > q.remaining) { mount.innerHTML = '<div class="xm-wrap"><div class="xm-box">' + esc(t('em.limit', { n: need, r: q.remaining })) + '</div></div>'; return; }

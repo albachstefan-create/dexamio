@@ -13,10 +13,17 @@ window.Auth = (function () {
     return (Date.now() - new Date(iso).getTime()) / 36e5;
   }
 
-  // Devuelve el estado de acceso a partir de user + profile
-  function getAccess(user, profile) {
+  // Devuelve el estado de acceso a partir de user + profile (opcional: exam + level para códigos por producto)
+  function getAccess(user, profile, exam, level) {
     if (CFG && CFG.ALL_FREE) return { status: 'premium', hoursLeft: Infinity };
     if (!user) return { status: 'anon', hoursLeft: 0 };
+    if (profile && profile.all_access) return { status: 'premium', hoursLeft: Infinity };
+    if (exam && level) {
+      const target = String(exam).toLowerCase() + '-' + String(level).toUpperCase();
+      const prods = (profile && Array.isArray(profile.products)) ? profile.products : [];
+      if (prods.indexOf(target) >= 0) return { status: 'premium', hoursLeft: Infinity };
+      return { status: 'registered', hoursLeft: 0 };
+    }
     if (profile && profile.is_premium) return { status: 'premium', hoursLeft: Infinity };
     const used = hoursSince(user.created_at);
     const left = CFG.TRIAL_HOURS - used;
