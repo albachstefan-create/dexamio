@@ -137,8 +137,8 @@ window.Auth = (function () {
     const user = data.session ? data.session.user : null;
     if (!user) return { user: null, profile: null };
     const [profRes, grantRes] = await Promise.all([
-      client.from('profiles').select('is_premium').eq('id', user.id).single().catch(() => ({ data: null })),
-      client.from('product_grants').select('product,expires_at').gt('expires_at', new Date().toISOString()).catch(() => ({ data: [] }))
+      Promise.resolve(client.from('profiles').select('is_premium').eq('id', user.id).single()).catch(() => ({ data: null })),
+      Promise.resolve(client.from('product_grants').select('product,expires_at').gt('expires_at', new Date().toISOString())).catch(() => ({ data: [] }))
     ]);
     const dbPremium = !!(profRes && profRes.data && profRes.data.is_premium);
     const grants = (grantRes && grantRes.data) || [];
