@@ -184,8 +184,9 @@ window.Auth = (function () {
 
   async function loginEmail(email) {
     if (CFG.DEMO_MODE) { demo.login(email); return { ok: true, demo: true }; }
+    const redirect = new URL('cuenta.html', window.location.href).href;
     const { error } = await getClient().auth.signInWithOtp({
-      email, options: { emailRedirectTo: window.location.origin + '/cuenta.html' }
+      email, options: { emailRedirectTo: redirect }
     });
     return { ok: !error, error };
   }
@@ -198,16 +199,18 @@ window.Auth = (function () {
 
   async function signupPassword(email, password) {
     if (CFG.DEMO_MODE) { demo.login(email); return { ok: true, demo: true }; }
+    const redirect = new URL('cuenta.html', window.location.href).href;
     const { data, error } = await getClient().auth.signUp({
-      email, password, options: { emailRedirectTo: window.location.origin + '/cuenta.html' }
+      email, password, options: { emailRedirectTo: redirect }
     });
     return { ok: !error, session: !!(data && data.session), user: data && data.user, error };
   }
 
   async function loginGoogle() {
     if (CFG.DEMO_MODE) { demo.login('demo.google@ejemplo.com'); window.location.href = 'cuenta.html'; return; }
+    const redirect = new URL('cuenta.html', window.location.href).href;
     await getClient().auth.signInWithOAuth({
-      provider: 'google', options: { redirectTo: window.location.origin + '/cuenta.html' }
+      provider: 'google', options: { redirectTo: redirect }
     });
   }
 
