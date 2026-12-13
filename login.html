@@ -138,9 +138,6 @@
       document.addEventListener('i18n:applied', drawAuth);
       drawAuth();
 
-      const state = await Auth.init();
-      if (state.user) { window.location.href = 'cuenta.html'; return; }
-
       const msg = document.getElementById('authMsg');
       function show(text, kind) { msg.textContent = text; msg.className = 'auth-msg ' + kind; msg.hidden = false; }
 
@@ -198,6 +195,9 @@
         if (window.track) window.track('signup_sent', { method: 'google' });
         Auth.loginGoogle();
       });
+
+      const state = await Auth.init();
+      if (state.user) { window.location.href = 'cuenta.html'; return; }
     })();
   </script>
 </body>
