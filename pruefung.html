@@ -138,7 +138,9 @@
             '<a href="stempi-live.html" class="next-focus-link" style="margin-left:8px;">✨ Stempi Live & Briefkorrektur</a>' +
           '</div>'
         : '';
-      const xpHeroHtml = (state && state.user && xpInfo.hasProfile)
+      const examAccess = (state && state.user && window.Auth) ? Auth.getAccess(state.user, state.profile, exam, level) : { status: 'anon' };
+      const isExamPremium = examAccess && examAccess.status === 'premium';
+      const xpHeroHtml = (state && state.user && isExamPremium && xpInfo.hasProfile)
         ? '<div class="stempi-xp-hero-bar">' +
             '<div class="stempi-xp-hero-top">' +
               '<span>⚡ Level ' + xpInfo.level + ' · ' + xpInfo.totalXp + ' XP ' + readyBadgeHtml + '</span>' +
@@ -148,24 +150,31 @@
             readyPillarsHtml +
             nextFocusHtml +
           '</div>'
-        : '<div class="stempi-preview-notice">' +
-            '<span>✨ <b>' + (lang === 'fr' ? 'Test gratuit (aperçu) :' : lang === 'en' ? 'Free test (preview):' : lang === 'es' ? 'Prueba gratis (vista previa):' : 'Gratis-Test (Vorschau):') + '</b> ' + (lang === 'fr' ? 'Sans profil, aucun point ni progrès enregistré.' : lang === 'en' ? 'Without a profile, no points or progress are saved.' : lang === 'es' ? 'Sin perfil no se guardan puntos ni progreso.' : 'Ohne Profil werden keine Punkte oder Fortschritte gespeichert.') + '</span>' +
-            '<a href="login.html" style="font-weight:700;color:var(--accent-dark,#0e8cc7);text-decoration:none;">' + (lang === 'fr' ? 'Créer un profil gratuit →' : lang === 'en' ? 'Create free profile →' : lang === 'es' ? 'Crear perfil gratis →' : 'Kostenloses Profil erstellen →') + '</a>' +
+        : '';
+      const heroHtml = (state && state.user && isExamPremium)
+        ? '<div class="stempi-exam-hero" style="max-width:var(--max); margin:0 auto 28px; padding:0 24px; box-sizing:border-box;">' +
+            '<div class="stempi-exam-hero-inner">' +
+              '<div class="stempi-exam-hero-avatar">' +
+                '<img src="assets/stempi-happy.svg" alt="Stempi" width="68" height="82" class="stempi-bounce">' +
+                '<span class="stempi-hero-sparkle">✨</span>' +
+              '</div>' +
+              '<div class="stempi-exam-hero-text">' +
+                '<span class="stempi-hero-badge">' + esc(T('stempi.badge')) + '</span>' +
+                '<h2 class="stempi-hero-title">' + esc(T('stempi.exam.banner.title', { exam: label, level: level })) + '</h2>' +
+                '<p class="stempi-hero-lead">' + esc(T('stempi.exam.banner.sub')) + '</p>' +
+                xpHeroHtml +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        : '<div style="max-width:var(--max); margin:0 auto 18px; padding:0 24px; box-sizing:border-box;">' +
+            '<div class="stempi-preview-notice" style="margin:0;">' +
+              (state && state.user
+                ? '<span>✨ ' + (lang === 'de' ? 'Gratis-Konto: <b>15 Übungen/Tag</b>. Mit Code oder Premium unbegrenzt üben &amp; XP sammeln.' : lang === 'es' ? 'Cuenta gratis: <b>15 ejercicios/día</b>. Con código o Premium practicá sin límite.' : lang === 'fr' ? 'Compte gratuit : <b>15 exercices/jour</b>. Avec un code ou Premium, accès illimité.' : 'Free account: <b>15 exercises/day</b>. Unlock unlimited practice with a code or Premium.') + '</span>' +
+                  '<a href="cuenta.html" style="font-weight:700;color:var(--accent-dark,#0e8cc7);text-decoration:none;">' + (lang === 'de' ? 'Code einlösen / Premium →' : lang === 'es' ? 'Canjear código / Premium →' : lang === 'fr' ? 'Activer un code / Premium →' : 'Redeem code / Premium →') + '</a>'
+                : '<span>✨ ' + (lang === 'de' ? '<b>5 Übungen/Tag gratis</b> — kostenloses Profil für 15/Tag.' : lang === 'es' ? '<b>5 ejercicios/día gratis</b> — creá tu perfil gratis para 15/día.' : lang === 'fr' ? '<b>5 exercices/jour gratuits</b> — créez un profil gratuit pour 15/jour.' : '<b>5 exercises/day free</b> — create a free profile for 15/day.') + '</span>' +
+                  '<a href="login.html" style="font-weight:700;color:var(--accent-dark,#0e8cc7);text-decoration:none;">' + (lang === 'de' ? 'Kostenlos anmelden →' : lang === 'es' ? 'Crear cuenta gratis →' : lang === 'fr' ? 'Créer un compte →' : 'Sign up free →') + '</a>') +
+            '</div>' +
           '</div>';
-      const heroHtml = '<div class="stempi-exam-hero" style="max-width:var(--max); margin:0 auto 28px; padding:0 24px; box-sizing:border-box;">' +
-        '<div class="stempi-exam-hero-inner">' +
-          '<div class="stempi-exam-hero-avatar">' +
-            '<img src="assets/stempi-happy.svg" alt="Stempi" width="68" height="82" class="stempi-bounce">' +
-            '<span class="stempi-hero-sparkle">✨</span>' +
-          '</div>' +
-          '<div class="stempi-exam-hero-text">' +
-            '<span class="stempi-hero-badge">' + esc(T('stempi.badge')) + '</span>' +
-            '<h2 class="stempi-hero-title">' + esc(T('stempi.exam.banner.title', { exam: label, level: level })) + '</h2>' +
-            '<p class="stempi-hero-lead">' + esc(T('stempi.exam.banner.sub')) + '</p>' +
-            xpHeroHtml +
-          '</div>' +
-        '</div>' +
-      '</div>';
       const gamesCardHtml = (level === 'A1' || level === 'A2' || level === 'B1') ? (
         '<a class="test-card" data-module="games" href="' + (level === 'B1' ? 'games-b1/index.html' : level === 'A2' ? 'games-a2/index.html' : 'games-a1/index.html') + '?exam=' + esc(exam) + '" style="border-color:var(--accent); background:linear-gradient(135deg, #ffffff 0%, #E5F6FD 100%);">' +
           '<div class="test-card-top-bar">' +

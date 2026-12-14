@@ -245,7 +245,9 @@ window.Auth = (function () {
       link.parentNode.insertBefore(pill, link);
     }
     const lang = (window.I18n && I18n.getLang) ? I18n.getLang() : 'de';
-    if (state && state.user && window.Progress && Progress.getXpSummary) {
+    const isPrem = !!(state && state.user && getAccess(state.user, state.profile).status === 'premium');
+    if (isPrem && window.Progress && Progress.getXpSummary) {
+      pill.hidden = false;
       const info = Progress.getXpSummary();
       const ent = getEntitlements(state.user, state.profile);
       const readyLvls = (Progress.getReadyLevels) ? Progress.getReadyLevels(ent) : [];
@@ -264,16 +266,8 @@ window.Auth = (function () {
         (info.streak > 0 ? `<span class="xp-streak">🔥 ${info.streak}</span>` : '') +
         (readyLabel ? `<span class="xp-ready-badge">🏆 ${readyLabel} Ready</span>` : '');
     } else {
-      pill.className = 'header-xp-pill is-preview';
-      pill.href = 'login.html';
-      pill.title = lang === 'de'
-        ? 'Gratis-Test: Ohne Profil werden keine XP gespeichert'
-        : lang === 'fr'
-        ? 'Test gratuit : sans profil, aucun XP enregistré'
-        : lang === 'en'
-        ? 'Free preview: No XP saved without a profile'
-        : 'Prueba gratuita: sin perfil no se guardan los puntos';
-      pill.innerHTML = lang === 'de' ? '✨ Vorschau · Gratis-Test' : lang === 'fr' ? '✨ Aperçu · Test gratuit' : lang === 'en' ? '✨ Preview · Free test' : '✨ Vista previa';
+      pill.hidden = true;
+      pill.innerHTML = '';
     }
   }
   function renderHeader(state) {
