@@ -77,11 +77,6 @@
         </button>
       </div>
       </div>
-      <details id="rankDetails" style="margin-top:14px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;">
-        <summary id="rankOptSummary" style="cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);">Optional: Stärken &amp; Schwächen für den Startplan wählen</summary>
-        <div id="rankBox" class="auth-rank" style="margin-top:10px;"></div>
-      </details>
-
       <div id="authMsg" class="auth-msg" hidden></div>
 
       <div class="trial-rules">
@@ -107,7 +102,6 @@
   <script src="js/analytics.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
   <script src="js/auth.js?v=20261213-1"></script>
-  <script src="js/rank-widget.js"></script>
   <script>
     (async () => {
       // Konto erstellen: ZUERST die Selbsteinschätzung (alle Bereiche vom schwächsten zum stärksten), DANN E-Mail/Google. Die Reihenfolge wird vor der Anmeldung gemerkt
@@ -120,15 +114,11 @@
                    pl: { neu: 'Nowy tutaj', login: 'Mam już konto', lead: 'E-mailem i hasłem — lub jednorazowym linkiem.', opt: 'Opcjonalnie: wybierz mocne strony do planu nauki', pwLbl: 'Hasło', pwPh: 'Min. 6 znaków', btnNew: 'Utwórz konto', btnLogin: 'Zaloguj się', forgot: 'Nie pamiętasz hasła?', forgotOk: 'Wysłaliśmy link do resetu hasła na Twój e-mail.', magic: '✉️ Wyślij jednorazowy link e-mailem', pwErr: 'Wpisz hasło o długości co najmniej 6 znaków.', ageErr: 'Potwierdź minimalny wiek (16+) i politykę prywatności.', ageHtml: 'Mam co najmniej 16 lat (lub zgodę rodziców) i akceptuję <a href="agb.html" target="_blank" rel="noopener">Regulamin</a> i <a href="datenschutz.html" target="_blank" rel="noopener">Prywatność</a>.', confirmMsg: 'Konto utworzone!' },
                    hi: { neu: 'यहाँ नए हैं', login: 'मेरा खाता है', lead: 'ईमेल और पासवर्ड से — या वन-टाइम लिंक से।', opt: 'वैकल्पिक: अध्ययन योजना के लिए मुख्य विषय चुनें', pwLbl: 'पासवर्ड', pwPh: 'कम से कम 6 अक्षर', btnNew: 'खाता बनाएँ', btnLogin: 'लॉग इन करें', forgot: 'पासवर्ड भूल गए?', forgotOk: 'पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।', magic: '✉️ ईमेल से वन-टाइम लिंक भेजें', pwErr: 'कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।', ageErr: 'कृपया न्यूनतम आयु (16+) और गोपनीयता शर्तों की पुष्टि करें।', ageHtml: 'मैं कम से कम 16 वर्ष का हूँ (या माता-पिता की सहमति है) और <a href="agb.html" target="_blank" rel="noopener">शर्तें</a> एवं <a href="datenschutz.html" target="_blank" rel="noopener">गोपनीयता</a> स्वीकार करता हूँ।', confirmMsg: 'खाता बन गया!' } };
       const lt = () => LT[I18n.getLang()] || LT.en;
-      let mode = 'new', draft = [];
-      const PEND = 'nivelo_pending_rank_v1';
+      let mode = 'new';
       function drawAuth() {
-        const x = lt(), complete = RankWidget.valid(draft), step2 = document.getElementById('authStep2'), label = document.getElementById('authStep2Label'), rankDetails = document.getElementById('rankDetails');
+        const x = lt(), step2 = document.getElementById('authStep2'), label = document.getElementById('authStep2Label');
         if (window.I18n && I18n.t && I18n.t('login.title') !== 'login.title') document.title = I18n.t('login.title');
         document.querySelectorAll('#authTabs button').forEach(b => { b.textContent = b.dataset.mode === 'new' ? x.neu : x.login; b.className = b.dataset.mode === mode ? 'on' : ''; b.setAttribute('aria-selected', b.dataset.mode === mode ? 'true' : 'false'); });
-        if (rankDetails) rankDetails.hidden = mode !== 'new';
-        const optSum = document.getElementById('rankOptSummary');
-        if (optSum && x.opt) optSum.textContent = x.opt;
         const pwLbl = document.getElementById('passwordLabel'), pwIn = document.getElementById('password'), subBtn = document.getElementById('authSubmitBtn'), magicBtn = document.getElementById('magicLinkBtn'), leadEl = document.getElementById('authLead'), forgotBtn = document.getElementById('forgotPwBtn'), ageRow = document.getElementById('ageConsentRow'), ageTxt = document.getElementById('ageConsentText');
         if (leadEl && x.lead) leadEl.textContent = x.lead;
         if (forgotBtn) { forgotBtn.textContent = x.forgot; forgotBtn.hidden = mode !== 'login'; }
@@ -138,12 +128,9 @@
         if (pwIn) { pwIn.placeholder = x.pwPh; pwIn.autocomplete = mode === 'new' ? 'new-password' : 'current-password'; }
         if (subBtn) subBtn.textContent = mode === 'new' ? x.btnNew : x.btnLogin;
         if (magicBtn) magicBtn.textContent = x.magic;
-        document.getElementById('rankBox').innerHTML = mode === 'new' ? RankWidget.html(draft, { heading: true }) : '';
         step2.hidden = false; label.hidden = true;
-        try { if (mode === 'new' && complete) localStorage.setItem(PEND, JSON.stringify({ rank: draft, at: new Date().toISOString() })); else localStorage.removeItem(PEND); } catch (e) {}
       }
       document.getElementById('authTabs').addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (b) { mode = b.dataset.mode; drawAuth(); } });
-      document.getElementById('rankBox').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'rankPick') draft = RankWidget.pick(draft, b.dataset.m); else if (b.dataset.act === 'rankReset') draft = []; drawAuth(); });
       document.addEventListener('i18n:applied', drawAuth);
       drawAuth();
 
