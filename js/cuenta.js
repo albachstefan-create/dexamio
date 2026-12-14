@@ -111,6 +111,27 @@
       <span class="aq-sub">${esc(sub)}</span>
     </a>`;
   }
+  function redeemBoxHtml(t) {
+    const l = lang();
+    const lbl = l === 'de' ? 'Zugangscode einlösen' : l === 'es' ? 'Canjear código de acceso' : l === 'fr' ? 'Utiliser un code d’accès' : 'Redeem access code';
+    const ph = 'TELC-B1-XXXXXXXXXX';
+    const btn = l === 'de' ? 'Einlösen' : l === 'es' ? 'Canjear' : l === 'fr' ? 'Activer' : 'Redeem';
+    const grants = (window.Auth && Auth.getGrants && state && state.profile) ? Auth.getGrants(state.profile) : [];
+    const activeHtml = grants.length
+      ? '<div style="margin-top:8px;font-size:12.5px;color:#059669;font-weight:700;">' +
+          grants.map(g => '✓ ' + esc(prodLabel({ exam: g.product.split('-')[0].toLowerCase(), level: g.product.split('-')[1].toUpperCase() })) + ' · ' + (l === 'de' ? 'bis ' : l === 'es' ? 'hasta ' : 'until ') + esc(dayTxt(String(g.expires_at).slice(0, 10)))).join('<br>') +
+        '</div>'
+      : '';
+    return `<div id="codeRedeemBox" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border,#cbd5e1);">
+      <label for="accCodeInput" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">🎟️ ${esc(lbl)}</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="accCodeInput" type="text" placeholder="${ph}" autocomplete="off" style="flex:1 1 180px;min-width:0;padding:8px 10px;border-radius:10px;border:1.5px solid var(--border,#cbd5e1);background:var(--surface,#fff);color:var(--ink,#0f172a);font:600 13.5px/1.3 Inter,sans-serif;text-transform:uppercase;">
+        <button type="button" class="acc-btn" data-act="redeemCode" style="padding:8px 14px;font-size:13px;white-space:nowrap;">${esc(btn)}</button>
+      </div>
+      <div id="accCodeMsg" style="margin-top:6px;font-size:12.5px;font-weight:600;" hidden></div>
+      ${activeHtml}
+    </div>`;
+  }
   function viewKonto(t) {
     if (!getRank() || rankEditing) return `<h1>${esc(t.rankWelcome)}</h1>` + rankWidget(t);
     const plan = getPlan(), ein = einResult(), due = window.Progress ? Progress.reviewDueCount() : 0, access = Auth.getAccess(state.user, state.profile), k = getKonto();
@@ -207,6 +228,7 @@
           <span class="plan-badge ${premium ? 'premium' : 'trial'}">${esc(I18n.t(premium ? 'account.badge.premium' : 'account.badge.free'))}</span>
           <p>${premium ? I18n.t('account.status.premium') : esc(fmt(t.aboFreeD, { n: CFG.DAILY_REGISTERED_LIMIT })) + (quota ? ' ' + esc(I18n.tf('account.status.free.used', { used: quota.used, limit: quota.limit })) : '')}</p>
           ${premium ? '' : `<a class="acc-btn" href="${esc(CFG.PAYMENT_LINK || '#')}" target="_blank" rel="noopener">${esc(t.upgrade)}</a>`}
+          ${redeemBoxHtml(t)}
           <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border,#cbd5e1);">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
               <div>
@@ -243,7 +265,7 @@
   function viewAbos(t) {
     const access = Auth.getAccess(state.user, state.profile), premium = access.status === 'premium', E = ent();
     return `<h1>${esc(t.aboTitle)}</h1><div class="acc-card"><h2><span class="acc-dot"></span>${esc(t.aboActive)}</h2><p><b>${esc(premium ? t.aboPremium : t.aboFree)}</b> — ${esc(premium ? t.aboPremiumD : fmt(t.aboFreeD, { n: CFG.DAILY_REGISTERED_LIMIT }))}</p>
-      ${E.mode === 'products' ? `<p id="aboAccess"><b>${esc(fmt(t.accProducts, { x: E.list.map(prodLabel).join(', ') }))}</b></p>` : E.mode === 'all' ? `<p id="aboAccess"><b>${esc(t.accAll)}</b></p>` : ''}${premium ? '' : `<a class="acc-btn" href="${esc(CFG.PAYMENT_LINK || '#')}" target="_blank" rel="noopener">${esc(t.upgrade)}</a>`}<p class="acc-note">${esc(t.aboNote)}</p></div>`;
+      ${E.mode === 'products' ? `<p id="aboAccess"><b>${esc(fmt(t.accProducts, { x: E.list.map(prodLabel).join(', ') }))}</b></p>` : E.mode === 'all' ? `<p id="aboAccess"><b>${esc(t.accAll)}</b></p>` : ''}${premium ? '' : `<a class="acc-btn" href="${esc(CFG.PAYMENT_LINK || '#')}" target="_blank" rel="noopener">${esc(t.upgrade)}</a>`}${redeemBoxHtml(t)}<p class="acc-note">${esc(t.aboNote)}</p></div>`;
   }
   const MODNAME_ORDER = ['schreiben', 'sprechen', 'lesen', 'hoeren', 'sprachbausteine', 'wortschatz-grammatik'];
   function dayLabel(t, day) { const today = VerlaufCore.iso(new Date()); return day === today ? t.histToday : day === VerlaufCore.shift(today, -1) ? t.histYesterday : dayTxt(day); }
@@ -524,6 +546,29 @@
       if (e.target.closest('#accLogout')) { Auth.logout().then(() => { window.location.href = 'index.html'; }); return; }
       const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act;
       if (act === 'saveName') { setKonto({ name: document.getElementById('accName').value.trim() }); flash = S().saved; render(); }
+      else if (act === 'redeemCode') {
+        const inp = document.getElementById('accCodeInput'), msgEl = document.getElementById('accCodeMsg');
+        const code = inp ? inp.value.trim() : '';
+        const l = lang();
+        if (!code) { if (msgEl) { msgEl.hidden = false; msgEl.style.color = '#dc2626'; msgEl.textContent = l === 'de' ? 'Bitte Code eingeben.' : l === 'es' ? 'Ingresá un código.' : 'Please enter a code.'; } return; }
+        b.disabled = true;
+        Auth.redeemCode(code).then(async r => {
+          b.disabled = false;
+          if (r && r.ok) {
+            state = await Auth.init();
+            Auth.renderHeader(state);
+            flash = (l === 'de' ? '✓ Code eingelöst: ' : l === 'es' ? '✓ Código canjeado: ' : '✓ Code redeemed: ') + r.product;
+            render();
+          } else {
+            if (msgEl) {
+              msgEl.hidden = false; msgEl.style.color = '#dc2626';
+              msgEl.textContent = r && r.error === 'not_logged_in'
+                ? (l === 'de' ? 'Bitte zuerst anmelden.' : 'Please log in first.')
+                : (l === 'de' ? 'Code ungültig oder bereits eingelöst.' : l === 'es' ? 'Código inválido o ya utilizado.' : 'Invalid or already redeemed code.');
+            }
+          }
+        });
+      }
       else if (act === 'toggleDevMode') {
         const cur = window.Progress && Progress.isDevUnlimited && Progress.isDevUnlimited();
         if (window.Progress && Progress.setDevUnlimited) {
