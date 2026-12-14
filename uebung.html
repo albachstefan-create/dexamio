@@ -42,7 +42,6 @@
   <script src="js/data/exams.js"></script>
   <script src="js/data-manifest.js"></script>
   <script src="js/data-lite-manifest.js"></script>
-  <script src="js/data-index.js"></script>
   <script src="js/data-loader.js"></script>
   <script src="js/exam-brand.js?v=20261207-1"></script>
   <script src="js/review-core.js"></script>
@@ -69,26 +68,36 @@
   <script src="js/engines/registry.js"></script>
   <script src="js/stempi-sound.js?v=20261206-1"></script>
   <script>
-    /* Schlanke Übungsseite: nur die Daten der Prüfung laden, zu der die ID gehört (Index: js/data-index.js). */
+    /* Schlanke Übungsseite: nur die Daten der Prüfung laden; data-index.js (309 KB) nur bei fehlendem ?exam= */
     (function () {
       var qs = new URLSearchParams(location.search);
-      var id = qs.get('id'), exam = qs.get('exam'), mod = qs.get('module'), idx = window.DATA_INDEX || {};
-      if (!exam && id) for (var k in idx) { if (('|' + idx[k] + '|').indexOf('|' + id + '|') >= 0) { exam = k; break; } }
-      var order = exam ? [exam] : ['ondaf'].concat(Object.keys(window.DATA_FILES));      // unbekannte ID: alles laden (wie test.html; exercises.js setzt window.EXERCISES und muss zuerst kommen)
+      var id = qs.get('id'), exam = qs.get('exam'), mod = qs.get('module');
       var i18nAll = ["js/data/i18n-telc-a2fixes.js","js/data/i18n-dtz-a2fixes.js","js/data/i18n-dtz-glossar.js","js/data/i18n-dtoe-glossar.js","js/data/i18n-oif-a2fixes.js","js/data/i18n-oif-glossar.js","js/data/oesd-glossar-i18n.js","js/data/i18n-oesd-a2fixes.js","js/data/i18n-fide-b1.js","js/data/i18n-fide-a2fixes.js"];
-      var i18nNeed = exam ? i18nAll.filter(function (p) { return p.indexOf(exam) !== -1; }) : i18nAll;
-      var rest = ["js/player.js","js/reading-assist.js","js/explain-assist.js"].concat(i18nNeed);
+      var rest = ["js/player.js","js/reading-assist.js","js/explain-assist.js"];
       var pending = 2;
       function doneOne() { if (--pending === 0) Player.mount(document.getElementById('mount')); }
       function loadScript(src, cb) { var s = document.createElement('script'); s.src = src; s.async = false; s.onload = s.onerror = cb; document.body.appendChild(s); }
       function par(list, done) { if (!list.length) { done(); return; } var left = list.length; list.forEach(function (src) { loadScript(src, function () { if (--left === 0) done(); }); }); }
+      function startData(ex) {
+        var i18nNeed = ex ? i18nAll.filter(function (p) { return p.indexOf(ex) !== -1; }) : i18nAll;
+        if (i18nNeed.length) { pending++; par(i18nNeed, doneOne); }
+        var order = ex ? [ex] : ['ondaf'].concat(Object.keys(window.DATA_FILES));
+        var dlOpts = ex ? (mod ? { modules: [mod] } : { id: id }) : undefined;
+        (function step(i) {
+          if (i >= order.length) { doneOne(); return; }
+          if (order[i] === 'ondaf') { loadScript('js/data/exercises.js', function () { step(i + 1); }); return; }
+          DataLoader.load(order[i], function () { step(i + 1); }, dlOpts);
+        })(0);
+      }
       par(rest, doneOne);
-      var dlOpts = exam ? (mod ? { modules: [mod] } : { id: id }) : undefined;
-      (function step(i) {
-        if (i >= order.length) { doneOne(); return; }
-        if (order[i] === 'ondaf') { loadScript('js/data/exercises.js', function () { step(i + 1); }); return; }
-        DataLoader.load(order[i], function () { step(i + 1); }, dlOpts);
-      })(0);
+      if (exam || !id) { startData(exam); }
+      else {
+        loadScript('js/data-index.js', function () {
+          var idx = window.DATA_INDEX || {};
+          for (var k in idx) { if (('|' + idx[k] + '|').indexOf('|' + id + '|') >= 0) { exam = k; break; } }
+          startData(exam);
+        });
+      }
     })();
   </script>
 

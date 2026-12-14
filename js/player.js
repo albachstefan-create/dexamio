@@ -43,7 +43,8 @@ window.Player = (function () {
         <div class="actions-row">
           ${isAnon
             ? `<a href="login.html" class="btn-check">${I18n.t('player.dailylimit.createaccount')}</a>`
-            : `<a href="${CFG.PAYMENT_LINK}" target="_blank" rel="noopener" class="btn-check">${I18n.t('player.dailylimit.gopremium')}</a>`}
+            : `<a href="${CFG.PAYMENT_LINK}" target="_blank" rel="noopener" class="btn-check">${I18n.t('player.dailylimit.gopremium')}</a>
+               <a href="cuenta.html" class="btn-reset">🎟️ Code einlösen →</a>`}
           <a href="onset.html" class="btn-reset">${I18n.t('player.dailylimit.back')}</a>
         </div>
         <div style="margin-top:22px;padding-top:14px;border-top:1px dashed #cbd5e1;text-align:center;">

@@ -223,7 +223,7 @@
           '<div class="go"><span>Jetzt erstellen</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>' +
         '</a>'
       ) : '';
-      const sprachpartnerCardHtml = (
+      const sprachpartnerCardHtml = (state && state.user) ? (
         '<a class="test-card" data-module="sprechen" href="sprachpartner.html?exam=' + encodeURIComponent(exam) + '&level=' + encodeURIComponent(level) + '">' +
           '<div class="test-card-top-bar">' +
             '<div class="icon-badge"><img src="assets/stempi-speaker.svg" class="mod-stempi-icon" alt="Sprachpartner" width="38" height="44"></div>' +
@@ -234,7 +234,7 @@
           '<div class="meta"><span>Tandem nach Niveau &amp; Prüfung</span></div>' +
           '<div class="go"><span>Partner finden</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>' +
         '</a>'
-      );
+      ) : '';
       mount.innerHTML = heroHtml + '<div class="card-grid" style="max-width:var(--max); margin:0 auto 56px; padding:0 24px; box-sizing:border-box;">' +
         mods.map(({ m, n }) => {
           const name = C.modules[m.id] || m.name; const soon = n === 0;
