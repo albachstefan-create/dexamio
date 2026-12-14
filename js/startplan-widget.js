@@ -136,14 +136,26 @@
     try { localStorage.setItem(GOAL_KEY, JSON.stringify(goal)); } catch (_) {}
   }
 
-  function getReadinessPct(exam, level) {
+  function getReadinessInfo(exam, level) {
     try {
       if (window.Progress && typeof Progress.getLevelReadiness === 'function') {
         const r = Progress.getLevelReadiness(level, exam);
-        if (r && typeof r.pct === 'number') return r.pct;
+        if (r) return r;
       }
     } catch (_) {}
-    return 0;
+    return { passed: 0, target: 30, pct: 0, avgPct: 0, ready: false };
+  }
+
+  function readinessStageLabel(r, lang) {
+    const L = {
+      de: { ready: '🏆 Prüfungsbereit', mid: '📈 Auf gutem Weg', start: '🌱 Einstieg' },
+      es: { ready: '🏆 Listo para el examen', mid: '📈 En buen camino', start: '🌱 Inicio' },
+      en: { ready: '🏆 Exam ready', mid: '📈 On track', start: '🌱 Getting started' },
+      fr: { ready: '🏆 Prêt pour l’examen', mid: '📈 En bonne voie', start: '🌱 Début' }
+    }[lang] || { ready: '🏆 Exam ready', mid: '📈 On track', start: '🌱 Getting started' };
+    if (r.ready) return L.ready;
+    if (r.passed >= 10 && r.avgPct >= 60) return L.mid;
+    return L.start;
   }
 
   function injectStyles() {
@@ -215,7 +227,9 @@
 
     // Kompakte „Zero Decision Fatigue“-Ansicht, sobald ein Ziel gewählt wurde
     if (stored && !editingMode) {
-      const pct = getReadinessPct(examObj.id, goal.level);
+      const rInfo = getReadinessInfo(examObj.id, goal.level);
+      const pct = rInfo.pct || 0;
+      const stageTxt = readinessStageLabel(rInfo, lang);
       const xp = window.Progress && Progress.getXpSummary ? Progress.getXpSummary() : { dailyXp: 0, dailyGoal: 50, streak: 0, streakFreezeAvailable: true, streakSaved: false };
       const due = window.Progress && Progress.reviewDueCount ? Progress.reviewDueCount() : 0;
       const freezeTag = xp.streakSaved ? ' · ❄️ Freeze aktiv' : (xp.streakFreezeAvailable && xp.streak > 0 ? ' · ❄️ Freeze bereit' : '');
@@ -225,7 +239,7 @@
             <div class="eyebrow">${T.focusEyebrow} · ${examObj.label} ${goal.level}</div>
             <h2 style="margin:4px 0 2px;font-size:20px;">${examObj.label} ${goal.level} — ${focusLabel}</h2>
             <div class="spw-ready-row">
-              <span style="font-size:13px;font-weight:700;color:var(--ink,#0f172a);">${T.readiness}: ${pct}%</span>
+              <span style="font-size:13px;font-weight:700;color:var(--ink,#0f172a);">${stageTxt} · ${rInfo.passed || 0}/${rInfo.target || 30}</span>
               <div class="spw-ready-track" aria-hidden="true"><div class="spw-ready-fill" style="width:${Math.max(4, pct)}%"></div></div>
               <a id="spwPlanLink" href="${planHref}" class="spw-link">📅 ${goal.days || '30'}-${T.planBadge}</a>
             </div>

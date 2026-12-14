@@ -106,7 +106,9 @@
       const readyBadgeHtml = readyInfo
         ? (readyInfo.ready
             ? '<span class="xp-ready-badge is-ready">🏆 ' + esc(label + ' ' + level) + ' Ready!</span>'
-            : '<span class="xp-ready-badge is-progress">🎯 ' + esc(label + ' ' + level) + ' Ready: ' + readyInfo.passed + '/' + readyInfo.target + ' (' + readyInfo.pct + '%)</span>')
+            : (readyInfo.passed >= 10 && readyInfo.avgPct >= 60
+                ? '<span class="xp-ready-badge is-progress">📈 ' + (lang === 'es' ? 'En buen camino' : lang === 'en' ? 'On track' : lang === 'fr' ? 'En bonne voie' : 'Auf gutem Weg') + ' · ' + readyInfo.passed + '/' + readyInfo.target + '</span>'
+                : '<span class="xp-ready-badge is-progress">🌱 ' + (lang === 'es' ? 'Inicio' : lang === 'en' ? 'Getting started' : lang === 'fr' ? 'Début' : 'Einstieg') + ' · ' + readyInfo.passed + '/' + readyInfo.target + '</span>'))
         : '';
       const readyPillarsHtml = readyInfo
         ? '<div class="stempi-ready-pillars">' +
