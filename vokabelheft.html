@@ -37,12 +37,49 @@
   .vh-meta { display: flex; gap: 6px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
   .vh-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; }
   .vh-del { background: none; border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+  .vh-flash-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .vh-flash-prog { height: 8px; border-radius: 999px; background: var(--tint, #e2e8f0); overflow: hidden; margin-bottom: 16px; }
+  .vh-flash-prog > i { display: block; height: 100%; background: var(--accent, #2563eb); transition: width .25s ease; }
+  .vh-flip-scene { perspective: 1000px; margin-bottom: 14px; }
   .vh-flashcard {
-    text-align: center; padding: 34px 20px; border-radius: 20px; border: 2px solid var(--border);
-    background: linear-gradient(135deg, #fff 0%, #f8fafc 100%); cursor: pointer;
+    position: relative; min-height: 230px; border-radius: 20px; cursor: pointer;
+    transform-style: preserve-3d; transition: transform .45s cubic-bezier(.22,1,.36,1);
   }
-  .vh-flash-word { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
-  .vh-flash-actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  .vh-flashcard.is-flipped { transform: rotateY(180deg); }
+  .vh-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px 22px; border-radius: 20px; border: 2px solid var(--border);
+    background: var(--surface, #fff); text-align: center; box-sizing: border-box;
+  }
+  .vh-face--back { transform: rotateY(180deg); background: var(--canvas, #f8fafc); }
+  .vh-flash-word { font-size: clamp(24px, 4vw, 32px); font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+  .vh-speak-btn {
+    background: var(--tint, #eff6ff); color: var(--accent, #1d4ed8); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 14px; font: 700 12.5px/1 Inter, sans-serif; cursor: pointer; margin-top: 8px;
+  }
+  .vh-speak-btn:hover { filter: brightness(.96); }
+  .vh-flash-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .vh-game-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .vh-game-stat { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--tint, #f1f5f9); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .vh-game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  @media (max-width: 560px) { .vh-game-grid { grid-template-columns: 1fr; } }
+  .vh-game-opt {
+    padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--border);
+    background: var(--surface, #fff); color: var(--ink); font: 600 14.5px/1.35 Inter, sans-serif;
+    cursor: pointer; text-align: left; transition: border-color .15s, background-color .15s, transform .1s;
+  }
+  .vh-game-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--tint, #f8fafc); }
+  .vh-game-opt.is-ok { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+  .vh-game-opt.is-bad { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+  html[data-theme="dark"] .vh-card,
+  html[data-theme="dark"] .vh-item,
+  html[data-theme="dark"] .vh-tab:not(.active),
+  html[data-theme="dark"] .vh-face,
+  html[data-theme="dark"] .vh-game-opt { background: #132032; color: #f1f5f9; border-color: #29405c; }
+  html[data-theme="dark"] .vh-face--back { background: #0f172a; }
+  html[data-theme="dark"] .vh-badge { background: #1e293b; color: #cbd5e1; }
+  html[data-theme="dark"] .vh-note { color: #38bdf8; }
 </style>
 </head>
 <body>
@@ -76,6 +113,7 @@
     <div class="vh-tabs">
       <button class="vh-tab active" data-tab="list">📋 Meine Wörter (<span id="vhCount">0</span>)</button>
       <button class="vh-tab" data-tab="cards">🗂️ Karteikarten-Training</button>
+      <button class="vh-tab" data-tab="game">🎮 Vokabel-Spiel</button>
     </div>
 
     <section id="tabList">
@@ -91,6 +129,10 @@
 
     <section id="tabCards" style="display:none;">
       <div id="vhFlashStage"></div>
+    </section>
+
+    <section id="tabGame" style="display:none;">
+      <div id="vhGameStage"></div>
     </section>
   </main>
 
@@ -114,6 +156,54 @@
     let activeTab = 'list';
     let cardIdx = 0;
     let flipped = false;
+    let cardDeck = [];
+    let cardStats = { ok: 0, again: 0, done: false };
+    let shuffleCards = false;
+    let onlyWeak = false;
+
+    const STARTER_WORDS = [
+      { id: 'st1', word: 'die Bewerbung', note: 'Bewerbung um eine Stelle / Anmeldung', context: 'Ich schicke heute meine Bewerbung ab.' },
+      { id: 'st2', word: 'vereinbaren', note: 'einen Termin abmachen', context: 'Wir müssen einen neuen Termin vereinbaren.' },
+      { id: 'st3', word: 'die Frist', note: 'letzter Abgabetermin / Deadline', context: 'Bitte beachten Sie die Frist bis Freitag.' },
+      { id: 'st4', word: 'beantragen', note: 'offiziell um etwas bitten / einen Antrag stellen', context: 'Sie können das Visum online beantragen.' },
+      { id: 'st5', word: 'die Unterlagen', note: 'wichtige Dokumente / Papiere', context: 'Bringen Sie bitte alle Unterlagen mit.' },
+      { id: 'st6', word: 'bestätigen', note: 'etwas verbindlich zusagen / verifizieren', context: 'Bitte bestätigen Sie den Termin per E-Mail.' },
+      { id: 'st7', word: 'ausfüllen', note: 'ein Formular komplett schreiben', context: 'Füllen Sie dieses Formular in Druckbuchstaben aus.' },
+      { id: 'st8', word: 'die Kündigung', note: 'Beendigung eines Vertrags / Jobs', context: 'Die Kündigung muss schriftlich erfolgen.' },
+      { id: 'st9', word: 'zuständig', note: 'verantwortlich für eine Aufgabe', context: 'Welches Amt ist dafür zuständig?' },
+      { id: 'st10', word: 'die Bescheinigung', note: 'offizielles Dokument / Nachweis', context: 'Ich brauche eine Bescheinigung für den Kurs.' },
+      { id: 'st11', word: 'verlängern', note: 'länger gültig machen', context: 'Ich möchte meinen Ausweis verlängern.' },
+      { id: 'st12', word: 'teilnehmen', note: 'mitmachen / dabei sein', context: 'Alle Schüler können am Kurs teilnehmen.' }
+    ];
+
+    function speakDe(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text || ''));
+        u.lang = 'de-DE';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function buildDeck() {
+      let items = Vokabelheft.list().slice();
+      if (onlyWeak) {
+        const weak = items.filter(it => (it.known || 0) === 0);
+        if (weak.length) items = weak;
+      }
+      if (shuffleCards) {
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+      }
+      cardDeck = items;
+      cardIdx = 0;
+      flipped = false;
+      cardStats = { ok: 0, again: 0, done: false };
+    }
 
     const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
@@ -146,44 +236,187 @@
     }
 
     function renderCards() {
-      const items = Vokabelheft.list();
+      const allItems = Vokabelheft.list();
       const stage = document.getElementById('vhFlashStage');
-      if (!items.length) {
+      if (!allItems.length) {
         stage.innerHTML = '<div class="vh-card muted">Füge zuerst mindestens ein Wort hinzu, um mit den Karteikarten zu üben.</div>';
         return;
       }
-      if (cardIdx >= items.length) cardIdx = 0;
-      const it = items[cardIdx];
+      if (!cardDeck.length && !cardStats.done) buildDeck();
+
+      if (cardStats.done) {
+        const img = cardStats.again === 0 ? 'assets/stempi-cool.svg' : 'assets/stempi-happy.svg';
+        stage.innerHTML = `
+          <div class="vh-card" style="text-align:center;padding:32px 20px;">
+            <img src="${img}" alt="Stempi" width="76" height="90" style="margin-bottom:10px;">
+            <h2 style="margin:0 0 6px;">Runde abgeschlossen!</h2>
+            <p class="muted" style="margin:0 0 18px;">✓ Gewusst: <b>${cardStats.ok}</b> · 🔄 Nochmal: <b>${cardStats.again}</b></p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btnNewRound">Neue Runde starten</button>
+              <button type="button" class="btn btn-ghost" id="btnGoGame">🎮 Im Vokabel-Spiel testen</button>
+            </div>
+          </div>`;
+        document.getElementById('btnNewRound').onclick = () => { buildDeck(); renderCards(); };
+        document.getElementById('btnGoGame').onclick = () => { document.querySelector('.vh-tab[data-tab="game"]').click(); };
+        return;
+      }
+
+      if (cardIdx >= cardDeck.length) cardIdx = 0;
+      const it = cardDeck[cardIdx];
+      const pct = Math.round(((cardIdx + 1) / cardDeck.length) * 100);
       stage.innerHTML = `
-        <div class="vh-flashcard" id="flashFlip">
-          <div class="vh-badge" style="display:inline-block;margin-bottom:10px;">Karte ${cardIdx + 1} / ${items.length}</div>
-          <div class="vh-flash-word">${esc(it.word)}</div>
-          ${flipped
-            ? `<div>${it.note ? `<div class="vh-note" style="font-size:18px;">${esc(it.note)}</div>` : ''}${it.context ? `<div class="vh-ctx" style="margin-top:8px;">„${esc(it.context)}“</div>` : (!it.note ? '<div class="muted">Keine Notiz hinterlegt</div>' : '')}</div>`
-            : '<div class="muted">Tippen zum Umdrehen</div>'}
-          <div class="vh-flash-actions">
-            <button type="button" class="btn btn-ghost" id="btnAgain">🔄 Nochmal üben</button>
-            <button type="button" class="btn btn-primary" id="btnKnown">${it.xpAwarded ? '✓ Gewusst (XP erhalten)' : '✓ Gewusst (+5 XP)'}</button>
+        <div class="vh-flash-bar">
+          <span class="vh-badge">Karte ${cardIdx + 1} / ${cardDeck.length} · ✓ ${cardStats.ok}</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="vh-del" id="btnToggleShuffle">${shuffleCards ? '🔀 Gemischt' : '↕️ Reihenfolge'}</button>
+            <button type="button" class="vh-del" id="btnToggleWeak">${onlyWeak ? '🎯 Nur unsichere' : '📚 Alle Wörter'}</button>
           </div>
+        </div>
+        <div class="vh-flash-prog"><i style="width:${pct}%"></i></div>
+        <div class="vh-flip-scene">
+          <div class="vh-flashcard ${flipped ? 'is-flipped' : ''}" id="flashFlip">
+            <div class="vh-face">
+              <div class="vh-meta" style="margin-bottom:10px;">
+                ${it.level ? `<span class="vh-badge">${esc(it.level)}</span>` : ''}
+                ${it.exam ? `<span class="vh-badge">${esc(it.exam.toUpperCase())}</span>` : ''}
+                <span class="vh-badge">✓ ${it.known || 0}×</span>
+              </div>
+              <div class="vh-flash-word">${esc(it.word)}</div>
+              <button type="button" class="vh-speak-btn" id="btnSpeakFront">🔊 Vorlesen</button>
+              <div class="muted" style="margin-top:12px;font-size:12.5px;">Tippen oder Leertaste zum Umdrehen</div>
+            </div>
+            <div class="vh-face vh-face--back">
+              <div class="vh-badge" style="margin-bottom:8px;">${esc(it.word)}</div>
+              ${it.note ? `<div class="vh-note" style="font-size:20px;">${esc(it.note)}</div>` : '<div class="muted">Keine Übersetzung / Notiz hinterlegt</div>'}
+              ${it.context ? `<div class="vh-ctx" style="margin-top:10px;">„${esc(it.context)}“</div>` : ''}
+              <button type="button" class="vh-speak-btn" id="btnSpeakBack">🔊 Beispiel / Wort hören</button>
+            </div>
+          </div>
+        </div>
+        <div class="vh-flash-actions">
+          <button type="button" class="btn btn-ghost" id="btnAgain">🔄 Nochmal üben (1)</button>
+          <button type="button" class="btn btn-primary" id="btnKnown">${it.xpAwarded ? '✓ Gewusst (2)' : '✓ Gewusst +5 XP (2)'}</button>
         </div>
       `;
       document.getElementById('flashFlip').onclick = e => {
         if (e.target.closest('button')) return;
         flipped = !flipped;
-        renderCards();
+        document.getElementById('flashFlip').classList.toggle('is-flipped', flipped);
       };
+      document.getElementById('btnSpeakFront').onclick = () => speakDe(it.word);
+      document.getElementById('btnSpeakBack').onclick = () => speakDe(it.context || it.word);
+      document.getElementById('btnToggleShuffle').onclick = () => { shuffleCards = !shuffleCards; buildDeck(); renderCards(); };
+      document.getElementById('btnToggleWeak').onclick = () => { onlyWeak = !onlyWeak; buildDeck(); renderCards(); };
       document.getElementById('btnAgain').onclick = () => {
         Vokabelheft.markReviewed(it.id, false);
-        flipped = false; cardIdx = (cardIdx + 1) % items.length;
+        cardStats.again++;
+        if (cardIdx + 1 >= cardDeck.length) cardStats.done = true; else cardIdx++;
+        flipped = false;
         renderCards();
       };
       document.getElementById('btnKnown').onclick = () => {
         const res = Vokabelheft.markReviewed(it.id, true);
         if (res && res.awardedXp && window.Progress && Progress.recordGameXp) Progress.recordGameXp(5);
-        flipped = false; cardIdx = (cardIdx + 1) % items.length;
+        cardStats.ok++;
+        if (cardIdx + 1 >= cardDeck.length) cardStats.done = true; else cardIdx++;
+        flipped = false;
         renderCards();
       };
     }
+
+    // ---------- Mini-Spiel: Blitz-Match (Wort ↔ Bedeutung) ----------
+    let game = null;
+    function startGame() {
+      const userItems = Vokabelheft.list().filter(it => it.word && (it.note || it.context));
+      const pool = userItems.length >= 4 ? userItems : userItems.concat(STARTER_WORDS);
+      const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+      const rounds = shuffled.slice(0, Math.min(8, shuffled.length));
+      game = { pool, rounds, idx: 0, score: 0, combo: 0, bestCombo: 0, correct: 0, locked: false, usingStarter: userItems.length < 4 };
+      renderGame();
+    }
+
+    function renderGame() {
+      const stage = document.getElementById('vhGameStage');
+      if (!game) { startGame(); return; }
+      if (game.idx >= game.rounds.length) {
+        const xp = Math.max(5, game.correct * 5 + (game.bestCombo >= 3 ? 10 : 0));
+        if (window.Progress && Progress.recordGameXp) Progress.recordGameXp(xp);
+        const img = game.correct >= game.rounds.length - 1 ? 'assets/stempi-cool.svg' : 'assets/stempi-streak-flame.svg';
+        stage.innerHTML = `
+          <div class="vh-card" style="text-align:center;padding:32px 20px;">
+            <img src="${img}" alt="Stempi" width="76" height="90" style="margin-bottom:10px;">
+            <h2 style="margin:0 0 6px;">Blitz-Match beendet!</h2>
+            <p class="muted" style="margin:0 0 14px;">Treffer: <b>${game.correct} / ${game.rounds.length}</b> · Beste Serie: <b>🔥 ${game.bestCombo}</b> · Punkte: <b>${game.score}</b> (+${xp} XP)</p>
+            <button type="button" class="btn btn-primary" id="btnGameReplay">🔄 Nochmal spielen</button>
+          </div>`;
+        document.getElementById('btnGameReplay').onclick = startGame;
+        return;
+      }
+
+      const target = game.rounds[game.idx];
+      const answerText = it => it.note || it.context || it.word;
+      const distractors = game.pool.filter(p => p.id !== target.id && answerText(p) !== answerText(target))
+        .sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [target].concat(distractors).sort(() => Math.random() - 0.5);
+
+      stage.innerHTML = `
+        <div class="vh-card">
+          <div class="vh-game-head">
+            <span class="vh-game-stat">Runde ${game.idx + 1} / ${game.rounds.length}</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="vh-game-stat">🔥 Serie: ${game.combo}</span>
+              <span class="vh-game-stat">⭐ ${game.score} Pkt</span>
+            </div>
+          </div>
+          ${game.usingStarter ? '<p class="muted" style="font-size:12px;margin:0 0 12px;">Hinweis: Mit Prüfungs-Starter-Wortschatz ergänzt (ab 4 eigenen Wörtern mit Notiz spielst du nur mit deinen eigenen).</p>' : ''}
+          <div style="text-align:center;padding:12px 0;">
+            <div class="vh-flash-word">${esc(target.word)}</div>
+            <button type="button" class="vh-speak-btn" id="btnGameSpeak">🔊 Anhören</button>
+          </div>
+          <div class="vh-game-grid" id="vhGameOpts">
+            ${options.map((o, i) => `<button type="button" class="vh-game-opt" data-oid="${esc(o.id)}">${i + 1}. ${esc(answerText(o))}</button>`).join('')}
+          </div>
+        </div>`;
+
+      document.getElementById('btnGameSpeak').onclick = () => speakDe(target.word);
+      document.querySelectorAll('#vhGameOpts .vh-game-opt').forEach(btn => {
+        btn.onclick = () => {
+          if (game.locked) return;
+          game.locked = true;
+          const ok = btn.dataset.oid === String(target.id);
+          btn.classList.add(ok ? 'is-ok' : 'is-bad');
+          if (!ok) {
+            const rightBtn = document.querySelector(`#vhGameOpts .vh-game-opt[data-oid="${CSS.escape(String(target.id))}"]`);
+            if (rightBtn) rightBtn.classList.add('is-ok');
+            game.combo = 0;
+            if (Vokabelheft.list().some(x => x.id === target.id)) Vokabelheft.markReviewed(target.id, false);
+          } else {
+            game.correct++;
+            game.combo++;
+            if (game.combo > game.bestCombo) game.bestCombo = game.combo;
+            game.score += 10 + (game.combo - 1) * 5;
+            if (Vokabelheft.list().some(x => x.id === target.id)) Vokabelheft.markReviewed(target.id, true);
+          }
+          setTimeout(() => {
+            game.locked = false;
+            game.idx++;
+            renderGame();
+          }, 900);
+        };
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (activeTab === 'cards' && !cardStats.done) {
+        if (e.code === 'Space') { e.preventDefault(); const f = document.getElementById('flashFlip'); if (f) f.click(); }
+        else if (e.key === '1' || e.key === 'ArrowLeft') { const b = document.getElementById('btnAgain'); if (b) b.click(); }
+        else if (e.key === '2' || e.key === 'ArrowRight') { const b = document.getElementById('btnKnown'); if (b) b.click(); }
+      } else if (activeTab === 'game' && game && !game.locked && ['1','2','3','4'].includes(e.key)) {
+        const opts = document.querySelectorAll('#vhGameOpts .vh-game-opt');
+        if (opts[Number(e.key) - 1]) opts[Number(e.key) - 1].click();
+      }
+    });
 
     document.getElementById('vhAddForm').onsubmit = e => {
       e.preventDefault();
@@ -201,7 +434,10 @@
         document.querySelectorAll('.vh-tab').forEach(b => b.classList.toggle('active', b === btn));
         document.getElementById('tabList').style.display = activeTab === 'list' ? 'block' : 'none';
         document.getElementById('tabCards').style.display = activeTab === 'cards' ? 'block' : 'none';
-        if (activeTab === 'cards') renderCards(); else renderList();
+        document.getElementById('tabGame').style.display = activeTab === 'game' ? 'block' : 'none';
+        if (activeTab === 'cards') { buildDeck(); renderCards(); }
+        else if (activeTab === 'game') { startGame(); }
+        else renderList();
       };
     });
 
