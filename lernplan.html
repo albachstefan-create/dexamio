@@ -200,8 +200,13 @@
         <div class="cd-bar"><div class="cd-fill" style="width:${pct}%"></div></div>
       `;
 
-      document.getElementById('cdDays').innerHTML = plan.map(p => {
+      document.getElementById('cdDays').innerHTML = plan.map((p, idx) => {
         const isDone = !!checked[p.day];
+        const nextP = plan[idx + 1] || null;
+        const modMatch = /[?&]module=([^&]+)/.exec(p.url || '');
+        const modName = p.isReview ? 'wiederholen' : (modMatch ? decodeURIComponent(modMatch[1]) : '');
+        const nextModMatch = nextP && /[?&]module=([^&]+)/.exec(nextP.url || '');
+        const nextModName = nextP ? (nextP.isReview ? 'wiederholen' : (nextModMatch ? decodeURIComponent(nextModMatch[1]) : '')) : '';
         return `
           <div class="cd-day ${isDone ? 'is-done' : ''} ${p.isReview ? 'is-review' : ''}">
             <div class="cd-day-left">
@@ -212,10 +217,33 @@
                 <div class="muted" style="font-size:13px;">${p.desc}</div>
               </div>
             </div>
-            <a href="${p.url}" class="btn btn-primary" style="padding:8px 14px;font-size:13px;white-space:nowrap;">Jetzt starten →</a>
+            <a href="${p.url}" class="btn btn-primary js-start-plan-day" data-day="${p.day}" data-mod="${modName}" data-tag="${p.tag}" data-next-day="${nextP ? nextP.day : ''}" data-next-mod="${nextModName}" data-next-tag="${nextP ? nextP.tag : ''}" data-next-url="${nextP ? nextP.url : 'lernplan.html'}" style="padding:8px 14px;font-size:13px;white-space:nowrap;">Jetzt starten →</a>
           </div>
         `;
       }).join('');
+
+      document.querySelectorAll('.js-start-plan-day').forEach(btn => {
+        btn.addEventListener('click', () => {
+          try {
+            const targetCount = days >= 90 ? 3 : 3;
+            localStorage.setItem('dexamio_active_plan_step_v1', JSON.stringify({
+              planKey,
+              exam,
+              level,
+              days,
+              day: Number(btn.dataset.day),
+              module: btn.dataset.mod || '',
+              tag: btn.dataset.tag || '',
+              targetCount,
+              doneIds: [],
+              nextDay: btn.dataset.nextDay ? Number(btn.dataset.nextDay) : null,
+              nextModule: btn.dataset.nextMod || '',
+              nextTag: btn.dataset.nextTag || '',
+              nextUrl: btn.dataset.nextUrl || 'lernplan.html'
+            }));
+          } catch (e) {}
+        });
+      });
 
       document.querySelectorAll('.cd-chk').forEach(chk => {
         chk.onchange = () => {

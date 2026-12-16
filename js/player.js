@@ -373,6 +373,75 @@ window.Player = (function () {
       }, 150);
 
       const nextRow = (handle && handle.nextRowEl) || document.getElementById('nextRow');
+      // Structured Study Plan progression: track tasks for active plan day & auto-advance to next day (e.g. Tag 1 Lesen -> Tag 2 Hören)
+      let planAdvance = null;
+      try {
+        const rawStep = localStorage.getItem('dexamio_active_plan_step_v1');
+        if (rawStep) {
+          const st = JSON.parse(rawStep);
+          if (st && st.exam === exercise.exam && st.level === exercise.level && st.module === exercise.module) {
+            if (!Array.isArray(st.doneIds)) st.doneIds = [];
+            if (st.doneIds.indexOf(exercise.id) < 0) st.doneIds.push(exercise.id);
+            const target = st.targetCount || 3;
+            const doneNow = st.doneIds.length;
+            const finishedDay = doneNow >= target;
+            if (finishedDay) {
+              try {
+                const dm = JSON.parse(localStorage.getItem('dexamio_countdown_done_v1') || '{}');
+                if (!dm[st.planKey]) dm[st.planKey] = {};
+                dm[st.planKey][st.day] = true;
+                localStorage.setItem('dexamio_countdown_done_v1', JSON.stringify(dm));
+              } catch (e) {}
+              if (st.nextDay && st.nextUrl) {
+                localStorage.setItem('dexamio_active_plan_step_v1', JSON.stringify(Object.assign({}, st, {
+                  day: st.nextDay,
+                  module: st.nextModule || '',
+                  tag: st.nextTag || '',
+                  doneIds: [],
+                  nextDay: st.nextDay + 1
+                })));
+              } else {
+                localStorage.removeItem('dexamio_active_plan_step_v1');
+              }
+            } else {
+              localStorage.setItem('dexamio_active_plan_step_v1', JSON.stringify(st));
+            }
+            planAdvance = { day: st.day, tag: st.tag || exercise.module, doneNow, target, finishedDay, nextDay: st.nextDay, nextTag: st.nextTag, nextUrl: st.nextUrl };
+          }
+        }
+      } catch (e) {}
+
+      if (planAdvance && nextRow && nextRow.parentNode) {
+        const l2 = ((window.I18n && I18n.getLang) ? I18n.getLang() : 'de').slice(0, 2);
+        const bar = document.createElement('div');
+        bar.id = 'planProgressCard';
+        bar.style.cssText = 'margin:14px 0 8px;padding:12px 16px;border-radius:14px;border:1.5px solid #93c5fd;background:#eff6ff;color:#1e3a8a;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;';
+        if (planAdvance.finishedDay && planAdvance.nextUrl) {
+          bar.style.borderColor = '#34d399';
+          bar.style.background = '#ecfdf5';
+          bar.style.color = '#065f46';
+          const msg = l2 === 'en'
+            ? `✓ Day ${planAdvance.day} (${planAdvance.tag}) complete (${planAdvance.doneNow}/${planAdvance.target})! Redirecting to Day ${planAdvance.nextDay}: ${planAdvance.nextTag}…`
+            : l2 === 'es'
+              ? `✓ ¡Día ${planAdvance.day} (${planAdvance.tag}) completado (${planAdvance.doneNow}/${planAdvance.target})! Pasando al Día ${planAdvance.nextDay}: ${planAdvance.nextTag}…`
+              : `✓ Tag ${planAdvance.day} (${planAdvance.tag}) geschafft (${planAdvance.doneNow}/${planAdvance.target})! Weiter zu Tag ${planAdvance.nextDay}: ${planAdvance.nextTag}…`;
+          bar.innerHTML = `<div><b>${msg}</b></div><button type="button" id="cancelPlanRedirect" class="btn-reset" style="padding:5px 10px;font-size:12px;">${l2 === 'en' ? 'Stay here' : l2 === 'es' ? 'Quedarme aquí' : 'Hier bleiben'}</button>`;
+          nextRow.parentNode.insertBefore(bar, nextRow);
+          const timer = setTimeout(() => { window.location.href = planAdvance.nextUrl; }, 3500);
+          const cancelBtn = bar.querySelector('#cancelPlanRedirect');
+          if (cancelBtn) cancelBtn.addEventListener('click', () => { clearTimeout(timer); cancelBtn.remove(); });
+        } else {
+          const rem = Math.max(0, planAdvance.target - planAdvance.doneNow);
+          const msg = l2 === 'en'
+            ? `📅 Study Plan · Day ${planAdvance.day} (${planAdvance.tag}): <b>${planAdvance.doneNow} / ${planAdvance.target}</b> done (${rem} left before Day ${planAdvance.nextDay || planAdvance.day + 1}${planAdvance.nextTag ? ': ' + planAdvance.nextTag : ''})`
+            : l2 === 'es'
+              ? `📅 Plan · Día ${planAdvance.day} (${planAdvance.tag}): <b>${planAdvance.doneNow} / ${planAdvance.target}</b> hechos (faltan ${rem} para el Día ${planAdvance.nextDay || planAdvance.day + 1})`
+              : `📅 Lernplan · Tag ${planAdvance.day} (${planAdvance.tag}): <b>${planAdvance.doneNow} / ${planAdvance.target}</b> erledigt (noch ${rem} bis Tag ${planAdvance.nextDay || planAdvance.day + 1}${planAdvance.nextTag ? ': ' + planAdvance.nextTag : ''})`;
+          bar.innerHTML = `<span>${msg}</span><a href="lernplan.html" style="font-weight:700;color:#1d4ed8;text-decoration:none;">Study Plan ›</a>`;
+          nextRow.parentNode.insertBefore(bar, nextRow);
+        }
+      }
+
       if (nextRow) {
         nextRow.innerHTML = '';
         const back = document.createElement('a');
