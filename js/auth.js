@@ -289,7 +289,11 @@ window.Auth = (function () {
   function renderHeader(state) {
     lastHeaderState = state;
     const swissOnly = !!(state && state.user && isSwissOnlyAccount(state.user, state.profile));
-    if (typeof window !== 'undefined') window.__dexamioSwissStempi = swissOnly;
+    if (typeof window !== 'undefined') {
+      window.__dexamioSwissStempi = swissOnly;
+      window.__dexamioEntitlements = (state && state.user) ? getEntitlements(state.user, state.profile) : { mode: 'none', list: [] };
+      try { document.dispatchEvent(new CustomEvent('dexamio:auth-ready', { detail: { state, entitlements: window.__dexamioEntitlements } })); } catch (e) {}
+    }
     document.querySelectorAll('img.brand-mascot').forEach(img => {
       img.src = swissOnly ? 'assets/stempi-swiss.svg?v=20261216-flat2' : 'assets/stempi.svg?v=20261216-flat1';
     });

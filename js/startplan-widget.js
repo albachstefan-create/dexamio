@@ -214,7 +214,18 @@
 
     const lang = getLang();
     const T = I18N[lang];
-    const stored = loadStoredGoal();
+    const ent = (typeof window !== 'undefined' && window.__dexamioEntitlements) ? window.__dexamioEntitlements : null;
+    const isProductLocked = !!(ent && ent.mode === 'products' && ent.list && ent.list.length > 0);
+    const isSingleProduct = !!(isProductLocked && ent.list.length === 1);
+    const isFreeAcct = !!(ent && ent.mode === 'free');
+    let stored = loadStoredGoal();
+    if (isProductLocked) {
+      const match = stored && ent.list.find(p => p.exam === stored.exam && p.level === stored.level);
+      const locked = match || ent.list[0];
+      stored = { exam: locked.exam, level: locked.level, days: (stored && stored.days) || '30' };
+      saveGoal(stored);
+      if (isSingleProduct) editingMode = false;
+    }
     const goal = stored || { exam: 'goethe', level: 'A1', days: '30' };
     const examObj = EXAMS.find(e => e.id === goal.exam) || EXAMS[0];
     if (!examObj.levels.includes(goal.level)) goal.level = examObj.levels[0];
@@ -241,7 +252,7 @@
             <div class="spw-ready-row">
               <span style="font-size:13px;font-weight:700;color:var(--ink,#0f172a);">${stageTxt} · ${rInfo.passed || 0}/${rInfo.target || 30}</span>
               <div class="spw-ready-track" aria-hidden="true"><div class="spw-ready-fill" style="width:${Math.max(4, pct)}%"></div></div>
-              <a id="spwPlanLink" href="${planHref}" class="spw-link">📅 ${goal.days || '30'}-${T.planBadge}</a>
+              ${isFreeAcct ? '' : `<a id="spwPlanLink" href="${planHref}" class="spw-link">📅 ${goal.days || '30'}-${T.planBadge}</a>`}
             </div>
             <div class="spw-ready-row" id="spwHabitRow" style="margin-top:8px;gap:12px;font-size:12.5px;color:var(--muted,#64748b);">
               <span>🎯 ${xp.dailyXp || 0}/${xp.dailyGoal || 50} XP</span>
@@ -250,15 +261,18 @@
             </div>
           </div>
           <div class="spw-compact-actions">
-            <a id="spwTodayBtn" href="${examHref}" class="spw-cta">${T.continueBtn}: ${examObj.label} ${goal.level} →</a>
-            <button type="button" id="spwEditGoalBtn" class="spw-link">${T.changeGoal}</button>
+            <a id="spwTodayBtn" href="${examHref}" class="spw-cta">${T.continueBtn}: ${examObj.label} ${goal.level}</a>
+            ${isSingleProduct ? '' : `<button type="button" id="spwEditGoalBtn" class="spw-link">${T.changeGoal}</button>`}
           </div>
         </div>
       `;
-      document.getElementById('spwEditGoalBtn').onclick = () => {
-        editingMode = true;
-        render();
-      };
+      const editBtn = document.getElementById('spwEditGoalBtn');
+      if (editBtn) {
+        editBtn.onclick = () => {
+          editingMode = true;
+          render();
+        };
+      }
       return;
     }
 
@@ -329,4 +343,5 @@
   else render();
   window.addEventListener('load', render);
   document.addEventListener('i18n:applied', render);
+  document.addEventListener('dexamio:auth-ready', render);
 })();
