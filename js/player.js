@@ -73,6 +73,7 @@ window.Player = (function () {
     if (opts && opts.perfect) return `assets/stempi-cool.svg${v}`;
     if (emo === 'sad') return `assets/stempi-sad.svg${v}`;
     if (emo === 'happy') return `assets/stempi-happy.svg${v}`;
+    if (typeof window !== 'undefined' && window.__dexamioSwissStempi) return `assets/stempi-swiss.svg${v}`;
 
     if (mod.includes('schreib') || mod === 'schreiben' || mod === 'ctest') return `assets/stempi-writer.svg${v}`;
     if (mod.includes('les') || mod === 'lesen') return `assets/stempi-reader.svg${v}`;

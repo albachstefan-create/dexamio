@@ -280,8 +280,19 @@ window.Auth = (function () {
       pill.innerHTML = '';
     }
   }
+  function isSwissOnlyAccount(user, profile) {
+    if (!user) return false;
+    const ent = getEntitlements(user, profile);
+    return ent.mode === 'products' && ent.list.length > 0 && ent.list.every(p => p.exam === 'fide' || p.exam === 'kde');
+  }
+
   function renderHeader(state) {
     lastHeaderState = state;
+    const swissOnly = !!(state && state.user && isSwissOnlyAccount(state.user, state.profile));
+    if (typeof window !== 'undefined') window.__dexamioSwissStempi = swissOnly;
+    document.querySelectorAll('img.brand-mascot').forEach(img => {
+      img.src = swissOnly ? 'assets/stempi-swiss.svg?v=20261216-flat2' : 'assets/stempi.svg?v=20261216-flat1';
+    });
     const link = document.getElementById('authNavLink');
     if (!link) return;
     const label = link.querySelector('.btn-nav-label') || link;     // el botón nuevo trae ícono + <span> de texto
@@ -305,5 +316,5 @@ window.Auth = (function () {
     return hh > 0 ? `${hh} h ${mm} min` : `${mm} min`;
   }
 
-  return { init, loginEmail, loginPassword, signupPassword, resetPassword, loginGoogle, logout, getAccess, getEntitlements, canAccessTest, renderHeader, formatHoursLeft, demo, getClient, redeemCode, getGrants };
+  return { init, loginEmail, loginPassword, signupPassword, resetPassword, loginGoogle, logout, getAccess, getEntitlements, isSwissOnlyAccount, canAccessTest, renderHeader, formatHoursLeft, demo, getClient, redeemCode, getGrants };
 })();
