@@ -473,16 +473,26 @@ window.Progress = (function () {
   }
   function bumpStreak() {
     const t = today();
-    if (state.streak.lastDate === t) return;
+    if (!state.streak) state.streak = { count: 0, lastDate: null };
+    if (!state.streak.history || typeof state.streak.history !== 'object') state.streak.history = {};
+    if (state.streak.lastDate === t) {
+      state.streak.history[t] = 'done';
+      return;
+    }
     if (state.streak.lastDate === yesterday()) {
       state.streak.count = (state.streak.count || 0) + 1;
     } else if (canUseFreeze(state.streak.lastDate)) {
       state.streak.count = (state.streak.count || 0) + 1;
       state.streak.freezeAt = yesterday();
+      state.streak.history[yesterday()] = 'freeze';
     } else {
       state.streak.count = 1;
     }
     state.streak.lastDate = t;
+    state.streak.history[t] = 'done';
+    // Keep only last 21 days in history
+    const cutoff = daysAgo(21);
+    Object.keys(state.streak.history).forEach(k => { if (k < cutoff) delete state.streak.history[k]; });
   }
   function getStreak() {
     const last = state.streak.lastDate;
@@ -491,6 +501,57 @@ window.Progress = (function () {
     return 0;
   }
   function practicedToday() { return state.streak.lastDate === today(); }
+
+  function getWeekStreak(lang) {
+    const t = today();
+    const now = new Date();
+    // Monday = 0 ... Sunday = 6
+    const jsDay = now.getDay();
+    const mondayOffset = jsDay === 0 ? 6 : jsDay - 1;
+    const labelsMap = {
+      de: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+      en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      es: ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'],
+      fr: ['Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'],
+      tr: ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'],
+      pl: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd']
+    };
+    const lCode = String(lang || (typeof document !== 'undefined' && document.documentElement.lang) || 'de').slice(0, 2).toLowerCase();
+    const labels = labelsMap[lCode] || labelsMap.de;
+    const hist = Object.assign({}, (state.streak && state.streak.history) || {});
+    if (state.streak && state.streak.lastDate) hist[state.streak.lastDate] = hist[state.streak.lastDate] || 'done';
+    if (state.streak && state.streak.freezeAt) hist[state.streak.freezeAt] = 'freeze';
+    // Also mark any day present in log
+    (state.log || []).forEach(entry => {
+      if (entry && entry.at) {
+        const d = String(entry.at).slice(0, 10);
+        if (d && !hist[d]) hist[d] = 'done';
+      }
+    });
+    const last = state.streak && state.streak.lastDate;
+    const streakSaved = Boolean(last && last === daysAgo(2) && canUseFreeze(last));
+    if (streakSaved) hist[yesterday()] = 'freeze';
+
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset + i);
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      let status = 'future';
+      if (iso < t) {
+        status = hist[iso] === 'freeze' ? 'freeze' : (hist[iso] === 'done' ? 'done' : 'missed');
+      } else if (iso === t) {
+        status = hist[iso] === 'done' ? 'done' : 'today-open';
+      }
+      days.push({ date: iso, label: labels[i], status, isToday: iso === t });
+    }
+    return {
+      streak: getStreak(),
+      practicedToday: practicedToday(),
+      streakSaved,
+      freezeReady: freezeReady(),
+      days
+    };
+  }
 
   // ---------- cuota diaria ----------
   // Entwickler- / Admin-Modus: erlaubt unbegrenztes Öffnen aller Übungen für Bearbeitung & Tests
@@ -682,7 +743,7 @@ window.Progress = (function () {
     getStempiStamps, getStampsForModule, isExerciseStamped,
     getStempiStars, getStarsForModule, getStarsForExercise, getGermanGrade,
     getXpSummary, getLevelInfo, hasProfile, getLevelReadiness, getReadyLevels, recordMockPass, getModuleStats, getNextFocus,
-    getStreak, practicedToday,
+    getStreak, practicedToday, getWeekStreak,
     limitFor, getQuota, recordOpen, isDevUnlimited, setDevUnlimited,
     hasExamRun, recordExamRun,
     isUnlocked, previousOf, levelSummary,

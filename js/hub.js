@@ -141,8 +141,24 @@ window.Hub = (function () {
       </section>`;
   }
 
-  function statusBarHtml(quota, tierInfo, CFG) {
-    const streak = Progress.getStreak();
+  function weekStripHtml(week) {
+    if (!week || !week.days) return '';
+    return `<div class="streak-week-strip" aria-label="Wochenserie">
+      ${week.days.map(d => {
+        const cls = d.status === 'done' ? 'is-done'
+          : (d.status === 'freeze' ? 'is-frozen'
+          : (d.status === 'today-open' ? 'is-today-open'
+          : (d.status === 'missed' ? 'is-missed' : 'is-future')));
+        const mark = d.status === 'done' ? '✓' : (d.status === 'freeze' ? '❄' : (d.status === 'today-open' ? '•' : ''));
+        return `<span class="streak-day ${cls}" title="${d.date}"><span class="streak-day-dot">${mark}</span><span class="streak-day-lbl">${d.label}</span></span>`;
+      }).join('')}
+    </div>`;
+  }
+
+  function statusBarHtml(quota, tierInfo, CFG, list) {
+    const lang = (window.I18n && I18n.getLang) ? I18n.getLang() : 'de';
+    const week = Progress.getWeekStreak ? Progress.getWeekStreak(lang) : { streak: Progress.getStreak(), practicedToday: false, streakSaved: false, days: [] };
+    const streak = week.streak;
     const streakTxt = streak > 0
       ? `🔥 <b>${streak}</b> ${streak === 1 ? I18n.t('hub.streak.day') : I18n.t('hub.streak.days')}`
       : I18n.t('hub.streak.none');
@@ -154,12 +170,41 @@ window.Hub = (function () {
       : (tierInfo.tier === 'registered'
           ? `<a href="${CFG.PAYMENT_LINK}" target="_blank" rel="noopener" class="status-chip status-chip--link">${I18n.t('hub.upsell.premium')}</a>`
           : '');
+
+    let riskHtml = '';
+    if (streak > 0 && !week.practicedToday) {
+      const nextEx = (list || []).find(ex => !Progress.isCompleted(ex.id)) || (list && list[0]);
+      const nextHref = nextEx ? `uebung.html?id=${encodeURIComponent(nextEx.id)}` : '';
+      const msgMap = {
+        de: `Deine <b>${streak}-Tage-Serie</b> wartet — 1 Aufgabe (~2 Min.) sichert sie für heute.`,
+        en: `Your <b>${streak}-day streak</b> is waiting — 1 exercise (~2 min) secures it today.`,
+        es: `Tu racha de <b>${streak} días</b> te espera — 1 ejercicio (~2 min) la asegura hoy.`,
+        fr: `Ta série de <b>${streak} jours</b> t’attend — 1 exercice (~2 min) la sécurise aujourd’hui.`,
+        tr: `<b>${streak} günlük serin</b> bekliyor — bugün 1 alıştırma (~2 dk) serini korur.`,
+        pl: `Twoja seria <b>${streak} dni</b> czeka — 1 zadanie (~2 min) zabezpieczy ją na dziś.`
+      };
+      const ctaMap = { de: 'Jetzt sichern', en: 'Secure now', es: 'Asegurar ahora', fr: 'Sécuriser', tr: 'Şimdi koru', pl: 'Zabezpiecz' };
+      const l2 = String(lang || 'de').slice(0, 2);
+      const freezeNote = week.streakSaved
+        ? `<span class="streak-freeze-pill">❄ Streak-Freeze aktiv</span>`
+        : '';
+      riskHtml = `
+        <div class="streak-risk-banner" role="status">
+          <div class="streak-risk-text">🔥 ${msgMap[l2] || msgMap.de} ${freezeNote}</div>
+          ${nextHref ? `<a href="${nextHref}" class="streak-risk-btn">${ctaMap[l2] || ctaMap.de}</a>` : ''}
+        </div>`;
+    }
+
     return `
       <div class="status-bar">
-        <span class="status-chip">${streakTxt}</span>
+        <div class="status-chip status-chip--streak">
+          <span>${streakTxt}</span>
+          ${weekStripHtml(week)}
+        </div>
         <span class="status-chip ${!tierInfo.unlimited && quota.remaining === 0 ? 'status-chip--warn' : ''}">${quotaTxt}</span>
         ${upsell}
-      </div>`;
+      </div>
+      ${riskHtml}`;
   }
 
   let lastArgs = null;
@@ -192,7 +237,7 @@ window.Hub = (function () {
         links.map(it => '<a href="#' + it.id + '" class="level-pill">' + String(it.title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</a>').join('') +
         '</nav>';
     }
-    containerEl.innerHTML = statusBarHtml(quota, tierInfo, CFG) + partNavHtml + sections.join('');
+    containerEl.innerHTML = statusBarHtml(quota, tierInfo, CFG, list) + partNavHtml + sections.join('');
   }
 
   // Si el idioma cambia después de haber renderizado el hub, lo volvemos a

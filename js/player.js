@@ -112,7 +112,7 @@ window.Player = (function () {
   }
 
   // ---------- después de corregir ----------
-  function renderBadge(handle, exercise, result, streak) {
+  function renderBadge(handle, exercise, result, streak, streakMeta) {
     let targetEl = (handle && handle.stampRowEl) || document.querySelector('#stampRow, .stamp-row, #results, .results');
     if (!targetEl) {
       targetEl = document.createElement('div');
@@ -147,6 +147,40 @@ window.Player = (function () {
         <span>${streak > 1 ? I18n.tf('player.streak.going', { n: streak }) : I18n.t('player.streak.started')}</span>
       </div>`;
     targetEl.appendChild(badge);
+
+    if (streakMeta && streakMeta.justSecured && window.Progress && Progress.getWeekStreak) {
+      const lang = (window.I18n && I18n.getLang) ? I18n.getLang() : 'de';
+      const l2 = String(lang || 'de').slice(0, 2).toLowerCase();
+      const week = Progress.getWeekStreak(l2);
+      const xp = Progress.getXpSummary ? Progress.getXpSummary() : { dailyXp: 0, dailyGoal: 50 };
+      const titleMap = {
+        de: streak > 1 ? `Tag ${streak} in Folge gesichert!` : 'Serie gestartet — Tag 1 gesichert!',
+        en: streak > 1 ? `Day ${streak} streak secured!` : 'Streak started — Day 1 secured!',
+        es: streak > 1 ? `¡Día ${streak} de racha asegurado!` : '¡Racha iniciada — Día 1 asegurado!',
+        fr: streak > 1 ? `Jour ${streak} de série sécurisé !` : 'Série lancée — Jour 1 sécurisé !',
+        tr: streak > 1 ? `${streak}. gün serisi korundu!` : 'Seri başladı — 1. gün tamam!',
+        pl: streak > 1 ? `Dzień ${streak} serii zabezpieczony!` : 'Seria rozpoczęta — Dzień 1!'
+      };
+      const goalLabel = l2 === 'en' ? 'Daily goal' : (l2 === 'es' ? 'Meta diaria' : (l2 === 'fr' ? 'Objectif du jour' : 'Tagesziel'));
+      const securedCard = document.createElement('div');
+      securedCard.className = 'streak-secured-card';
+      securedCard.innerHTML = `
+        <div class="streak-secured-top">
+          <div class="streak-secured-title">🔥 <span>${titleMap[l2] || titleMap.de}</span></div>
+          <div class="streak-secured-xp">${goalLabel}: <b>${xp.dailyXp || 0} / ${xp.dailyGoal || 50} XP</b></div>
+        </div>
+        <div class="streak-week-strip streak-week-strip--card" aria-label="Wochenserie">
+          ${week.days.map(d => {
+            const cls = d.status === 'done' ? 'is-done'
+              : (d.status === 'freeze' ? 'is-frozen'
+              : (d.status === 'today-open' ? 'is-today-open'
+              : (d.status === 'missed' ? 'is-missed' : 'is-future')));
+            const mark = d.status === 'done' ? '✓' : (d.status === 'freeze' ? '❄' : (d.status === 'today-open' ? '•' : ''));
+            return `<span class="streak-day ${cls}" title="${d.date}"><span class="streak-day-dot">${mark}</span><span class="streak-day-lbl">${d.label}</span></span>`;
+          }).join('')}
+        </div>`;
+      targetEl.appendChild(securedCard);
+    }
 
     // 2. Rich Stempi Evaluation Card with German Grade Stamp & Stempelpass
     const evalCard = document.createElement('div');
@@ -315,8 +349,10 @@ window.Player = (function () {
       if (!ev.detail || ev.detail.id !== exercise.id) return;
       document.removeEventListener('exercise:graded', onGraded);
 
+      const wasPracticedToday = Progress.practicedToday ? Progress.practicedToday() : false;
       const result = Progress.recordGraded(exercise.id, ev.detail.correct, ev.detail.total, { t: exercise.title, e: exercise.exam, l: exercise.level, m: exercise.module });
-      renderBadge(handle, exercise, result, Progress.getStreak());
+      const justSecured = !wasPracticedToday && Boolean(Progress.practicedToday && Progress.practicedToday());
+      renderBadge(handle, exercise, result, Progress.getStreak(), { justSecured });
 
       // Update companion to reflect grade emotion and quote
       const companion = document.getElementById('stempiExerciseCompanion');

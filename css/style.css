@@ -7577,3 +7577,203 @@ html, body {
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .fx-flashlight { display: none !important; }
 }
+
+/* ---------- 7-Day Streak Strip, Risk Banner & Secured Celebration ---------- */
+.status-chip--streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.streak-week-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.streak-day {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 24px;
+}
+.streak-day-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+.streak-day-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  line-height: 1;
+}
+.streak-day.is-done .streak-day-dot {
+  background: #f59e0b;
+  border-color: #d97706;
+  color: #ffffff;
+}
+.streak-day.is-done .streak-day-lbl {
+  color: #b45309;
+}
+.streak-day.is-frozen .streak-day-dot {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0369a1;
+}
+.streak-day.is-frozen .streak-day-lbl {
+  color: #0369a1;
+}
+.streak-day.is-today-open .streak-day-dot {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #b45309;
+}
+.streak-day.is-today-open .streak-day-lbl {
+  color: #b45309;
+  font-weight: 800;
+}
+.streak-day.is-missed .streak-day-dot {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+}
+.streak-day.is-future .streak-day-dot {
+  background: transparent;
+  border-style: dashed;
+  border-color: #cbd5e1;
+}
+
+.streak-risk-banner {
+  margin: 12px 0 4px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  color: #78350f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.streak-risk-text {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.streak-freeze-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 700;
+}
+.streak-risk-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.streak-risk-btn:hover {
+  background: #b45309;
+}
+
+.streak-secured-card {
+  margin: 12px 0 4px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  color: #78350f;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.streak-secured-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.streak-secured-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #92400e;
+}
+.streak-secured-xp {
+  font-size: 13px;
+  color: #92400e;
+  font-variant-numeric: tabular-nums;
+}
+.streak-week-strip--card {
+  justify-content: space-between;
+  max-width: 320px;
+}
+
+/* Dark mode overrides for Streak UI */
+html[data-theme="dark"] .streak-day-dot {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+html[data-theme="dark"] .streak-day-lbl {
+  color: #94a3b8;
+}
+html[data-theme="dark"] .streak-day.is-done .streak-day-dot {
+  background: #d97706;
+  border-color: #f59e0b;
+  color: #ffffff;
+}
+html[data-theme="dark"] .streak-day.is-done .streak-day-lbl {
+  color: #fbbf24;
+}
+html[data-theme="dark"] .streak-day.is-frozen .streak-day-dot {
+  background: #0c4a6e;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+html[data-theme="dark"] .streak-day.is-frozen .streak-day-lbl {
+  color: #7dd3fc;
+}
+html[data-theme="dark"] .streak-day.is-today-open .streak-day-dot {
+  background: #451a03;
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+html[data-theme="dark"] .streak-day.is-today-open .streak-day-lbl {
+  color: #fbbf24;
+}
+html[data-theme="dark"] .streak-risk-banner,
+html[data-theme="dark"] .streak-secured-card {
+  background: #271d0f;
+  border-color: #b45309;
+  color: #fef3c7;
+}
+html[data-theme="dark"] .streak-secured-title,
+html[data-theme="dark"] .streak-secured-xp {
+  color: #fde68a;
+}
+html[data-theme="dark"] .streak-freeze-pill {
+  background: #0c4a6e;
+  color: #e0f2fe;
+}
+
