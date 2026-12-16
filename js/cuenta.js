@@ -137,7 +137,11 @@
     const plan = getPlan(), ein = einResult(), due = window.Progress ? Progress.reviewDueCount() : 0, access = Auth.getAccess(state.user, state.profile), k = getKonto();
     let planSub = t.tilePlanNo;
     if (plan) { const n = Math.min(LernplanCore.todayIndex(plan.start), plan.days.length), day = plan.days[n - 1], pr = day && LernplanCore.dayProgress(day, doneFn(plan)); planSub = fmt(t.tilePlanDay, { n: Math.max(1, n), t: plan.days.length, d: pr ? pr.done : 0, a: pr ? pr.total : 0 }); if (pr == null) planSub = fmt(t.tilePlanDay, { n: Math.max(1, n), t: plan.days.length, d: '–', a: '–' }).replace(/ · .*/, ''); }
-    const premium = access.status === 'premium', quota = window.Progress ? Progress.getQuota(CFG.DAILY_REGISTERED_LIMIT) : null;
+    const E = ent(), isProductPaid = E.mode === 'products' && E.list.length > 0;
+    const premium = access.status === 'premium' || isProductPaid;
+    const quota = window.Progress ? Progress.getQuota(CFG.DAILY_REGISTERED_LIMIT) : null;
+    const swissAcct = !!(window.Auth && Auth.isSwissOnlyAccount && Auth.isSwissOnlyAccount(state.user, state.profile));
+    const prodNames = E.list.map(prodLabel).join(', ');
     const stamps = window.Progress && Progress.getStempiStamps ? Progress.getStempiStamps() : { total: 0, byModule: {} };
     const stampMods = [
       { id: 'hoeren', label: mname('hoeren'), file: 'stempi-listener.svg', desc: (lang() === 'de' ? 'Audios & Dialoge' : lang() === 'es' ? 'Audios y diálogos' : 'Audio & dialogs'), color: '#7c3aed', tint: '#f5f3ff', target: 30 },
@@ -153,7 +157,7 @@
         <div class="passport-header">
           <div class="passport-brand-left">
             <div class="passport-mascot-frame">
-              <img src="assets/stempi-happy.svg" alt="Stempi Pass Mascot">
+              <img src="${swissAcct ? 'assets/stempi-swiss.svg?v=20261216-flat2' : 'assets/stempi-happy.svg?v=20261216-flat2'}" alt="Stempi Pass Mascot">
             </div>
             <div class="passport-titles">
               <span class="passport-emblem-label">★ ${lang() === 'de' ? 'Offizieller Nachweis · Dexamio' : lang() === 'es' ? 'Documento oficial · Dexamio' : 'Official Record · Dexamio'} ★</span>
@@ -216,8 +220,10 @@
         <div class="action-bar-grid">
           ${tile('#plan', t.tilePlan, planSub, ' data-tab="plan"', '🎯', plan ? (lang() === 'de' ? 'Aktiv' : 'Activo') : null)}
           ${tile('wiederholen.html', t.tileRev, due ? fmt(t.tileRevN, { n: due }) : t.tileRevNone, '', '🔄', due ? `${due}!` : null)}
-          ${tile('einstufung.html', t.tileTest, ein ? fmt(t.tileTestLvl, { l: ein.level }) : t.tileTestNone, '', '📊', ein ? ein.level : null)}
-          ${tile('index.html#examenes', t.tileAll, t.tileAllSub, '', '📚', null)}
+          ${isProductPaid ? '' : tile('einstufung.html', t.tileTest, ein ? fmt(t.tileTestLvl, { l: ein.level }) : t.tileTestNone, '', '📊', ein ? ein.level : null)}
+          ${isProductPaid
+            ? tile(`pruefung.html?exam=${encodeURIComponent(E.list[0].exam)}&level=${encodeURIComponent(E.list[0].level)}`, prodNames, lang() === 'de' ? 'Direkt zu deinen Übungen' : lang() === 'es' ? 'Ir directo a tus ejercicios' : lang() === 'fr' ? 'Accéder à vos exercices' : 'Go straight to your exercises', '', '📚', lang() === 'de' ? 'Freigeschaltet' : lang() === 'es' ? 'Activo' : 'Unlocked')
+            : tile('index.html#examenes', t.tileAll, t.tileAllSub, '', '📚', null)}
         </div>
       </div>
 
@@ -225,8 +231,13 @@
       <div class="acc-settings-grid">
         <div class="acc-card">
           <h2>${esc(t.tarif)}</h2>
-          <span class="plan-badge ${premium ? 'premium' : 'trial'}">${esc(I18n.t(premium ? 'account.badge.premium' : 'account.badge.free'))}</span>
-          <p>${premium ? I18n.t('account.status.premium') : esc(fmt(t.aboFreeD, { n: CFG.DAILY_REGISTERED_LIMIT })) + (quota ? ' ' + esc(I18n.tf('account.status.free.used', { used: quota.used, limit: quota.limit })) : '')}</p>
+          <span class="plan-badge ${premium ? 'premium' : 'trial'}">${esc(isProductPaid ? `${I18n.t('account.badge.premium')} · ${prodNames}` : I18n.t(premium ? 'account.badge.premium' : 'account.badge.free'))}</span>
+          <p>${isProductPaid
+            ? (lang() === 'de' ? `Vollzugang ohne Tageslimit für <b>${esc(prodNames)}</b> (alle Aufgaben &amp; Prüfungssimulationen).`
+              : lang() === 'es' ? `Acceso completo sin límite diario para <b>${esc(prodNames)}</b> (todos los ejercicios y simulacros).`
+              : lang() === 'fr' ? `Accès complet sans limite pour <b>${esc(prodNames)}</b>.`
+              : `Full unlimited access for <b>${esc(prodNames)}</b> (all exercises &amp; mock exams).`)
+            : (premium ? I18n.t('account.status.premium') : esc(fmt(t.aboFreeD, { n: CFG.DAILY_REGISTERED_LIMIT })) + (quota ? ' ' + esc(I18n.tf('account.status.free.used', { used: quota.used, limit: quota.limit })) : ''))}</p>
           ${premium ? '' : `<a class="acc-btn" href="${esc(CFG.PAYMENT_LINK || '#')}" target="_blank" rel="noopener">${esc(t.upgrade)}</a>`}
           ${redeemBoxHtml(t)}
           <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border,#cbd5e1);">
@@ -263,9 +274,9 @@
       <div class="acc-card acc-dim"><h2>${esc(t.refLead)}</h2><div class="acc-steps">${t.refSteps.map(x => `<span>${esc(x)}</span>`).join('')}</div><p class="acc-empty">${esc(t.refNone)}</p><button class="acc-btn" disabled>${esc(t.refActivate)}</button></div></div><p class="acc-note">${esc(t.refOff)}</p>`;
   }
   function viewAbos(t) {
-    const access = Auth.getAccess(state.user, state.profile), premium = access.status === 'premium', E = ent();
-    return `<h1>${esc(t.aboTitle)}</h1><div class="acc-card"><h2><span class="acc-dot"></span>${esc(t.aboActive)}</h2><p><b>${esc(premium ? t.aboPremium : t.aboFree)}</b> — ${esc(premium ? t.aboPremiumD : fmt(t.aboFreeD, { n: CFG.DAILY_REGISTERED_LIMIT }))}</p>
-      ${E.mode === 'products' ? `<p id="aboAccess"><b>${esc(fmt(t.accProducts, { x: E.list.map(prodLabel).join(', ') }))}</b></p>` : E.mode === 'all' ? `<p id="aboAccess"><b>${esc(t.accAll)}</b></p>` : ''}${premium ? '' : `<a class="acc-btn" href="${esc(CFG.PAYMENT_LINK || '#')}" target="_blank" rel="noopener">${esc(t.upgrade)}</a>`}${redeemBoxHtml(t)}<p class="acc-note">${esc(t.aboNote)}</p></div>`;
+    const access = Auth.getAccess(state.user, state.profile), E = ent(), isProductPaid = E.mode === 'products' && E.list.length > 0, premium = access.status === 'premium' || isProductPaid;
+    return `<h1>${esc(t.aboTitle)}</h1><div class="acc-card"><h2><span class="acc-dot"></span>${esc(t.aboActive)}</h2><p><b>${esc(isProductPaid ? `${t.aboPremium} · ${E.list.map(prodLabel).join(', ')}` : (premium ? t.aboPremium : t.aboFree))}</b> — ${esc(isProductPaid ? fmt(t.accProducts, { x: E.list.map(prodLabel).join(', ') }) : (premium ? t.aboPremiumD : fmt(t.aboFreeD, { n: CFG.DAILY_REGISTERED_LIMIT })))}</p>
+      ${E.mode === 'products' ? '' : E.mode === 'all' ? `<p id="aboAccess"><b>${esc(t.accAll)}</b></p>` : ''}${premium ? '' : `<a class="acc-btn" href="${esc(CFG.PAYMENT_LINK || '#')}" target="_blank" rel="noopener">${esc(t.upgrade)}</a>`}${redeemBoxHtml(t)}<p class="acc-note">${esc(t.aboNote)}</p></div>`;
   }
   const MODNAME_ORDER = ['schreiben', 'sprechen', 'lesen', 'hoeren', 'sprachbausteine', 'wortschatz-grammatik'];
   function dayLabel(t, day) { const today = VerlaufCore.iso(new Date()); return day === today ? t.histToday : day === VerlaufCore.shift(today, -1) ? t.histYesterday : dayTxt(day); }
@@ -440,6 +451,16 @@
       // Gekauft = festgelegt: die Person wählt nicht frei Prüfung und Niveau, der Plan richtet sich nach ihrem Zugang
       const cur = E.list.find(p => p.exam === wiz.exam && p.level === wiz.level) || E.list[0];
       wiz.exam = cur.exam; wiz.level = cur.level;
+      if (E.list.length === 1 && !wiz.avail && !wiz.loading && !wiz.err) {
+        wiz.loading = true;
+        DataLoader.load(wiz.exam, () => {
+          wiz.loading = false;
+          wiz.avail = availFor(wiz.exam, wiz.level);
+          if (Object.keys(wiz.avail).length) wiz.step = 2;
+          else wiz.err = t.noData;
+          render();
+        });
+      }
       h += `<h2>${esc(t.s1)}</h2>` + (E.list.length === 1 ? `<p id="wzFixed"><b>${esc(fmt(t.accFixed, { x: prodLabel(cur) }))}</b></p>`
         : `<p><b>${esc(t.accPick)}</b></p><div class="acc-form"><label><select id="wzProd">${E.list.map(p => `<option value="${p.exam}|${p.level}"${p === cur ? ' selected' : ''}>${esc(prodLabel(p))}</option>`).join('')}</select></label></div>`) +
         `<div class="acc-form"><button class="acc-btn" data-act="wzNext">${esc(wiz.loading ? t.loading : t.next)}</button></div>${wiz.err ? `<p class="acc-empty">${esc(wiz.err)}</p>` : ''}`;
@@ -450,7 +471,8 @@
     } else {
       const exp = expectedFor(wiz.exam, wiz.avail), mods = Object.keys(wiz.avail).concat(exp), order = LernplanCore.priorityFromRank(mods, getRank());
       wiz.minutes = wiz.minutes || 30; wiz.weeks = wiz.weeks || 4; wiz.examDate = wiz.examDate || '';
-      h += `<h2>${esc(t.s2)}</h2><p><b>${esc(t.rankMine)}</b><br>${order.map((m, i) => `${i + 1}. ${esc(mname(m))} <small>(${exp.indexOf(m) >= 0 ? esc(t.soonWord) : wiz.avail[m].length})</small>`).join(' › ')} <button class="acc-link" data-act="rankEdit">${esc(t.rankEdit)}</button></p>
+      h += (E.mode === 'products' ? `<p class="acc-ok" style="margin-bottom:10px;">✓ <b>${esc(prodLabel({ exam: wiz.exam, level: wiz.level }))}</b></p>` : '') +
+        `<h2>${esc(t.s2)}</h2><p><b>${esc(t.rankMine)}</b><br>${order.map((m, i) => `${i + 1}. ${esc(mname(m))} <small>(${exp.indexOf(m) >= 0 ? esc(t.soonWord) : wiz.avail[m].length})</small>`).join(' › ')} <button class="acc-link" data-act="rankEdit">${esc(t.rankEdit)}</button></p>
         <p><b>${esc(t.perDay)}</b></p><div class="acc-chips">${[15, 30, 45, 60, 90].map(n => `<button type="button" class="acc-chip${n === wiz.minutes ? ' on' : ''}" data-act="wzMin" data-n="${n}">${esc(fmt(t.minN, { n }))}</button>`).join('')}</div>
         <p><b>${esc(t.examDate)}</b><br><span class="acc-note">${esc(t.examDateHint)}</span></p><div class="acc-form"><label><input type="date" id="wzDate" min="${LernplanCore.iso(new Date())}" value="${esc(wiz.examDate)}"></label></div>${examNote(t)}
         ${wiz.examDate && examDays() >= 0 ? '' : `<p><b>${esc(t.weeks)}</b></p><div class="acc-chips">${[2, 4, 6, 8].map(n => `<button type="button" class="acc-chip${n === wiz.weeks ? ' on' : ''}" data-act="wzWeeks" data-n="${n}">${esc(fmt(t.weeksN, { n }))}</button>`).join('')}</div>`}
