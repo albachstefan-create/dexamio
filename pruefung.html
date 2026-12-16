@@ -237,7 +237,26 @@
           '<div class="go"><span>Partner finden</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>' +
         '</a>'
       ) : '';
-      mount.innerHTML = heroHtml + '<div class="card-grid" style="max-width:var(--max); margin:0 auto 56px; padding:0 24px; box-sizing:border-box;">' +
+      const fideHintHtml = exam === 'fide' ? (
+        '<div style="max-width:var(--max);margin:0 auto 18px;padding:0 24px;box-sizing:border-box;">' +
+          '<details style="background:var(--surface,#fff);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--muted);">' +
+            '<summary style="cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<span>' + (lang === 'fr' ? 'Info fide : l’oral commence toujours au niveau A2' : lang === 'en' ? 'fide note: Speaking always starts at A2' : lang === 'es' ? 'Dato fide: Sprechen siempre empieza en A2' : 'Hinweis zum fide-Ablauf: Sprechen startet immer auf A2') + '</span>' +
+              '<span style="font-size:12px;color:var(--accent);font-weight:600;">' + (lang === 'fr' ? 'Détails' : lang === 'en' ? 'Details' : lang === 'es' ? 'Detalles' : 'Details') + '</span>' +
+            '</summary>' +
+            '<p style="margin:8px 0 0;line-height:1.5;">' +
+              (lang === 'fr'
+                ? 'Au test fide, la partie orale (Sprechen) commence toujours au niveau A2. Selon ta performance, elle passe ensuite à B1 ou à A1 ; en Lesen & Schreiben, les niveaux A1–B1 sont mélangés.'
+                : lang === 'en'
+                  ? 'In the fide exam, the speaking section always starts at A2. Depending on your performance, it adapts up to B1 or down to A1 — while Lesen & Schreiben mix A1–B1 tasks.'
+                  : lang === 'es'
+                    ? 'En el examen fide, la parte oral (Sprechen) empieza siempre en A2. Según tu desempeño sube a B1 o baja a A1; en Lesen y Schreiben los niveles A1–B1 están mezclados.'
+                    : 'Beim fide-Sprachtest startet der mündliche Teil (Sprechen) immer auf A2. Je nach Leistung geht es danach hoch zu B1 oder zurück zu A1 — in Lesen & Schreiben sind die Aufgaben A1–B1 gemischt.') +
+            '</p>' +
+          '</details>' +
+        '</div>'
+      ) : '';
+      mount.innerHTML = heroHtml + fideHintHtml + '<div class="card-grid" style="max-width:var(--max); margin:0 auto 56px; padding:0 24px; box-sizing:border-box;">' +
         mods.map(({ m, n }) => {
           const name = C.modules[m.id] || m.name; const soon = n === 0;
           const href = 'modul.html?exam=' + exam + '&level=' + level + '&module=' + m.id;
