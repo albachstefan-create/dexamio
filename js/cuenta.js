@@ -545,12 +545,12 @@
       ${finished ? `<p class="acc-ok">${esc(t.finished)}</p>` : `<p class="acc-note">${esc(fmt(t.todayIs, { n: Math.min(n, total) }))}</p>`}
       ${missed && !finished ? `<div class="acc-banner">${esc(fmt(t.missed, { n: missed }))} <button class="acc-link" data-act="gotoOpen" data-n="${firstOpen}">${esc(t.gotoOpen)}</button></div>` : ''}
       ${reviewCardHtml}
+      <div class="acc-card" id="plDayDetail"><div class="pl-head"><div><h2>${esc(fmt(t.day, { n: selDay }))}</h2><small>${esc(dayTxt(LernplanCore.dateOf(plan.start, selDay)))}${day.review ? ' · ' + esc(t.reviewDay) : ''}</small></div>
+        ${pr ? `<div class="pl-prog"><span class="acc-ring" style="--p:${pct}">${pct}%</span><b>${pr.done} / ${pr.total}</b><small>${esc(t.done)}</small></div>` : ''}</div>${det}</div>
       <div class="acc-card"><div class="pl-days" id="plDays">${plan.days.map((d, i) => `<button type="button" class="pl-day ${cls(states[i])}${d.n === selDay ? ' sel' : ''}" data-act="selDay" data-n="${d.n}" aria-label="${esc(fmt(t.day, { n: d.n }) + (d.review ? ': ' + t.reviewDay : ': ' + [...new Set((d.tasks || []).map(x => mname(x.m)))].join(', ')))}" title="${esc(d.review ? t.reviewDay : [...new Set((d.tasks || []).map(x => mname(x.m)))].join(', '))}">${d.n}${states[i] === 'done' ? '<i>✓</i>' : ''}${d.review ? '' : `<span class="pl-segs" aria-hidden="true">${(d.tasks || []).map(x => `<span class="pl-seg${x.pending ? ' pend' : ''}" data-m="${x.m}"${colorAttr(x.m)}></span>`).join('')}</span>`}</button>`).join('')}</div>
         <div class="pl-legend">${Object.keys(t.legend).map(k => `<span class="pl-key ${k}"></span>${esc(t.legend[k])}`).join(' ')}</div>
         <div class="pl-modleg" id="plModLeg">${[...new Set(plan.days.flatMap(d => (d.tasks || []).map(x => x.m)))].sort((a, b) => RankWidget.MODS.indexOf(a) - RankWidget.MODS.indexOf(b)).map(m => `<span class="pl-mod"><span class="pl-dot" data-m="${m}"${colorAttr(m)}></span>${esc(mname(m))}</span>`).join('')}</div></div>
-      ${finaleHtml(t, plan, pd)}
-      <div class="acc-card"><div class="pl-head"><div><h2>${esc(fmt(t.day, { n: selDay }))}</h2><small>${esc(dayTxt(LernplanCore.dateOf(plan.start, selDay)))}${day.review ? ' · ' + esc(t.reviewDay) : ''}</small></div>
-        ${pr ? `<div class="pl-prog"><span class="acc-ring" style="--p:${pct}">${pct}%</span><b>${pr.done} / ${pr.total}</b><small>${esc(t.done)}</small></div>` : ''}</div>${det}</div>`;
+      ${finaleHtml(t, plan, pd)}`;
   }
   const VIEWS = { konto: viewKonto, rabatte: viewRabatte, abos: viewAbos, tests: viewTests, plan: viewPlan };
   // ---------- Rahmen ----------
@@ -608,7 +608,17 @@
         render();
       }
       else if (act === 'selMock') { selMock = selMock === +b.dataset.n ? null : +b.dataset.n; render(); const d = document.getElementById('mockDetail'); if (d && d.scrollIntoView && window.innerWidth < 800) d.scrollIntoView({ block: 'center' }); }
-      else if (act === 'selDay') { selMock = null; selDay = +b.dataset.n; render(); const d = document.querySelector('.pl-head'); if (d && d.scrollIntoView && window.innerWidth < 800) d.scrollIntoView({ block: 'start' }); }
+      else if (act === 'selDay') {
+        const clickedDay = +b.dataset.n;
+        if (selDay === clickedDay) {
+          const p = getPlan(), dayObj = p && p.days && p.days[clickedDay - 1];
+          if (dayObj && dayObj.review) { window.location.href = 'wiederholen.html'; return; }
+          const firstTask = dayObj && (dayObj.tasks || []).find(x => !x.pending && !isDone(x.id)) || (dayObj && (dayObj.tasks || []).find(x => !x.pending));
+          if (firstTask && firstTask.id) { window.location.href = 'uebung.html?id=' + encodeURIComponent(firstTask.id); return; }
+        }
+        selMock = null; selDay = clickedDay; render();
+        const d = document.getElementById('plDayDetail'); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       else if (act === 'gotoOpen') { selDay = +b.dataset.n; render(); }
       else if (act === 'newPlan') { if (window.confirm(S().confirmNew)) { setPlan(null); selDay = null; wiz = { step: 1 }; render(); } }
       else if (act === 'reviewMark') { const p = getPlan(); p.reviewDone = p.reviewDone || {}; p.reviewDone[selDay] = true; setPlan(p); render(); }
