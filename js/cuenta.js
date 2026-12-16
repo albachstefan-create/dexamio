@@ -69,7 +69,7 @@
   const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : ''));
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LC = () => window.LEVELS_CONFIG || { label: {}, modules: {}, menu: {}, levels: ['A1', 'A2', 'B1', 'B2'] };
-  const PLAN_KEY = 'nivelo_lernplan_v1', KONTO_KEY = 'nivelo_konto_v1', TABS = ['konto', 'rabatte', 'abos', 'tests', 'plan'];
+  const PLAN_KEY = 'nivelo_lernplan_v1', KONTO_KEY = 'nivelo_konto_v1', TABS = ['konto', 'plan', 'tests', 'abos'];
   let state = null, tab = 'konto', selDay = null, selMock = null, wiz = { step: 1 }, flash = '', rankDraft = [], rankEditing = false;
   // ---------- Speicher ----------
   const uid = () => (state && state.user && (state.user.id || state.user.email)) || 'anon';
@@ -151,8 +151,64 @@
       { id: 'wortschatz-grammatik', label: mname('wortschatz-grammatik'), file: 'stempi-grammar.svg', desc: (lang() === 'de' ? 'Strukturen & Wortschatz' : lang() === 'es' ? 'Estructuras y vocabulario' : 'Grammar & vocabulary'), color: '#e11d48', tint: '#fff1f2', target: 30 },
       { id: 'sprachbausteine', label: mname('sprachbausteine'), file: 'stempi-puzzle.svg', desc: (lang() === 'de' ? 'Lückentexte & Bindeglieder' : lang() === 'es' ? 'Textos con huecos' : 'Cloze & linking words'), color: '#0891b2', tint: '#ecfeff', target: 20 }
     ];
-    return `<h1>${esc(t.konto)}</h1>${todayCard(t)}
-      <!-- Offizieller Stempi-Stempelpass (Volle Breite / Passport Centerpiece) -->
+    return `<h1>${esc(t.konto)}</h1>
+      ${todayCard(t)}
+
+      <!-- Konto-Status & Schnellstart (klar nach Tarif: Gratis / Code-Produkt / All-Access) -->
+      <div class="acc-settings-grid" style="margin-bottom:20px;">
+        <div class="acc-card">
+          <h2>${esc(t.tarif)}</h2>
+          <span class="plan-badge ${premium ? 'premium' : 'trial'}">${esc(isProductPaid ? `${I18n.t('account.badge.premium')} · ${prodNames}` : I18n.t(premium ? 'account.badge.premium' : 'account.badge.free'))}</span>
+          <p style="margin-top:8px;">${isProductPaid
+            ? (lang() === 'de' ? `Vollzugang ohne Tageslimit für <b>${esc(prodNames)}</b> (alle Aufgaben &amp; Prüfungssimulationen).`
+              : lang() === 'es' ? `Acceso completo sin límite diario para <b>${esc(prodNames)}</b> (todos los ejercicios y simulacros).`
+              : lang() === 'fr' ? `Accès complet sans limite pour <b>${esc(prodNames)}</b>.`
+              : `Full unlimited access for <b>${esc(prodNames)}</b> (all exercises &amp; mock exams).`)
+            : (premium ? I18n.t('account.status.premium') : esc(fmt(t.aboFreeD, { n: CFG.DAILY_REGISTERED_LIMIT })) + (quota ? ' ' + esc(I18n.tf('account.status.free.used', { used: quota.used, limit: quota.limit })) : ''))}</p>
+          ${premium ? '' : `<a class="acc-btn" href="${esc(CFG.PAYMENT_LINK || 'index.html#precios')}" target="_blank" rel="noopener">${esc(t.upgrade)}</a>`}
+          ${redeemBoxHtml(t)}
+          ${(window.Progress && Progress.isDevUnlimited && Progress.isDevUnlimited()) ? `
+          <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border,#cbd5e1);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div>
+                <b style="font-size:13px;">🛠️ Dev Unlimited aktiv</b>
+                <p class="acc-note" style="margin:2px 0 0;font-size:12px;">Tageslimit lokal aufgehoben</p>
+              </div>
+              <button class="acc-btn acc-btn--ghost" data-act="toggleDevMode" style="padding:5px 12px;font-size:12px;">Ausschalten</button>
+            </div>
+          </div>` : ''}
+        </div>
+        <div class="acc-card">
+          <h2>${esc(t.personal)}</h2>
+          ${rankLine(t, getRank())}
+          <div class="acc-form">
+            <label>${esc(t.name)}<input id="accName" type="text" value="${esc(k.name || '')}" autocomplete="name"></label>
+            <label>${esc(t.email)}<input type="email" value="${esc(state.user.email || '')}" readonly></label>
+            <button class="acc-btn" data-act="saveName">${esc(t.save)}</button>
+          </div>
+          <p><button class="acc-link" data-act="export">${esc(t.exportBtn)}</button><br><span class="acc-note">${esc(t.exportNote)}</span></p>
+          ${flash ? `<p class="acc-ok">${esc(flash)}</p>` : ''}
+        </div>
+      </div>
+
+      <!-- Schnellstart zu deinen Übungen -->
+      <div class="action-bar-section" style="margin-bottom:20px;">
+        <div class="action-bar-head">
+          <span class="action-bar-title">🚀 ${esc(t.toEx)}</span>
+        </div>
+        <div class="action-bar-grid">
+          ${premium
+            ? tile('#plan', t.tilePlan, planSub, ' data-tab="plan"', '🎯', plan ? (lang() === 'de' ? 'Aktiv' : 'Activo') : null)
+            : tile('#abos', t.tilePlan, (lang() === 'de' ? 'Mit Paket oder Code freischalten' : lang() === 'es' ? 'Desbloqueá con pack o código' : 'Unlock with Pack or Code'), ' data-tab="abos"', '🔒', lang() === 'de' ? 'Pro' : 'Pro')}
+          ${tile('wiederholen.html', t.tileRev, due ? fmt(t.tileRevN, { n: due }) : t.tileRevNone, '', '🔄', due ? `${due}!` : null)}
+          ${isProductPaid ? '' : tile('einstufung.html', t.tileTest, ein ? fmt(t.tileTestLvl, { l: ein.level }) : t.tileTestNone, '', '📊', ein ? ein.level : null)}
+          ${isProductPaid
+            ? tile(`pruefung.html?exam=${encodeURIComponent(E.list[0].exam)}&level=${encodeURIComponent(E.list[0].level)}`, prodNames, lang() === 'de' ? 'Direkt zu deinen Übungen' : lang() === 'es' ? 'Ir directo a tus ejercicios' : lang() === 'fr' ? 'Accéder à vos exercices' : 'Go straight to your exercises', '', '📚', lang() === 'de' ? 'Freigeschaltet' : lang() === 'es' ? 'Activo' : 'Unlocked')
+            : tile('index.html#examenes', t.tileAll, premium ? t.tileAllSub : (lang() === 'de' ? 'Tagesvorschau (15/Tag)' : lang() === 'es' ? 'Vista previa (15/día)' : 'Daily preview (15/day)'), '', '📚', null)}
+        </div>
+      </div>
+
+      <!-- Offizieller Stempi-Stempelpass -->
       <div class="passport-container">
         <div class="passport-header">
           <div class="passport-brand-left">
@@ -209,63 +265,6 @@
               `;
             }).join('')}
           </div>
-        </div>
-      </div>
-
-      <!-- Schnellstart zu deinen Übungen (Harmonische Leiste direkt darunter) -->
-      <div class="action-bar-section">
-        <div class="action-bar-head">
-          <span class="action-bar-title">🚀 ${esc(t.toEx)}</span>
-        </div>
-        <div class="action-bar-grid">
-          ${tile('#plan', t.tilePlan, planSub, ' data-tab="plan"', '🎯', plan ? (lang() === 'de' ? 'Aktiv' : 'Activo') : null)}
-          ${tile('wiederholen.html', t.tileRev, due ? fmt(t.tileRevN, { n: due }) : t.tileRevNone, '', '🔄', due ? `${due}!` : null)}
-          ${isProductPaid ? '' : tile('einstufung.html', t.tileTest, ein ? fmt(t.tileTestLvl, { l: ein.level }) : t.tileTestNone, '', '📊', ein ? ein.level : null)}
-          ${isProductPaid
-            ? tile(`pruefung.html?exam=${encodeURIComponent(E.list[0].exam)}&level=${encodeURIComponent(E.list[0].level)}`, prodNames, lang() === 'de' ? 'Direkt zu deinen Übungen' : lang() === 'es' ? 'Ir directo a tus ejercicios' : lang() === 'fr' ? 'Accéder à vos exercices' : 'Go straight to your exercises', '', '📚', lang() === 'de' ? 'Freigeschaltet' : lang() === 'es' ? 'Activo' : 'Unlocked')
-            : tile('index.html#examenes', t.tileAll, t.tileAllSub, '', '📚', null)}
-        </div>
-      </div>
-
-      <!-- Weitere Kontobereiche (Tarif, Persönliche Daten) -->
-      <div class="acc-settings-grid">
-        <div class="acc-card">
-          <h2>${esc(t.tarif)}</h2>
-          <span class="plan-badge ${premium ? 'premium' : 'trial'}">${esc(isProductPaid ? `${I18n.t('account.badge.premium')} · ${prodNames}` : I18n.t(premium ? 'account.badge.premium' : 'account.badge.free'))}</span>
-          <p>${isProductPaid
-            ? (lang() === 'de' ? `Vollzugang ohne Tageslimit für <b>${esc(prodNames)}</b> (alle Aufgaben &amp; Prüfungssimulationen).`
-              : lang() === 'es' ? `Acceso completo sin límite diario para <b>${esc(prodNames)}</b> (todos los ejercicios y simulacros).`
-              : lang() === 'fr' ? `Accès complet sans limite pour <b>${esc(prodNames)}</b>.`
-              : `Full unlimited access for <b>${esc(prodNames)}</b> (all exercises &amp; mock exams).`)
-            : (premium ? I18n.t('account.status.premium') : esc(fmt(t.aboFreeD, { n: CFG.DAILY_REGISTERED_LIMIT })) + (quota ? ' ' + esc(I18n.tf('account.status.free.used', { used: quota.used, limit: quota.limit })) : ''))}</p>
-          ${premium ? '' : `<a class="acc-btn" href="${esc(CFG.PAYMENT_LINK || '#')}" target="_blank" rel="noopener">${esc(t.upgrade)}</a>`}
-          ${redeemBoxHtml(t)}
-          <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border,#cbd5e1);">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <div>
-                <b style="font-size:13px;display:flex;align-items:center;gap:6px;">🛠️ Website-Bearbeiter Modus</b>
-                <p class="acc-note" style="margin:2px 0 0;font-size:12px;">${window.Progress && Progress.isDevUnlimited && Progress.isDevUnlimited() ? 'Limit aufgehoben: Alle 11.300+ Übungen unbegrenzt öffnen' : '15-Aufgaben-Tageslimit für Bearbeiter aufheben'}</p>
-              </div>
-              <button class="acc-btn ${window.Progress && Progress.isDevUnlimited && Progress.isDevUnlimited() ? 'acc-btn--ghost' : ''}" data-act="toggleDevMode" style="padding:5px 12px;font-size:12px;white-space:nowrap;">
-                ${window.Progress && Progress.isDevUnlimited && Progress.isDevUnlimited() ? '✅ Aktiviert (Ausschalten)' : '⚡ Limit aufheben'}
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="acc-card">
-          <h2>${esc(t.personal)}</h2>
-          ${rankLine(t, getRank())}
-          <div class="acc-form">
-            <label>${esc(t.name)}<input id="accName" type="text" value="${esc(k.name || '')}" autocomplete="name"></label>
-            <label>${esc(t.email)}<input type="email" value="${esc(state.user.email || '')}" readonly></label>
-            <button class="acc-btn" data-act="saveName">${esc(t.save)}</button>
-          </div>
-          <p><button class="acc-link" data-act="export">${esc(t.exportBtn)}</button><br><span class="acc-note">${esc(t.exportNote)}</span></p>
-          ${flash ? `<p class="acc-ok">${esc(flash)}</p>` : ''}
-        </div>
-        <div class="acc-card" style="grid-column: 1 / -1;">
-          <label class="acc-check"><input type="checkbox" disabled> ${esc(t.newsletter)}</label>
-          <p class="acc-note">${esc(t.newsletterOff)}</p>
         </div>
       </div>`;
   }
@@ -481,6 +480,16 @@
     return h + '</div>';
   }
   function viewPlan(t) {
+    const E = ent(), access = Auth.getAccess(state.user, state.profile);
+    const hasPaid = access.status === 'premium' || (E.mode === 'products' && E.list.length > 0);
+    if (!hasPaid) {
+      const l = lang();
+      const gateTitle = l === 'de' ? 'Lernplan & Prüfungssimulationen freischalten' : l === 'es' ? 'Desbloqueá tu plan de estudio y simulacros' : l === 'fr' ? 'Débloquez votre plan d’étude' : 'Unlock your Study Plan & Mock Exams';
+      const gateBody = l === 'de' ? 'Im kostenlosen Konto kannst du täglich 15 Übungen testen. Der persönliche 90-Tage-Lernplan und die kompletten Mocktests sind mit einem Prüfungspaket oder Zugangscode freigeschaltet.'
+        : l === 'es' ? 'Con la cuenta gratis podés probar 15 ejercicios por día. El plan de estudio personalizado y los simulacros completos se desbloquean con un pack de examen o código de acceso.'
+        : 'With a free account you can preview 15 exercises per day. The personalized 90-day study plan and full mock exams unlock with an Exam Pack or Access Code.';
+      return `<h1>${esc(t.planTitle)}</h1><div class="acc-card"><h2>🔒 ${esc(gateTitle)}</h2><p>${esc(gateBody)}</p><p style="display:flex;gap:10px;flex-wrap:wrap;"><a class="acc-btn" href="index.html#precios">${esc(t.upgrade)}</a><a class="acc-btn acc-btn--ghost" href="#abos" data-tab="abos">${esc(l === 'de' ? 'Code einlösen' : l === 'es' ? 'Canjear código' : 'Redeem code')}</a></p></div>`;
+    }
     const plan = getPlan(); if (!plan) return viewPlanWizard(t);
     const pd = doneFn(plan);
     const n = LernplanCore.todayIndex(plan.start), total = plan.days.length;
