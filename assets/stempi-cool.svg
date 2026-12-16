@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 300" width="250" height="300" fill="none">
+  <!-- Stempi Variant: Cool 100% / Sunglasses (Flat, No Gradients, No Shading, No Strokes) -->
+  <g id="stempi-handle">
+    <rect id="knob" x="90" y="25" width="70" height="50" rx="22" fill="#D4955A"/>
+    <rect id="neck" x="108" y="68" width="34" height="48" rx="6" fill="#D4955A"/>
+  </g>
+  <g id="stempi-body">
+    <path id="body-black" d="M45 128C45 119.163 52.1634 112 61 112H189C197.837 112 205 119.163 205 128V150H45V128Z" fill="#27272A"/>
+    <rect id="body-red" x="45" y="150" width="160" height="40" fill="#EF4444"/>
+    <path id="body-gold" d="M45 190H205V218C205 226.837 197.837 234 189 234H61C52.1634 234 45 226.837 45 218V190Z" fill="#EAB308"/>
+  </g>
+  <g id="stempi-face">
+    <!-- Sleek flat sunglasses -->
+    <rect id="shades-bridge" x="108" y="156" width="34" height="6" rx="3" fill="#0F172A"/>
+    <rect id="shades-left" x="68" y="150" width="46" height="24" rx="8" fill="#0F172A"/>
+    <rect id="shades-right" x="136" y="150" width="46" height="24" rx="8" fill="#0F172A"/>
+    <!-- Flat diagonal-style lens glint bars -->
+    <rect id="glint-left" x="75" y="155" width="12" height="5" rx="2.5" fill="#38BDF8"/>
+    <rect id="glint-right" x="143" y="155" width="12" height="5" rx="2.5" fill="#38BDF8"/>
+    <!-- Confident smirk -->
+    <path id="mouth-smirk" d="M113 179C118 184 131 184 139 176C140.5 174.5 142.5 175 142.5 177C142.5 182 133 187 124 187C117 187 112 184 111 181C110.5 179.5 111.8 178 113 179Z" fill="#7F1D1D"/>
+  </g>
+  <g id="stempi-base">
+    <rect id="stamp-pad" x="55" y="234" width="140" height="16" rx="5" fill="#854D0E"/>
+  </g>
+  <g id="stempi-feet">
+    <rect id="foot-left" x="76" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+    <rect id="foot-right" x="136" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 300" width="250" height="300" fill="none">
+  <!-- Stempi Variant: Streak Flame (Flat, No Gradients, No Shading, No Strokes) -->
+  <g id="stempi-handle">
+    <rect id="knob" x="90" y="25" width="70" height="50" rx="22" fill="#D4955A"/>
+    <rect id="neck" x="108" y="68" width="34" height="48" rx="6" fill="#D4955A"/>
+  </g>
+  <g id="stempi-body">
+    <path id="body-black" d="M45 128C45 119.163 52.1634 112 61 112H189C197.837 112 205 119.163 205 128V150H45V128Z" fill="#27272A"/>
+    <!-- Sporty blue headband across black band -->
+    <rect id="headband" x="45" y="128" width="160" height="14" fill="#2563EB"/>
+    <rect id="body-red" x="45" y="150" width="160" height="40" fill="#EF4444"/>
+    <path id="body-gold" d="M45 190H205V218C205 226.837 197.837 234 189 234H61C52.1634 234 45 226.837 45 218V190Z" fill="#EAB308"/>
+  </g>
+  <g id="stempi-face">
+    <rect id="eye-left" x="80" y="152" width="22" height="22" rx="7" fill="#111827"/>
+    <rect id="eye-left-shine" x="84" y="155" width="7" height="7" rx="2.5" fill="#FFFFFF"/>
+    <rect id="eye-right" x="148" y="152" width="22" height="22" rx="7" fill="#111827"/>
+    <rect id="eye-right-shine" x="152" y="155" width="7" height="7" rx="2.5" fill="#FFFFFF"/>
+    <!-- Happy open cheer mouth -->
+    <path id="mouth-cheer" d="M108 172H142C142 181 134.5 187 125 187C115.5 187 108 181 108 172Z" fill="#7F1D1D"/>
+  </g>
+  <g id="stempi-prop-flame">
+    <!-- Flat streak flame on right side -->
+    <path id="flame-outer" d="M214 146C222 158 228 167 228 177C228 187.493 219.493 196 209 196C198.507 196 190 187.493 190 177C190 169 195 162 200 156C201 161 204 163 206 160C208 156 211 150 214 146Z" fill="#F97316"/>
+    <path id="flame-inner" d="M212 164C217 170 220 175 220 180C220 186.075 215.075 191 209 191C202.925 191 198 186.075 198 180C198 175 202 170 206 167C207 170 209 170 212 164Z" fill="#FDE047"/>
+  </g>
+  <g id="stempi-base">
+    <rect id="stamp-pad" x="55" y="234" width="140" height="16" rx="5" fill="#854D0E"/>
+  </g>
+  <g id="stempi-feet">
+    <rect id="foot-left" x="76" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+    <rect id="foot-right" x="136" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+  </g>
+</svg>

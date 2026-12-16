@@ -835,16 +835,16 @@
       const moodBar = document.getElementById('stempiMoodBar');
       const soundBtn = document.getElementById('stempiSoundToggle');
       const MOODS = [
-        { note: 1, img: 'assets/stempi-happy.svg?v=20261207-px', grade: 'Note 1 · Sehr gut', cls: 'grade--1', seal: 'Mit Auszeichnung', quote: '„<b>Note 1</b> — du bist bestens vorbereitet.“' },
-        { note: 2, img: 'assets/stempi.svg?v=20261207-px', grade: 'Note 2 · Gut', cls: 'grade--2', seal: 'Bestanden', quote: '„Stark gemacht. Mit <b>Note 2</b> bestehst du sicher.“' },
-        { note: 3, img: 'assets/stempi-soso.svg?v=20261207-px', grade: 'Note 3 · Befriedigend', cls: 'grade--3', seal: 'Bestanden', quote: '„Schon gut. Noch 2 Übungen und du holst dir die <b>Note 1</b>.“' },
-        { note: 4, img: 'assets/stempi-grammar-soso.svg?v=20261207-px', grade: 'Note 4 · Ausreichend', cls: 'grade--4', seal: 'Knapp bestanden', quote: '„Geschafft. Mit <b>Note 4</b> bist du durch — jetzt festigen wir das.“' },
-        { note: 5, img: 'assets/stempi-sad.svg?v=20261207-px', grade: 'Note 5 · Mangelhaft', cls: 'grade--5', seal: 'Weiter üben', quote: '„Kein Problem. Lies meine Erklärung und versuch es noch einmal.“' },
-        { note: 6, img: 'assets/stempi-error-exclamation-sad.svg?v=20261207-px', grade: 'Note 6 · Ungenügend', cls: 'grade--6', seal: 'Nochmal', quote: '„Kopf hoch. Wir gehen die Fehler Schritt für Schritt durch.“' },
-        { note: 1, img: 'assets/stempi-listener-happy.svg?v=20261207-px', grade: 'Note 1 · Hören', cls: 'grade--1', seal: 'Hören top', quote: '„Ohren gespitzt. Im <b>Hören</b> erkennst du jedes Detail.“' },
-        { note: 1, img: 'assets/stempi-reader-happy.svg?v=20261207-px', grade: 'Note 1 · Lesen', cls: 'grade--1', seal: 'Lesen top', quote: '„Adlerauge. Alle Schlüsselwörter im Text sofort gefunden.“' },
-        { note: 1, img: 'assets/stempi-writer-happy.svg?v=20261207-px', grade: 'Note 1 · SCHREIBEN', cls: 'grade--1', seal: '✍️ BRIEF TOP!', quote: '„Perfekter Brief! Alle Inhaltspunkte sauber getroffen.“' },
-        { note: 1, img: 'assets/stempi-speaker-happy.svg?v=20261207-px', grade: 'Note 1 · SPRECHEN', cls: 'grade--1', seal: '🗣️ SPRECHEN TOP!', quote: '„Super flüssig! So überzeugst du in der mündlichen Prüfung.“' }
+        { note: 1, img: 'assets/stempi-cool.svg?v=20261216-flat2', grade: 'Note 1 · Sehr gut', cls: 'grade--1', seal: 'Mit Auszeichnung', quote: '„<b>Note 1</b> — du bist bestens vorbereitet.“' },
+        { note: 2, img: 'assets/stempi-happy.svg?v=20261216-flat2', grade: 'Note 2 · Gut', cls: 'grade--2', seal: 'Bestanden', quote: '„Stark gemacht. Mit <b>Note 2</b> bestehst du sicher.“' },
+        { note: 3, img: 'assets/stempi.svg?v=20261216-flat2', grade: 'Note 3 · Befriedigend', cls: 'grade--3', seal: 'Bestanden', quote: '„Schon gut. Noch 2 Übungen und du holst dir die <b>Note 1</b>.“' },
+        { note: 4, img: 'assets/stempi-soso.svg?v=20261216-flat2', grade: 'Note 4 · Ausreichend', cls: 'grade--4', seal: 'Knapp bestanden', quote: '„Geschafft. Mit <b>Note 4</b> bist du durch — jetzt festigen wir das.“' },
+        { note: 5, img: 'assets/stempi-sad.svg?v=20261216-flat2', grade: 'Note 5 · Mangelhaft', cls: 'grade--5', seal: 'Weiter üben', quote: '„Kein Problem. Lies meine Erklärung und versuch es noch einmal.“' },
+        { note: 6, img: 'assets/stempi-waiting.svg?v=20261216-flat2', grade: 'Note 6 · Ungenügend', cls: 'grade--6', seal: 'Nochmal', quote: '„Kopf hoch. Wir gehen die Fehler Schritt für Schritt durch.“' },
+        { note: 1, img: 'assets/stempi-listener.svg?v=20261216-flat2', grade: 'Note 1 · Hören', cls: 'grade--1', seal: 'Hören top', quote: '„Ohren gespitzt. Im <b>Hören</b> erkennst du jedes Detail.“' },
+        { note: 1, img: 'assets/stempi-reader.svg?v=20261216-flat2', grade: 'Note 1 · Lesen', cls: 'grade--1', seal: 'Lesen top', quote: '„Adlerauge. Alle Schlüsselwörter im Text sofort gefunden.“' },
+        { note: 1, img: 'assets/stempi-writer.svg?v=20261216-flat2', grade: 'Note 1 · Schreiben', cls: 'grade--1', seal: 'Brief top', quote: '„Perfekter Brief. Alle Inhaltspunkte sauber getroffen.“' },
+        { note: 1, img: 'assets/stempi-speaker.svg?v=20261216-flat2', grade: 'Note 1 · Sprechen', cls: 'grade--1', seal: 'Sprechen top', quote: '„Super flüssig. So überzeugst du in der mündlichen Prüfung.“' }
       ];
       let idx = 0;
       function syncSoundIcon() {

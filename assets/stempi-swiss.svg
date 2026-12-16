@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 300" width="250" height="300" fill="none">
+  <!-- Stempi Variant: Swiss fide/KDE (Flat, No Gradients, No Shading, No Strokes) -->
+  <g id="stempi-handle">
+    <rect id="knob" x="90" y="25" width="70" height="50" rx="22" fill="#D4955A"/>
+    <rect id="neck" x="108" y="68" width="34" height="48" rx="6" fill="#D4955A"/>
+  </g>
+  <g id="stempi-body">
+    <path id="body-black" d="M45 128C45 119.163 52.1634 112 61 112H189C197.837 112 205 119.163 205 128V150H45V128Z" fill="#27272A"/>
+    <rect id="body-red" x="45" y="150" width="160" height="40" fill="#EF4444"/>
+    <path id="body-gold" d="M45 190H205V218C205 226.837 197.837 234 189 234H61C52.1634 234 45 226.837 45 218V190Z" fill="#EAB308"/>
+  </g>
+  <g id="stempi-face">
+    <rect id="eye-left" x="80" y="152" width="22" height="22" rx="7" fill="#111827"/>
+    <rect id="eye-left-shine" x="84" y="155" width="7" height="7" rx="2.5" fill="#FFFFFF"/>
+    <rect id="eye-right" x="148" y="152" width="22" height="22" rx="7" fill="#111827"/>
+    <rect id="eye-right-shine" x="152" y="155" width="7" height="7" rx="2.5" fill="#FFFFFF"/>
+    <path id="mouth-smile" d="M111 175C111 173.343 112.343 172 114 172C115.2 172 116.24 172.7 116.72 173.76C117.75 176.02 120.06 177.5 125 177.5C129.94 177.5 132.25 176.02 133.28 173.76C133.76 172.7 134.8 172 136 172C137.657 172 139 173.343 139 175C139 180.5 133.2 184.5 125 184.5C116.8 184.5 111 180.5 111 175Z" fill="#7F1D1D"/>
+  </g>
+  <g id="stempi-prop-swiss-flag">
+    <!-- Flagpole & square Swiss flag -->
+    <rect id="flag-pole" x="202" y="142" width="5" height="62" rx="2.5" fill="#94A3B8"/>
+    <rect id="flag-bg" x="206" y="142" width="32" height="32" rx="4" fill="#DC2626"/>
+    <rect id="flag-cross-v" x="219" y="148" width="6" height="20" fill="#FFFFFF"/>
+    <rect id="flag-cross-h" x="212" y="155" width="20" height="6" fill="#FFFFFF"/>
+  </g>
+  <g id="stempi-base">
+    <rect id="stamp-pad" x="55" y="234" width="140" height="16" rx="5" fill="#854D0E"/>
+  </g>
+  <g id="stempi-feet">
+    <rect id="foot-left" x="76" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+    <rect id="foot-right" x="136" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+  </g>
+</svg>

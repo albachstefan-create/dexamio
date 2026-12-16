@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 300" width="250" height="300" fill="none">
+  <!-- Stempi Variant: Frozen / Streak-Freeze (Flat, No Gradients, No Shading, No Strokes) -->
+  <g id="stempi-handle">
+    <rect id="knob" x="90" y="25" width="70" height="50" rx="22" fill="#D4955A"/>
+    <rect id="neck" x="108" y="68" width="34" height="48" rx="6" fill="#D4955A"/>
+  </g>
+  <g id="stempi-body">
+    <path id="body-black" d="M45 128C45 119.163 52.1634 112 61 112H189C197.837 112 205 119.163 205 128V150H45V128Z" fill="#27272A"/>
+    <rect id="body-red" x="45" y="150" width="160" height="40" fill="#EF4444"/>
+    <path id="body-gold" d="M45 190H205V218C205 226.837 197.837 234 189 234H61C52.1634 234 45 226.837 45 218V190Z" fill="#EAB308"/>
+  </g>
+  <g id="stempi-face">
+    <rect id="eye-left" x="80" y="152" width="22" height="22" rx="7" fill="#111827"/>
+    <rect id="eye-left-shine" x="84" y="155" width="7" height="7" rx="2.5" fill="#FFFFFF"/>
+    <rect id="eye-right" x="148" y="152" width="22" height="22" rx="7" fill="#111827"/>
+    <rect id="eye-right-shine" x="152" y="155" width="7" height="7" rx="2.5" fill="#FFFFFF"/>
+    <!-- Cozy winter scarf around lower face/gold top -->
+    <rect id="scarf-wrap" x="42" y="182" width="166" height="22" rx="9" fill="#0284C7"/>
+    <rect id="scarf-tail" x="148" y="198" width="26" height="32" rx="8" fill="#38BDF8"/>
+    <!-- Flat snowflake badge on scarf -->
+    <rect id="snow-v" x="158" y="206" width="6" height="16" rx="3" fill="#E0F2FE"/>
+    <rect id="snow-h" x="153" y="211" width="16" height="6" rx="3" fill="#E0F2FE"/>
+  </g>
+  <g id="stempi-base">
+    <rect id="stamp-pad" x="55" y="234" width="140" height="16" rx="5" fill="#854D0E"/>
+  </g>
+  <g id="stempi-feet">
+    <rect id="foot-left" x="76" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+    <rect id="foot-right" x="136" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+  </g>
+</svg>

@@ -188,9 +188,10 @@ window.Hub = (function () {
       const freezeNote = week.streakSaved
         ? `<span class="streak-freeze-pill">❄ Streak-Freeze aktiv</span>`
         : '';
+      const riskImg = week.streakSaved ? 'assets/stempi-frozen.svg?v=20261216-flat2' : 'assets/stempi-waiting.svg?v=20261216-flat2';
       riskHtml = `
         <div class="streak-risk-banner" role="status">
-          <div class="streak-risk-text">🔥 ${msgMap[l2] || msgMap.de} ${freezeNote}</div>
+          <div class="streak-risk-text" style="display:flex;align-items:center;gap:10px;"><img src="${riskImg}" alt="" width="34" height="41" style="flex:none;"><span>${msgMap[l2] || msgMap.de} ${freezeNote}</span></div>
           ${nextHref ? `<a href="${nextHref}" class="streak-risk-btn">${ctaMap[l2] || ctaMap.de}</a>` : ''}
         </div>`;
     }

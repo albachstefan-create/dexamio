@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 300" width="250" height="300" fill="none">
+  <!-- Stempi Variant: Impatient / Waiting (Flat, No Gradients, No Shading, No Strokes) -->
+  <g id="stempi-handle">
+    <rect id="knob" x="90" y="25" width="70" height="50" rx="22" fill="#D4955A"/>
+    <rect id="neck" x="108" y="68" width="34" height="48" rx="6" fill="#D4955A"/>
+  </g>
+  <g id="stempi-body">
+    <path id="body-black" d="M45 128C45 119.163 52.1634 112 61 112H189C197.837 112 205 119.163 205 128V150H45V128Z" fill="#27272A"/>
+    <rect id="body-red" x="45" y="150" width="160" height="40" fill="#EF4444"/>
+    <path id="body-gold" d="M45 190H205V218C205 226.837 197.837 234 189 234H61C52.1634 234 45 226.837 45 218V190Z" fill="#EAB308"/>
+  </g>
+  <g id="stempi-face">
+    <!-- Skeptical raised left brow & flat right brow -->
+    <rect id="brow-left" x="78" y="142" width="24" height="5" rx="2.5" fill="#111827"/>
+    <rect id="brow-right" x="148" y="146" width="24" height="5" rx="2.5" fill="#111827"/>
+    <!-- Eyes looking sideways -->
+    <rect id="eye-left" x="80" y="153" width="22" height="22" rx="7" fill="#111827"/>
+    <rect id="eye-left-shine" x="91" y="158" width="7" height="7" rx="2.5" fill="#FFFFFF"/>
+    <rect id="eye-right" x="148" y="153" width="22" height="22" rx="7" fill="#111827"/>
+    <rect id="eye-right-shine" x="159" y="158" width="7" height="7" rx="2.5" fill="#FFFFFF"/>
+    <!-- Flat unimpressed mouth -->
+    <rect id="mouth-flat" x="112" y="177" width="26" height="6" rx="3" fill="#7F1D1D"/>
+  </g>
+  <g id="stempi-prop-watch">
+    <!-- Flat wristwatch / clock on right side -->
+    <circle id="clock-rim" cx="212" cy="182" r="18" fill="#64748B"/>
+    <circle id="clock-face" cx="212" cy="182" r="13" fill="#F8FAFC"/>
+    <rect id="clock-hand-v" x="210.5" y="172" width="3" height="11" rx="1.5" fill="#111827"/>
+    <rect id="clock-hand-h" x="211" y="180.5" width="9" height="3" rx="1.5" fill="#EF4444"/>
+  </g>
+  <g id="stempi-base">
+    <rect id="stamp-pad" x="55" y="234" width="140" height="16" rx="5" fill="#854D0E"/>
+  </g>
+  <g id="stempi-feet">
+    <rect id="foot-left" x="76" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+    <rect id="foot-right" x="136" y="250" width="38" height="24" rx="10" fill="#EAB308"/>
+  </g>
+</svg>

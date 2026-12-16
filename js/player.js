@@ -65,35 +65,23 @@ window.Player = (function () {
     }
   }
 
-  function getStempiAvatarSrc(module, emotion = 'soso', level = '') {
+  function getStempiAvatarSrc(module, emotion = 'soso', level = '', opts = {}) {
     const mod = String(module || '').toLowerCase();
     const emo = emotion || 'soso';
-    const lvl = String(level || '').toUpperCase();
+    const v = '?v=20261216-flat2';
 
-    if (mod.includes('schreib') || mod === 'schreiben') {
-      return `assets/stempi-writer-${emo}.svg`;
-    }
-    if (mod.includes('les') || mod === 'lesen') {
-      return `assets/stempi-reader-${emo}.svg`;
-    }
-    if (mod.includes('hoer') || mod === 'hoeren') {
-      return `assets/stempi-listener-${emo}.svg`;
-    }
+    if (opts && opts.perfect) return `assets/stempi-cool.svg${v}`;
+    if (emo === 'sad') return `assets/stempi-sad.svg${v}`;
+    if (emo === 'happy') return `assets/stempi-happy.svg${v}`;
 
-    // Für Sprechen, Sprachbausteine und Wortschatz & Grammatik vorerst in A1:
-    if (lvl === 'A1') {
-      if (mod.includes('sprech') || mod === 'sprechen') {
-        return `assets/stempi-speaker-${emo}.svg`;
-      }
-      if (mod.includes('sprachbaustein') || mod === 'sprachbausteine') {
-        return `assets/stempi-puzzle-${emo}.svg`;
-      }
-      if (mod.includes('wortschatz') || mod.includes('grammatik') || mod === 'wortschatz-grammatik') {
-        return `assets/stempi-grammar-${emo}.svg`;
-      }
-    }
+    if (mod.includes('schreib') || mod === 'schreiben' || mod === 'ctest') return `assets/stempi-writer.svg${v}`;
+    if (mod.includes('les') || mod === 'lesen') return `assets/stempi-reader.svg${v}`;
+    if (mod.includes('hoer') || mod === 'hoeren') return `assets/stempi-listener.svg${v}`;
+    if (mod.includes('sprech') || mod === 'sprechen') return `assets/stempi-speaker.svg${v}`;
+    if (mod.includes('sprachbaustein') || mod === 'sprachbausteine') return `assets/stempi-puzzle.svg${v}`;
+    if (mod.includes('wortschatz') || mod.includes('grammatik') || mod === 'wortschatz-grammatik') return `assets/stempi-grammar.svg${v}`;
 
-    return `assets/stempi-${emo}.svg`;
+    return `assets/stempi.svg${v}`;
   }
 
   function getCompanionRoleLabel(module, level = '') {
@@ -166,7 +154,7 @@ window.Player = (function () {
       securedCard.className = 'streak-secured-card';
       securedCard.innerHTML = `
         <div class="streak-secured-top">
-          <div class="streak-secured-title">🔥 <span>${titleMap[l2] || titleMap.de}</span></div>
+          <div class="streak-secured-title" style="display:flex;align-items:center;gap:10px;"><img src="assets/stempi-streak-flame.svg?v=20261216-flat2" alt="" width="34" height="41" style="flex:none;"><span>${titleMap[l2] || titleMap.de}</span></div>
           <div class="streak-secured-xp">${goalLabel}: <b>${xp.dailyXp || 0} / ${xp.dailyGoal || 50} XP</b></div>
         </div>
         <div class="streak-week-strip streak-week-strip--card" aria-label="Wochenserie">
@@ -185,7 +173,7 @@ window.Player = (function () {
     // 2. Rich Stempi Evaluation Card with German Grade Stamp & Stempelpass
     const evalCard = document.createElement('div');
     evalCard.className = `stempi-eval-card stempi-eval--${grade.emotion}`;
-    const evalAvatarSrc = getStempiAvatarSrc(exercise.module, grade.emotion, exercise.level);
+    const evalAvatarSrc = getStempiAvatarSrc(exercise.module, grade.emotion, exercise.level, { perfect });
 
     evalCard.innerHTML = `
       <div class="stempi-eval-mascot-row">
