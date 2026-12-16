@@ -13,6 +13,15 @@ window.Auth = (function () {
     return (Date.now() - new Date(iso).getTime()) / 36e5;
   }
 
+  // Schweizer Komplettpakete: fide schaltet immer A1–B1 frei, KDE immer A2–B1
+  function expandSwissBundles(products) {
+    const out = new Set(Array.isArray(products) ? products : []);
+    const arr = Array.from(out);
+    if (arr.some(p => /^fide-/i.test(p))) { out.add('fide-A1'); out.add('fide-A2'); out.add('fide-B1'); }
+    if (arr.some(p => /^kde-/i.test(p))) { out.add('kde-A2'); out.add('kde-B1'); }
+    return Array.from(out);
+  }
+
   // Devuelve el estado de acceso a partir de user + profile (opcional: exam + level para códigos por producto)
   function getAccess(user, profile, exam, level) {
     if (CFG && CFG.ALL_FREE) return { status: 'premium', hoursLeft: Infinity };
@@ -20,7 +29,7 @@ window.Auth = (function () {
     if (profile && profile.all_access) return { status: 'premium', hoursLeft: Infinity };
     if (exam && level) {
       const target = String(exam).toLowerCase() + '-' + String(level).toUpperCase();
-      const prods = (profile && Array.isArray(profile.products)) ? profile.products : [];
+      const prods = expandSwissBundles((profile && Array.isArray(profile.products)) ? profile.products : []);
       if (prods.indexOf(target) >= 0) return { status: 'premium', hoursLeft: Infinity };
       return { status: 'registered', hoursLeft: 0 };
     }
@@ -37,7 +46,8 @@ window.Auth = (function () {
     if (CFG && CFG.ALL_FREE) return { mode: 'all', list: [] };
     if (!user) return { mode: 'none', list: [] };
     if (profile && profile.all_access) return { mode: 'all', list: [] };
-    const list = (profile && Array.isArray(profile.products) ? profile.products : []).map(p => { const m = /^([a-z0-9]+)-([ABC][12])$/i.exec(String(p)); return m ? { exam: m[1].toLowerCase(), level: m[2].toUpperCase() } : null; }).filter(Boolean);
+    const rawProds = expandSwissBundles(profile && Array.isArray(profile.products) ? profile.products : []);
+    const list = rawProds.map(p => { const m = /^([a-z0-9]+)-([ABC][12])$/i.exec(String(p)); return m ? { exam: m[1].toLowerCase(), level: m[2].toUpperCase() } : null; }).filter(Boolean);
     if (list.length) return { mode: 'products', list };
     if (profile && profile.is_premium) return { mode: 'all', list: [] };
     return { mode: 'free', list: [] };

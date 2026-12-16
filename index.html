@@ -430,11 +430,12 @@
       <div class="lp-billing-toggle" id="lpBillingToggle" role="group" aria-label="Abrechnungszeitraum">
         <button type="button" class="lp-bill-btn is-active" data-bill="monthly">Monatlich</button>
         <button type="button" class="lp-bill-btn" data-bill="yearly">Jährlich <span class="lp-bill-save">-51%</span></button>
+        <button type="button" class="lp-bill-btn" id="lpCurrencyToggle" title="Währung wechseln (EUR / CHF)">EUR €</button>
       </div>
       <div class="lp-plans">
         <div class="lp-plan">
           <h3 data-i18n="lp.p1.t">Gratis · Konto</h3>
-          <div class="lp-plan-big">0 €</div>
+          <div class="lp-plan-big" id="lpFreePrice">0 €</div>
           <p class="lp-plan-unit"><span data-i18n="lp.p1.unit">Vorschau ohne Profil · Einstufungstest & XP-System mit Profil</span></p>
           <p class="lp-plan-note"><span data-i18n="lp.p1.note">Begrenztes Tageskontingent, ohne Kreditkarte.</span></p>
           <a href="login.html" class="lp-btn lp-btn--ghost lp-btn--block" data-i18n="lp.cta1">Kostenlos starten</a>
@@ -442,9 +443,9 @@
         <div class="lp-plan lp-plan--hi">
           <span class="lp-plan-badge">★ Empfohlen</span>
           <h3 data-i18n="lp.p2.t">Einzel-Prüfungspaket</h3>
-          <div class="lp-plan-big" style="font-size:32px;" data-i18n="lp.p2.big">ab 7,90 €</div>
+          <div class="lp-plan-big" id="lpSinglePrice" style="font-size:32px;" data-i18n="lp.p2.big">ab 7,90 €</div>
           <p class="lp-plan-unit"><span data-i18n="lp.p2.unit">1 Prüfung + 1 Niveau · 30 Tage oder 3 Monate (Einmalzahlung, kein Abo)</span></p>
-          <p class="lp-plan-note"><span data-i18n="lp.p2.note">A1/A2: 7,90 € · B1: 9,90 € · B2/C1/TestDaF: 12,90–14,90 €</span></p>
+          <p class="lp-plan-note" id="lpSingleNote"><span data-i18n="lp.p2.note">A1/A2: 7,90 € · B1: 9,90 € · B2/C1/TestDaF: 12,90–14,90 € · fide/KDE (CH): 19.90 CHF</span></p>
           <a href="#precios" class="lp-btn lp-btn--primary lp-btn--block js-open-modal" data-i18n="lp.cta2">Paket wählen &amp; starten</a>
         </div>
         <div class="lp-plan">
@@ -461,16 +462,11 @@
         const billBar = document.getElementById('lpBillingToggle');
         const priceEl = document.getElementById('lpAllAccessPrice');
         const unitEl = document.getElementById('lpAllAccessUnit');
-        if (billBar && priceEl && unitEl) {
+        if (billBar) {
           billBar.addEventListener('click', function (e) {
-            const btn = e.target.closest('.lp-bill-btn');
+            const btn = e.target.closest('[data-bill]');
             if (!btn) return;
-            const yearly = btn.getAttribute('data-bill') === 'yearly';
-            billBar.querySelectorAll('.lp-bill-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-            priceEl.textContent = yearly ? '8,25 €' : '16,90 €';
-            unitEl.textContent = yearly
-              ? 'pro Monat bei jährlicher Zahlung (99 €/Jahr) · Alle 16 Prüfungen A1–C1'
-              : 'pro Monat (oder 99 €/Jahr) · Alle 16 Prüfungen A1–C1';
+            billBar.querySelectorAll('[data-bill]').forEach(b => b.classList.toggle('is-active', b === btn));
           });
         }
         const TRUST = {
@@ -677,10 +673,12 @@
         <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:8px;">Paket-Finder (2 Klicks)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <select id="pkgTier" aria-label="Prüfung / Niveau" style="flex:1 1 180px;min-height:40px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface,#fff);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;">
-            <option value="a12">A1 / A2 (Goethe, telc, DTZ, ÖIF, fide)</option>
+            <option value="a12">A1 / A2 (Goethe, telc, DTZ, ÖIF)</option>
             <option value="b1" selected>B1 (Goethe, telc, DTZ, ÖSD, LiD)</option>
-            <option value="b2">B2 / Beruf / Pflege / TestDaF</option>
-            <option value="all">All-Access (Alle 15 Prüfungen A1–B2)</option>
+            <option value="b2">B2 / C1 / Beruf / Pflege / TestDaF</option>
+            <option value="fide">fide Komplett (A1–B1 · Schweiz, CHF)</option>
+            <option value="kde">KDE Komplett (A2–B1 · Schweiz, CHF)</option>
+            <option value="all">All-Access (Alle Prüfungen A1–C1)</option>
           </select>
           <select id="pkgDur" aria-label="Laufzeit" style="flex:1 1 150px;min-height:40px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface,#fff);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;">
             <option value="short">30 Tage (Einmalzahlung)</option>
@@ -708,22 +706,95 @@
     const price = document.getElementById('pkgPrice');
     const meta = document.getElementById('pkgMeta');
     const cta = document.getElementById('pkgCta');
-    if (!tier || !dur || !price || !meta || !cta) return;
-    const DATA = {
-      a12: { short: ['7,90 €', '0,26 €/Tag · Einmalzahlung, kein Abo'], long: ['18,90 €', '0,21 €/Tag · 4,80 € gespart vs. 3× Einzelkauf'] },
-      b1:  { short: ['9,90 €', '0,33 €/Tag · Einmalzahlung, kein Abo'], long: ['24,90 €', '0,28 €/Tag · 4,80 € gespart · Ideal für 60-Tage-Plan'] },
-      b2:  { short: ['13,90 €', '0,46 €/Tag · je nach Prüfung 12,90–14,90 €'], long: ['31,90 €', '0,35 €/Tag · je nach Prüfung 29,90–34,90 €'] },
-      all: { short: ['16,90 €/Monat', 'Alle 15 Prüfungen · Jederzeit kündbar'], long: ['99,00 €/Jahr', '51 % sparen (8,25 €/Monat) · Alle 15 Prüfungen'] }
+    const curBtn = document.getElementById('lpCurrencyToggle');
+    const freeEl = document.getElementById('lpFreePrice');
+    const singleEl = document.getElementById('lpSinglePrice');
+    const singleNote = document.getElementById('lpSingleNote');
+    const allPriceEl = document.getElementById('lpAllAccessPrice');
+    const allUnitEl = document.getElementById('lpAllAccessUnit');
+    const billBar = document.getElementById('lpBillingToggle');
+
+    function detectSwiss() {
+      try {
+        const saved = localStorage.getItem('dexamio_currency_v1');
+        if (saved === 'CHF' || saved === 'EUR') return saved === 'CHF';
+      } catch (e) {}
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const lang = (navigator.language || '') + ' ' + ((navigator.languages || []).join(' '));
+        return tz === 'Europe/Zurich' || /-CH\b/i.test(lang);
+      } catch (e) { return false; }
+    }
+
+    let isChf = detectSwiss();
+    let isYearly = false;
+
+    const DATA_EUR = {
+      a12:  { short: ['7,90 €', '0,26 €/Tag · Einmalzahlung, kein Abo'], long: ['18,90 €', '0,21 €/Tag · 4,80 € gespart vs. 3× Einzelkauf'] },
+      b1:   { short: ['9,90 €', '0,33 €/Tag · Einmalzahlung, kein Abo'], long: ['24,90 €', '0,28 €/Tag · 4,80 € gespart · Ideal für 60-Tage-Plan'] },
+      b2:   { short: ['13,90 €', '0,46 €/Tag · je nach Prüfung 12,90–14,90 €'], long: ['31,90 €', '0,35 €/Tag · je nach Prüfung 29,90–34,90 €'] },
+      fide: { short: ['19.90 CHF', 'Alle 3 Niveaus (fide A1–B1) · Einmalzahlung in Franken'], long: ['44.90 CHF', 'Alle 3 Niveaus (fide A1–B1) · 3 Monate, kein Abo'] },
+      kde:  { short: ['19.90 CHF', 'Beide Niveaus (KDE A2–B1) · Einmalzahlung in Franken'], long: ['44.90 CHF', 'Beide Niveaus (KDE A2–B1) · 3 Monate, kein Abo'] },
+      all:  { short: ['16,90 €/Monat', 'Alle Prüfungen A1–C1 · Jederzeit kündbar'], long: ['99,00 €/Jahr', '51 % sparen (8,25 €/Monat) · Alle Prüfungen'] }
     };
+    const DATA_CHF = {
+      a12:  { short: ['11.90 CHF', '0.40 CHF/Tag · Einmalzahlung, kein Abo'], long: ['26.90 CHF', '0.30 CHF/Tag · 3 Monate, kein Abo'] },
+      b1:   { short: ['14.90 CHF', '0.50 CHF/Tag · Einmalzahlung, kein Abo'], long: ['34.90 CHF', '0.39 CHF/Tag · Ideal für 60-Tage-Plan'] },
+      b2:   { short: ['19.90 CHF', '0.66 CHF/Tag · Einmalzahlung, kein Abo'], long: ['44.90 CHF', '0.50 CHF/Tag · 3 Monate, kein Abo'] },
+      fide: DATA_EUR.fide,
+      kde:  DATA_EUR.kde,
+      all:  { short: ['24.90 CHF/Monat', 'Alle Prüfungen A1–C1 · Jederzeit kündbar'], long: ['149.00 CHF/Jahr', '50 % sparen (12.40 CHF/Monat) · Alle Prüfungen'] }
+    };
+
+    function syncCards() {
+      if (curBtn) curBtn.textContent = isChf ? 'CHF (Schweiz)' : 'EUR €';
+      if (freeEl) freeEl.textContent = isChf ? '0 CHF' : '0 €';
+      if (singleEl) singleEl.textContent = isChf ? 'ab 11.90 CHF' : 'ab 7,90 €';
+      if (singleNote) {
+        singleNote.textContent = isChf
+          ? 'A1/A2: 11.90 CHF · B1: 14.90 CHF · B2/C1: 19.90 CHF · fide (A1–B1) & KDE (A2–B1): 19.90 CHF'
+          : 'A1/A2: 7,90 € · B1: 9,90 € · B2/C1/TestDaF: 12,90–14,90 € · fide/KDE (CH): 19.90 CHF';
+      }
+      if (allPriceEl) {
+        allPriceEl.textContent = isYearly ? (isChf ? '149 CHF' : '99 €') : (isChf ? '24.90 CHF' : '16,90 €');
+      }
+      if (allUnitEl) {
+        allUnitEl.textContent = isYearly
+          ? (isChf ? 'pro Jahr (12.40 CHF/Monat) · Alle Prüfungen A1–C1' : 'pro Jahr (8,25 €/Monat) · Alle Prüfungen A1–C1')
+          : (isChf ? 'pro Monat (oder 149 CHF/Jahr) · Alle Prüfungen A1–C1' : 'pro Monat (oder 99 €/Jahr) · Alle Prüfungen A1–C1');
+      }
+    }
+
     function updatePkg() {
+      if (!tier || !dur || !price || !meta || !cta) return;
+      const DATA = isChf ? DATA_CHF : DATA_EUR;
       const t = tier.value, d = dur.value;
       const [p, m] = (DATA[t] && DATA[t][d]) || DATA.b1.short;
       price.textContent = p;
       meta.textContent = m;
       cta.textContent = `Jetzt für ${p} starten`;
     }
-    tier.addEventListener('change', updatePkg);
-    dur.addEventListener('change', updatePkg);
+
+    if (curBtn) {
+      curBtn.addEventListener('click', function () {
+        isChf = !isChf;
+        try { localStorage.setItem('dexamio_currency_v1', isChf ? 'CHF' : 'EUR'); } catch (e) {}
+        syncCards();
+        updatePkg();
+      });
+    }
+    if (billBar) {
+      billBar.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-bill]');
+        if (!btn) return;
+        isYearly = btn.dataset.bill === 'yearly';
+        syncCards();
+      });
+    }
+    if (tier) tier.addEventListener('change', updatePkg);
+    if (dur) dur.addEventListener('change', updatePkg);
+    syncCards();
+    updatePkg();
   })();
   </script>
 
