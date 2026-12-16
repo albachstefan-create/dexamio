@@ -77,5 +77,77 @@
     return true;
   }
 
-  window.StempiSound = { playGradeSound, isMuted, setMuted };
+  function playStreakSound() {
+    if (isMuted()) return false;
+    const c = getCtx();
+    if (!c) return false;
+    // Sparkling ascending streak chime (F5 -> A5 -> C6 -> F6)
+    tone(c, 698.46, 0.00, 0.12, 'triangle', 0.13);
+    tone(c, 880.00, 0.08, 0.12, 'triangle', 0.13);
+    tone(c, 1046.50, 0.16, 0.14, 'triangle', 0.14);
+    tone(c, 1396.91, 0.24, 0.30, 'sine', 0.15);
+    return true;
+  }
+
+  function playStampSound() {
+    if (isMuted()) return false;
+    const c = getCtx();
+    if (!c) return false;
+    // Tactile rubber-stamp thump + crisp ink pop
+    tone(c, 130.81, 0.00, 0.08, 'sine', 0.18);
+    tone(c, 783.99, 0.04, 0.10, 'triangle', 0.11);
+    return true;
+  }
+
+  function playCardFlip() {
+    if (isMuted()) return false;
+    const c = getCtx();
+    if (!c) return false;
+    tone(c, 420.00, 0.00, 0.05, 'sine', 0.05);
+    tone(c, 560.00, 0.03, 0.05, 'sine', 0.05);
+    return true;
+  }
+
+  function playCorrectPop(combo) {
+    if (isMuted()) return false;
+    const c = getCtx();
+    if (!c) return false;
+    const steps = [523.25, 587.33, 659.25, 783.99, 880.00, 987.77, 1046.50];
+    const base = steps[Math.min(Math.max(0, (Number(combo) || 1) - 1), steps.length - 1)];
+    tone(c, base, 0.00, 0.09, 'triangle', 0.12);
+    tone(c, base * 1.25, 0.06, 0.14, 'sine', 0.12);
+    return true;
+  }
+
+  function playWrongNudge() {
+    if (isMuted()) return false;
+    const c = getCtx();
+    if (!c) return false;
+    tone(c, 246.94, 0.00, 0.11, 'triangle', 0.10);
+    tone(c, 196.00, 0.09, 0.18, 'triangle', 0.10);
+    return true;
+  }
+
+  function playLevelUpSound() {
+    if (isMuted()) return false;
+    const c = getCtx();
+    if (!c) return false;
+    tone(c, 523.25, 0.00, 0.11, 'triangle', 0.12);
+    tone(c, 659.25, 0.07, 0.11, 'triangle', 0.12);
+    tone(c, 783.99, 0.14, 0.11, 'triangle', 0.13);
+    tone(c, 1046.50, 0.21, 0.28, 'sine', 0.15);
+    return true;
+  }
+
+  window.StempiSound = {
+    playGradeSound,
+    playStreakSound,
+    playStampSound,
+    playCardFlip,
+    playCorrectPop,
+    playWrongNudge,
+    playLevelUpSound,
+    isMuted,
+    setMuted
+  };
 })();

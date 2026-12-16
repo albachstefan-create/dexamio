@@ -142,6 +142,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
   <script src="js/auth.js"></script>
   <script src="js/progress.js"></script>
+  <script src="js/stempi-sound.js?v=20261216-snd1"></script>
   <script src="js/vokabelheft.js"></script>
   <script>
   (async () => {
@@ -245,6 +246,7 @@
       if (!cardDeck.length && !cardStats.done) buildDeck();
 
       if (cardStats.done) {
+        if (window.StempiSound && StempiSound.playLevelUpSound) StempiSound.playLevelUpSound();
         const img = cardStats.again === 0 ? 'assets/stempi-cool.svg' : 'assets/stempi-happy.svg';
         stage.innerHTML = `
           <div class="vh-card" style="text-align:center;padding:32px 20px;">
@@ -302,6 +304,7 @@
         if (e.target.closest('button')) return;
         flipped = !flipped;
         document.getElementById('flashFlip').classList.toggle('is-flipped', flipped);
+        if (window.StempiSound && StempiSound.playCardFlip) StempiSound.playCardFlip();
       };
       document.getElementById('btnSpeakFront').onclick = () => speakDe(it.word);
       document.getElementById('btnSpeakBack').onclick = () => speakDe(it.context || it.word);
@@ -309,6 +312,7 @@
       document.getElementById('btnToggleWeak').onclick = () => { onlyWeak = !onlyWeak; buildDeck(); renderCards(); };
       document.getElementById('btnAgain').onclick = () => {
         Vokabelheft.markReviewed(it.id, false);
+        if (window.StempiSound && StempiSound.playWrongNudge) StempiSound.playWrongNudge();
         cardStats.again++;
         if (cardIdx + 1 >= cardDeck.length) cardStats.done = true; else cardIdx++;
         flipped = false;
@@ -317,6 +321,7 @@
       document.getElementById('btnKnown').onclick = () => {
         const res = Vokabelheft.markReviewed(it.id, true);
         if (res && res.awardedXp && window.Progress && Progress.recordGameXp) Progress.recordGameXp(5);
+        if (window.StempiSound && StempiSound.playCorrectPop) StempiSound.playCorrectPop(1);
         cardStats.ok++;
         if (cardIdx + 1 >= cardDeck.length) cardStats.done = true; else cardIdx++;
         flipped = false;
@@ -339,6 +344,7 @@
       const stage = document.getElementById('vhGameStage');
       if (!game) { startGame(); return; }
       if (game.idx >= game.rounds.length) {
+        if (window.StempiSound && StempiSound.playLevelUpSound) StempiSound.playLevelUpSound();
         const xp = Math.max(5, game.correct * 5 + (game.bestCombo >= 3 ? 10 : 0));
         if (window.Progress && Progress.recordGameXp) Progress.recordGameXp(xp);
         const img = game.correct >= game.rounds.length - 1 ? 'assets/stempi-cool.svg' : 'assets/stempi-streak-flame.svg';
@@ -389,12 +395,14 @@
             const rightBtn = document.querySelector(`#vhGameOpts .vh-game-opt[data-oid="${CSS.escape(String(target.id))}"]`);
             if (rightBtn) rightBtn.classList.add('is-ok');
             game.combo = 0;
+            if (window.StempiSound && StempiSound.playWrongNudge) StempiSound.playWrongNudge();
             if (Vokabelheft.list().some(x => x.id === target.id)) Vokabelheft.markReviewed(target.id, false);
           } else {
             game.correct++;
             game.combo++;
             if (game.combo > game.bestCombo) game.bestCombo = game.combo;
             game.score += 10 + (game.combo - 1) * 5;
+            if (window.StempiSound && StempiSound.playCorrectPop) StempiSound.playCorrectPop(game.combo);
             if (Vokabelheft.list().some(x => x.id === target.id)) Vokabelheft.markReviewed(target.id, true);
           }
           setTimeout(() => {

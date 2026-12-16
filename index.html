@@ -823,7 +823,7 @@
       document.addEventListener('DOMContentLoaded', setBlogLinks); document.addEventListener('i18n:applied', setBlogLinks);
     })();
   </script>
-  <script src="js/stempi-sound.js?v=20261206-1"></script>
+  <script src="js/stempi-sound.js?v=20261216-snd1"></script>
   <script>
     (function () {
       const stampBtn = document.getElementById('stampDemoBtn');
@@ -885,7 +885,10 @@
           });
         }
       }
-      if (stampBtn) stampBtn.addEventListener('click', () => setMood(idx + 1));
+      if (stampBtn) stampBtn.addEventListener('click', () => {
+        if (window.StempiSound && StempiSound.playStampSound) StempiSound.playStampSound();
+        setTimeout(() => setMood(idx + 1), 90);
+      });
       if (heroAvatar) {
         heroAvatar.addEventListener('click', () => setMood(idx + 1));
         heroAvatar.addEventListener('keydown', function (e) {

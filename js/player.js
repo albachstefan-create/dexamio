@@ -169,6 +169,9 @@ window.Player = (function () {
           }).join('')}
         </div>`;
       targetEl.appendChild(securedCard);
+      if (window.StempiSound && StempiSound.playStreakSound) {
+        setTimeout(() => StempiSound.playStreakSound(), 320);
+      }
     }
 
     // 2. Rich Stempi Evaluation Card with German Grade Stamp & Stempelpass
@@ -427,6 +430,9 @@ window.Player = (function () {
               : `✓ Tag ${planAdvance.day} (${planAdvance.tag}) geschafft (${planAdvance.doneNow}/${planAdvance.target})! Weiter zu Tag ${planAdvance.nextDay}: ${planAdvance.nextTag}…`;
           bar.innerHTML = `<div><b>${msg}</b></div><button type="button" id="cancelPlanRedirect" class="btn-reset" style="padding:5px 10px;font-size:12px;">${l2 === 'en' ? 'Stay here' : l2 === 'es' ? 'Quedarme aquí' : 'Hier bleiben'}</button>`;
           nextRow.parentNode.insertBefore(bar, nextRow);
+          if (window.StempiSound && StempiSound.playLevelUpSound) {
+            setTimeout(() => StempiSound.playLevelUpSound(), 480);
+          }
           const timer = setTimeout(() => { window.location.href = planAdvance.nextUrl; }, 3500);
           const cancelBtn = bar.querySelector('#cancelPlanRedirect');
           if (cancelBtn) cancelBtn.addEventListener('click', () => { clearTimeout(timer); cancelBtn.remove(); });
