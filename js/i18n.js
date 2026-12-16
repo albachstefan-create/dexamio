@@ -3547,6 +3547,33 @@ window.I18N_DICT = {
     "hi": "अपना स्तर जानें (मुफ़्त)",
     "fr": "Évaluer mon niveau (gratuit)"
   },
+  "lp.banner.title": {
+    "es": "Probá ahora mismo — gratis y sin tarjeta",
+    "de": "Jetzt kostenlos testen — ohne Kreditkarte",
+    "en": "Try it right now — free, no card required",
+    "tr": "Hemen ücretsiz dene — kart gerekmez",
+    "pl": "Wypróbuj teraz — za darmo, bez karty",
+    "hi": "अभी मुफ़्त आज़माएँ — बिना कार्ड के",
+    "fr": "Essayez maintenant — gratuit et sans carte"
+  },
+  "lp.banner.sub": {
+    "es": "5 ejercicios por día sin cuenta · 15 por día con perfil gratis · Corrección inmediata en 6 idiomas.",
+    "de": "5 Übungen pro Tag ohne Konto · 15 pro Tag mit Gratis-Profil · Sofortkorrektur in 6 Sprachen.",
+    "en": "5 exercises/day without an account · 15/day with a free profile · Instant feedback in 6 languages.",
+    "tr": "Hesapsız günde 5 alıştırma · Ücretsiz profille günde 15 · 6 dilde anında düzeltme.",
+    "pl": "5 zadań dziennie bez konta · 15 dziennie z darmowym profilem · Natychmiastowa korekta w 6 językach.",
+    "hi": "बिना खाते के 5 अभ्यास/दिन · मुफ़्त प्रोफ़ाइल के साथ 15/दिन · 6 भाषाओं में तुरंत सुधार।",
+    "fr": "5 exercices/jour sans compte · 15/jour avec profil gratuit · Correction immédiate en 6 langues."
+  },
+  "faq.cost.a": {
+    "es": "Sin registrarte podés hacer <b>5 ejercicios por día</b>, gratis. Con una cuenta gratis (sin tarjeta) pasás a <b>15 por día</b>. Los cupos se renuevan cada medianoche. Para practicar sin límite está el plan Premium.",
+    "de": "Ohne Registrierung kannst du <b>5 Übungen pro Tag</b> kostenlos lösen. Mit einem Gratis-Konto (ohne Kreditkarte) sind es <b>15 pro Tag</b>. Das Tageskontingent erneuert sich um Mitternacht. Für unbegrenztes Üben gibt es den Premium-Zugang.",
+    "en": "Without signing up you can do <b>5 exercises per day</b> for free. With a free account (no card required) you get <b>15 per day</b>. Quotas reset every midnight. Upgrade to Premium for unlimited practice.",
+    "tr": "Kayıt olmadan günde <b>5 alıştırma</b> ücretsiz yapabilirsin. Ücretsiz hesapla (kartsız) günde <b>15</b> hak kazanırsın. Kotalar her gece yarısı yenilenir. Sınırsız pratik için Premium vardır.",
+    "pl": "Bez rejestracji możesz rozwiązać <b>5 zadań dziennie</b> za darmo. Z darmowym kontem (bez karty) masz <b>15 dziennie</b>. Limity odnawiają się o północy. Premium daje nielimitowany dostęp.",
+    "hi": "बिना पंजीकरण के आप रोज़ <b>5 अभ्यास</b> मुफ़्त कर सकते हैं। मुफ़्त खाते (बिना कार्ड) से आपको रोज़ <b>15 अभ्यास</b> मिलते हैं। कोटा हर आधी रात रीसेट होता है। असीमित अभ्यास के लिए Premium चुनें।",
+    "fr": "Sans inscription, vous pouvez faire <b>5 exercices par jour</b> gratuitement. Avec un compte gratuit (sans carte), vous passez à <b>15 par jour</b>. Les quotas se réinitialisent à minuit. Le plan Premium offre un accès illimité."
+  },
   "lp.ein.eyebrow": {
     "es": "Gratis · sin cuenta",
     "de": "Kostenlos · ohne Konto",
