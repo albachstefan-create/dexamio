@@ -200,13 +200,13 @@ window.I18N_DICT = {
     "fr": "questions pour trouver votre niveau (gratuit)"
   },
   "hero.stat3": {
-    "es": "años de experiencia del profesor",
-    "de": "Jahre Erfahrung des Lehrers",
-    "en": "years of teaching experience",
-    "tr": "yıllık öğretmen deneyimi",
-    "pl": "lat doświadczenia nauczyciela",
-    "hi": "वर्षों का शिक्षक अनुभव",
-    "fr": "ans d'expérience d'enseignement"
+    "es": "años de experiencia enseñando del creador de Dexamio",
+    "de": "Jahre Lehrerfahrung des Dexamio-Gründers",
+    "en": "years of teaching experience from Dexamio's creator",
+    "tr": "yıllık öğretmenlik deneyimi (Dexamio kurucusundan)",
+    "pl": "lat doświadczenia w nauczaniu twórcy Dexamio",
+    "hi": "वर्षों का शिक्षण अनुभव (Dexamio के निर्माता से)",
+    "fr": "ans d'expérience d'enseignement du créateur de Dexamio"
   },
   "hero.card.title": {
     "es": "Así se ve un ejercicio de audio",
