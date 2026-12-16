@@ -61,9 +61,33 @@ window.LernplanCore = (function () {
   const isReviewDay = n => n % 7 === 0;
   // avail: { modul: [{id, title}] } (Reihenfolge = Reihenfolge im Pfad, nur noch nicht gelöste Übungen)
   // expected: Module, die die Prüfung vorsieht, zu denen es aber noch KEINE Übungen gibt (z. B. Hören, bis die Audios fertig sind). Sie bekommen Platzhalter-Aufgaben
+  function isTeil1(ex) {
+    return !!(ex && (ex.teil === 1 || /\bteil\s*1\b/i.test(String(ex.g || ex.group || ex.title || ''))));
+  }
+  // Sprechen Teil 1 (z. B. Sich vorstellen bei telc B1 / Goethe A1) kommt oft nur 1× im Datensatz vor,
+  // soll im Lernplan aber mehrfach wiederholt werden (alle ~4 Sprechen-Einheiten, bis zu 3× extra).
+  function expandSprechenTeil1(list) {
+    if (!Array.isArray(list) || list.length <= 1) return list;
+    const t1 = list.filter(isTeil1);
+    if (!t1.length || t1.length === list.length) return list;
+    const out = [];
+    let extra = 0;
+    for (let i = 0; i < list.length; i++) {
+      out.push(list[i]);
+      if (i > 0 && (i + 1) % 4 === 0 && extra < 3) {
+        out.push(t1[extra % t1.length]);
+        extra++;
+      }
+    }
+    return out;
+  }
   // {m, pending: true}, die später automatisch durch echte Übungen ersetzt werden (fillPending) — der Plan muss dafür nicht neu erstellt werden.
   function buildPlan(o) {
-    const avail = o.avail || {}, expected = (o.expected || []).filter(m => !(avail[m] && avail[m].length));
+    const rawAvail = o.avail || {}, avail = Object.assign({}, rawAvail);
+    if (Array.isArray(avail.sprechen) && avail.sprechen.length > 1) {
+      avail.sprechen = expandSprechenTeil1(avail.sprechen);
+    }
+    const expected = (o.expected || []).filter(m => !(avail[m] && avail[m].length));
     const mods = Object.keys(avail).filter(m => avail[m].length).concat(expected), order = o.rank ? priorityFromRank(mods, o.rank) : priority(mods, o.weak, o.prof);
     const days = Math.max(7, Math.min(84, Math.round(o.days || (o.weeks || 4) * 7))), perDay = Math.max(1, Math.min(4, o.perDay || 2)), budget = o.minutes || 0;
     const workDays = days - Math.floor(days / 7), counts = {}; order.forEach(m => { if (expected.indexOf(m) < 0) counts[m] = avail[m].length; });   // Platzhalter-Module: unbegrenzt
