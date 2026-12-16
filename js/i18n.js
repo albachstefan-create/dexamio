@@ -947,13 +947,13 @@ window.I18N_DICT = {
     "fr": "Dans quelles langues les explications sont-elles disponibles ?"
   },
   "faq6.a": {
-    "es": "Toda la interfaz, las explicaciones de cada respuesta y los consejos de los ejercicios están disponibles en 6 idiomas (alemán, español, inglés, turco, polaco e hindi, además de francés en la interfaz), que podés cambiar en cualquier momento desde la barra superior.",
-    "de": "Die Oberfläche, alle Aufgabenbeschreibungen und Lösungs­erklärungen stehen in 6 Sprachen bereit (Deutsch, Spanisch, Englisch, Türkisch, Polnisch und Hindi – plus Französisch in der Oberfläche) und lassen sich oben jederzeit umschalten.",
-    "en": "The interface, task descriptions and answer explanations are available in 6 languages (German, Spanish, English, Turkish, Polish and Hindi, plus French UI), switchable anytime from the top bar.",
-    "tr": "Arayüz, görev açıklamaları ve cevap çözümleri 6 dilde (Almanca, İspanyolca, İngilizce, Türkçe, Lehçe ve Hintçe; ayrıca arayüzde Fransızca) sunulur ve üst çubuktan her an değiştirilebilir.",
-    "pl": "Interfejs, opisy zadań i wyjaśnienia odpowiedzi są dostępne w 6 językach (niemiecki, hiszpański, angielski, turecki, polski i hindi, a także francuski w interfejsie) i można je w każdej chwili przełączyć w górnym pasku.",
-    "hi": "इंटरफ़ेस, कार्य विवरण और उत्तरों की व्याख्याएँ 6 भाषाओं (जर्मन, स्पेनिश, अंग्रेज़ी, तुर्की, पोलिश और हिंदी, साथ ही फ़्रेंच इंटरफ़ेस) में उपलब्ध हैं, जिन्हें ऊपर बार से कभी भी बदला जा सकता है।",
-    "fr": "L'interface, les consignes et les explications sont disponibles en 6 langues (allemand, espagnol, anglais, turc, polonais et hindi, plus le français pour l'interface), modifiables à tout moment dans la barre supérieure."
+    "es": "Toda la interfaz, las explicaciones de cada respuesta y los consejos de los ejercicios están disponibles en 7 idiomas (alemán, español, inglés, francés, turco, polaco e hindi), que podés cambiar en cualquier momento desde la barra superior.",
+    "de": "Die Oberfläche, alle Aufgabenbeschreibungen und Lösungs­erklärungen stehen in 7 Sprachen bereit (Deutsch, Spanisch, Englisch, Französisch, Türkisch, Polnisch und Hindi) und lassen sich oben jederzeit umschalten.",
+    "en": "The interface, task descriptions and answer explanations are available in 7 languages (German, Spanish, English, French, Turkish, Polish and Hindi), switchable anytime from the top bar.",
+    "tr": "Arayüz, görev açıklamaları ve cevap çözümleri 7 dilde (Almanca, İspanyolca, İngilizce, Fransızca, Türkçe, Lehçe ve Hintçe) sunulur ve üst çubuktan her an değiştirilebilir.",
+    "pl": "Interfejs, opisy zadań i wyjaśnienia odpowiedzi są dostępne w 7 językach (niemiecki, hiszpański, angielski, francuski, turecki, polski i hindi) i można je w każdej chwili przełączyć w górnym pasku.",
+    "hi": "इंटरफ़ेस, कार्य विवरण और उत्तरों की व्याख्याएँ 7 भाषाओं (जर्मन, स्पेनिश, अंग्रेज़ी, फ़्रेंच, तुर्की, पोलिश और हिंदी) में उपलब्ध हैं, जिन्हें ऊपर बार से कभी भी बदला जा सकता है।",
+    "fr": "L'interface, les consignes et les explications sont disponibles en 7 langues (allemand, espagnol, anglais, français, turc, polonais et hindi), modifiables à tout moment dans la barre supérieure."
   },
   "faq.contact.pre": {
     "es": "¿No encontraste tu respuesta? Escribinos a",
@@ -3557,13 +3557,13 @@ window.I18N_DICT = {
     "fr": "Essayez maintenant — gratuit et sans carte"
   },
   "lp.banner.sub": {
-    "es": "5 ejercicios por día sin cuenta · 15 por día con perfil gratis · Corrección inmediata en 6 idiomas.",
-    "de": "5 Übungen pro Tag ohne Konto · 15 pro Tag mit Gratis-Profil · Sofortkorrektur in 6 Sprachen.",
-    "en": "5 exercises/day without an account · 15/day with a free profile · Instant feedback in 6 languages.",
-    "tr": "Hesapsız günde 5 alıştırma · Ücretsiz profille günde 15 · 6 dilde anında düzeltme.",
-    "pl": "5 zadań dziennie bez konta · 15 dziennie z darmowym profilem · Natychmiastowa korekta w 6 językach.",
-    "hi": "बिना खाते के 5 अभ्यास/दिन · मुफ़्त प्रोफ़ाइल के साथ 15/दिन · 6 भाषाओं में तुरंत सुधार।",
-    "fr": "5 exercices/jour sans compte · 15/jour avec profil gratuit · Correction immédiate en 6 langues."
+    "es": "5 ejercicios por día sin cuenta · 15 por día con perfil gratis · Corrección inmediata en 7 idiomas.",
+    "de": "5 Übungen pro Tag ohne Konto · 15 pro Tag mit Gratis-Profil · Sofortkorrektur in 7 Sprachen.",
+    "en": "5 exercises/day without an account · 15/day with a free profile · Instant feedback in 7 languages.",
+    "tr": "Hesapsız günde 5 alıştırma · Ücretsiz profille günde 15 · 7 dilde anında düzeltme.",
+    "pl": "5 zadań dziennie bez konta · 15 dziennie z darmowym profilem · Natychmiastowa korekta w 7 językach.",
+    "hi": "बिना खाते के 5 अभ्यास/दिन · मुफ़्त प्रोफ़ाइल के साथ 15/दिन · 7 भाषाओं में तुरंत सुधार।",
+    "fr": "5 exercices/jour sans compte · 15/jour avec profil gratuit · Correction immédiate en 7 langues."
   },
   "faq.cost.a": {
     "es": "Sin registrarte podés hacer <b>5 ejercicios por día</b>, gratis. Con una cuenta gratis (sin tarjeta) pasás a <b>15 por día</b>. Los cupos se renuevan cada medianoche. Para practicar sin límite está el plan Premium.",
@@ -3629,13 +3629,13 @@ window.I18N_DICT = {
     "fr": "Correction immédiate"
   },
   "lp.fact3": {
-    "es": "Explicaciones en 6 idiomas",
-    "de": "Erklärungen in 6 Sprachen",
-    "en": "Explanations in 6 languages",
-    "tr": "6 dilde açıklamalar",
-    "pl": "Wyjaśnienia w 6 językach",
-    "hi": "6 भाषाओं में व्याख्याएँ",
-    "fr": "Explications en 6 langues"
+    "es": "Explicaciones en 7 idiomas",
+    "de": "Erklärungen in 7 Sprachen",
+    "en": "Explanations in 7 languages",
+    "tr": "7 dilde açıklamalar",
+    "pl": "Wyjaśnienia w 7 językach",
+    "hi": "7 भाषाओं में व्याख्याएँ",
+    "fr": "Explications en 7 langues"
   },
   "stempi.badge": {
     "es": "Mascota Oficial",
