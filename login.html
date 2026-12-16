@@ -23,8 +23,15 @@
   .auth-test-link{ background:none; border:0; padding:4px 8px; font:inherit; font-size:12.5px; font-weight:600; color:var(--muted); cursor:pointer; }
   .auth-test-link:hover{ color:var(--accent); text-decoration:underline; }
   .auth-age-row{ display:flex; align-items:flex-start; gap:8px; margin:2px 0 14px; font-size:12.5px; line-height:1.45; color:var(--muted); cursor:pointer; }
+  .auth-age-row[hidden], .auth-code-field[hidden]{ display:none !important; }
   .auth-age-row input{ margin-top:2px; flex:none; accent-color:var(--accent); width:16px; height:16px; cursor:pointer; }
   .auth-age-row a{ color:var(--accent); text-decoration:underline; }
+  .auth-code-box{ margin:2px 0 14px; }
+  .auth-code-toggle{ background:none; border:0; padding:0; font:inherit; font-size:12.5px; font-weight:600; color:var(--accent); cursor:pointer; }
+  .auth-code-toggle:hover{ text-decoration:underline; }
+  .auth-code-field{ margin-top:8px; }
+  .auth-code-field input{ width:100%; box-sizing:border-box; font-family:inherit; font-size:14px; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-input,10px); color:var(--ink); background:var(--surface); text-transform:uppercase; }
+  .auth-code-hint{ margin:4px 0 0; font-size:11.5px; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -44,9 +51,9 @@
   <main class="auth-wrap">
     <div class="auth-card">
       <h1 data-i18n="login.h1">Entrá o creá tu cuenta</h1>
-      <p class="auth-lead" id="authLead">Con tu email y contraseña — o con un enlace de acceso.</p>
+      <p class="auth-lead" id="authLead">Mit E-Mail und Passwort — oder direkt mit Google.</p>
 
-      <div class="auth-tabs" id="authTabs" role="tablist"><button type="button" role="tab" data-mode="new" class="on" aria-selected="true">New here</button><button type="button" role="tab" data-mode="login" aria-selected="false">I have an account</button></div>
+      <div class="auth-tabs" id="authTabs" role="tablist"><button type="button" role="tab" data-mode="new" class="on" aria-selected="true">Neu hier</button><button type="button" role="tab" data-mode="login" aria-selected="false">Ich habe ein Konto</button></div>
       <div id="authStep2">
         <p class="auth-step" id="authStep2Label" hidden></p>
       <form id="loginForm" class="auth-form" novalidate>
@@ -60,6 +67,13 @@
           <input type="password" id="password" name="password" placeholder="Mind. 6 Zeichen" autocomplete="current-password" minlength="6" required style="width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--border);border-radius:var(--radius-input,10px);color:var(--ink);background:var(--surface);">
           <button type="button" id="togglePwBtn" class="auth-pw-eye" aria-label="Passwort anzeigen" title="Passwort anzeigen">👁️</button>
         </div>
+        <div class="auth-code-box">
+          <button type="button" id="toggleCodeBtn" class="auth-code-toggle">Zugangscode einlösen (optional)</button>
+          <div id="authCodeField" class="auth-code-field" hidden>
+            <input type="text" id="accessCodeInput" name="accessCode" placeholder="z. B. TELC-B1-XXXX" autocomplete="off">
+            <p class="auth-code-hint" id="accessCodeHint">Schaltet genau das freigegebene Niveau frei (mehrere Codes mit Komma trennen).</p>
+          </div>
+        </div>
         <label class="auth-age-row" id="ageConsentRow">
           <input type="checkbox" id="ageConsentCheck">
           <span id="ageConsentText">Ich bin mindestens 16 Jahre alt (oder habe die Zustimmung meiner Eltern) und akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB</a> &amp; <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
@@ -70,7 +84,6 @@
       <div class="auth-divider"><span data-i18n="login.or">o</span></div>
 
       <div class="auth-alt-actions">
-        <button type="button" id="magicLinkBtn" class="auth-secondary-btn">✉️ Einmal-Link per E-Mail senden</button>
         <button type="button" id="googleBtn" class="auth-google">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.4-1.7 4.1-5.5 4.1-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.9 1.5l2.6-2.6C16.9 3.3 14.7 2.3 12 2.3 6.6 2.3 2.3 6.7 2.3 12s4.3 9.7 9.7 9.7c5.6 0 9.3-3.9 9.3-9.5 0-.6-.1-1.1-.2-1.6H12z"/></svg>
           <span data-i18n="login.google">Continuar con Google</span>
@@ -88,9 +101,6 @@
           <li data-i18n-html="login.li4">Los cupos se renuevan cada medianoche. Registrarte con otro email <b>no</b> suma cupo.</li>
         </ul>
       </div>
-      <div class="auth-test-row">
-        <button type="button" id="quickTestBtn" class="auth-test-link">⚡ 1-Klick Test-Zugang (15 Übungen/Tag)</button>
-      </div>
     </div>
   </main>
 
@@ -106,31 +116,54 @@
     (async () => {
       // Konto erstellen: ZUERST die Selbsteinschätzung (alle Bereiche vom schwächsten zum stärksten), DANN E-Mail/Google. Die Reihenfolge wird vor der Anmeldung gemerkt
       // (nivelo_pending_rank_v1) und vom Konto (cuenta.html) übernommen. «Ich habe ein Konto»: direkt anmelden.
-      const LT = { de: { neu: 'Neu hier', login: 'Ich habe ein Konto', lead: 'Mit E-Mail und Passwort — oder per Einmal-Link.', opt: 'Optional: Stärken & Schwächen für den Startplan wählen', pwLbl: 'Passwort', pwPh: 'Mind. 6 Zeichen', btnNew: 'Konto erstellen', btnLogin: 'Anmelden', forgot: 'Passwort vergessen?', forgotOk: 'Wir haben dir einen Link zum Zurücksetzen des Passworts an deine E-Mail gesendet.', magic: '✉️ Einmal-Link per E-Mail senden', pwErr: 'Bitte ein Passwort mit mindestens 6 Zeichen eingeben.', ageErr: 'Bitte bestätige kurz das Mindestalter (16+) und die Datenschutzhinweise.', ageHtml: 'Ich bin mindestens 16 Jahre alt (oder habe die Zustimmung meiner Eltern) und akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB</a> &amp; <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.', confirmMsg: 'Konto erstellt! Bitte bestätige kurz den Link in deiner E-Mail (oder melde dich direkt an).' },
-                   en: { neu: 'New here', login: 'I have an account', lead: 'With email and password — or a one-time login link.', opt: 'Optional: choose strengths & focus areas for your plan', pwLbl: 'Password', pwPh: 'At least 6 characters', btnNew: 'Create account', btnLogin: 'Log in', forgot: 'Forgot password?', forgotOk: 'We sent a password reset link to your email.', magic: '✉️ Send me a one-time login link', pwErr: 'Please enter a password with at least 6 characters.', ageErr: 'Please confirm you are at least 16 (or have parental consent) and accept the terms.', ageHtml: 'I am at least 16 years old (or have parental consent) and accept the <a href="agb.html" target="_blank" rel="noopener">Terms</a> &amp; <a href="datenschutz.html" target="_blank" rel="noopener">Privacy Policy</a>.', confirmMsg: 'Account created! Please check your email to confirm (if required) and log in.' },
-                   es: { neu: 'Soy nuevo', login: 'Ya tengo cuenta', lead: 'Con tu email y contraseña — o con un enlace de acceso.', opt: 'Opcional: elegir fortalezas y áreas de enfoque', pwLbl: 'Contraseña', pwPh: 'Mínimo 6 caracteres', btnNew: 'Crear cuenta', btnLogin: 'Iniciar sesión', forgot: '¿Olvidaste tu contraseña?', forgotOk: 'Te enviamos un enlace a tu email para restablecer tu contraseña.', magic: '✉️ Enviarme enlace por email', pwErr: 'Ingresá una contraseña de al menos 6 caracteres.', ageErr: 'Confirmá la edad mínima (16+) y los términos de privacidad.', ageHtml: 'Tengo al menos 16 años (o autorización de mis padres) y acepto los <a href="agb.html" target="_blank" rel="noopener">Términos</a> y la <a href="datenschutz.html" target="_blank" rel="noopener">Privacidad</a>.', confirmMsg: '¡Cuenta creada! Revisá tu email si pide confirmación e iniciá sesión.' },
-                   fr: { neu: 'Nouveau ici', login: 'J’ai déjà un compte', lead: 'Avec e-mail et mot de passe — ou par lien unique.', opt: 'Optionnel : choisir vos points forts et priorités', pwLbl: 'Mot de passe', pwPh: '6 caractères min.', btnNew: 'Créer un compte', btnLogin: 'Se connecter', forgot: 'Mot de passe oublié ?', forgotOk: 'Un lien de réinitialisation a été envoyé à votre e-mail.', magic: '✉️ Envoyer un lien par e-mail', pwErr: 'Veuillez saisir un mot de passe d’au moins 6 caractères.', ageErr: 'Veuillez confirmer votre âge (16+) et les conditions.', ageHtml: 'J’ai au moins 16 ans (ou l’accord parental) et j’accepte les <a href="agb.html" target="_blank" rel="noopener">CGU</a> &amp; la <a href="datenschutz.html" target="_blank" rel="noopener">Confidentialité</a>.', confirmMsg: 'Compte créé ! Vérifiez votre e-mail si une confirmation est demandée.' },
-                   tr: { neu: 'Yeni kullanıcı', login: 'Hesabım var', lead: 'E-posta ve şifreyle — veya tek kullanımlık bağlantıyla.', opt: 'İsteğe bağlı: çalışma planı için odak alanlarını seç', pwLbl: 'Şifre', pwPh: 'En az 6 karakter', btnNew: 'Hesap oluştur', btnLogin: 'Giriş yap', forgot: 'Şifremi unuttum?', forgotOk: 'Şifre sıfırlama bağlantısı e-postana gönderildi.', magic: '✉️ Tek kullanımlık bağlantı gönder', pwErr: 'Lütfen en az 6 karakterli bir şifre girin.', ageErr: 'Lütfen en az 16 yaşında olduğunuzu ve gizlilik şartlarını onaylayın.', ageHtml: 'En az 16 yaşındayım (veya veli onayım var) ve <a href="agb.html" target="_blank" rel="noopener">Koşulları</a> &amp; <a href="datenschutz.html" target="_blank" rel="noopener">Gizliliği</a> kabul ediyorum.', confirmMsg: 'Hesap oluşturuldu!' },
-                   pl: { neu: 'Nowy tutaj', login: 'Mam już konto', lead: 'E-mailem i hasłem — lub jednorazowym linkiem.', opt: 'Opcjonalnie: wybierz mocne strony do planu nauki', pwLbl: 'Hasło', pwPh: 'Min. 6 znaków', btnNew: 'Utwórz konto', btnLogin: 'Zaloguj się', forgot: 'Nie pamiętasz hasła?', forgotOk: 'Wysłaliśmy link do resetu hasła na Twój e-mail.', magic: '✉️ Wyślij jednorazowy link e-mailem', pwErr: 'Wpisz hasło o długości co najmniej 6 znaków.', ageErr: 'Potwierdź minimalny wiek (16+) i politykę prywatności.', ageHtml: 'Mam co najmniej 16 lat (lub zgodę rodziców) i akceptuję <a href="agb.html" target="_blank" rel="noopener">Regulamin</a> i <a href="datenschutz.html" target="_blank" rel="noopener">Prywatność</a>.', confirmMsg: 'Konto utworzone!' },
-                   hi: { neu: 'यहाँ नए हैं', login: 'मेरा खाता है', lead: 'ईमेल और पासवर्ड से — या वन-टाइम लिंक से।', opt: 'वैकल्पिक: अध्ययन योजना के लिए मुख्य विषय चुनें', pwLbl: 'पासवर्ड', pwPh: 'कम से कम 6 अक्षर', btnNew: 'खाता बनाएँ', btnLogin: 'लॉग इन करें', forgot: 'पासवर्ड भूल गए?', forgotOk: 'पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।', magic: '✉️ ईमेल से वन-टाइम लिंक भेजें', pwErr: 'कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।', ageErr: 'कृपया न्यूनतम आयु (16+) और गोपनीयता शर्तों की पुष्टि करें।', ageHtml: 'मैं कम से कम 16 वर्ष का हूँ (या माता-पिता की सहमति है) और <a href="agb.html" target="_blank" rel="noopener">शर्तें</a> एवं <a href="datenschutz.html" target="_blank" rel="noopener">गोपनीयता</a> स्वीकार करता हूँ।', confirmMsg: 'खाता बन गया!' } };
+      const LT = { de: { neu: 'Neu hier', login: 'Ich habe ein Konto', lead: 'Mit E-Mail und Passwort — oder direkt mit Google.', pwLbl: 'Passwort', pwPh: 'Mind. 6 Zeichen', btnNew: 'Konto erstellen', btnLogin: 'Anmelden', forgot: 'Passwort vergessen?', forgotOk: 'Wir haben dir einen Link zum Zurücksetzen des Passworts an deine E-Mail gesendet.', codeToggle: 'Zugangscode einlösen (optional)', codeHint: 'Schaltet genau das freigegebene Niveau frei (mehrere Codes mit Komma trennen).', pwErr: 'Bitte ein Passwort mit mindestens 6 Zeichen eingeben.', ageErr: 'Bitte bestätige kurz das Mindestalter (16+) und die Datenschutzhinweise.', ageHtml: 'Ich bin mindestens 16 Jahre alt (oder habe die Zustimmung meiner Eltern) und akzeptiere die <a href="agb.html" target="_blank" rel="noopener">AGB</a> &amp; <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.', confirmMsg: 'Konto erstellt! Bitte bestätige kurz den Link in deiner E-Mail (oder melde dich direkt an).' },
+                   en: { neu: 'New here', login: 'I have an account', lead: 'With email and password — or continue with Google.', pwLbl: 'Password', pwPh: 'At least 6 characters', btnNew: 'Create account', btnLogin: 'Log in', forgot: 'Forgot password?', forgotOk: 'We sent a password reset link to your email.', codeToggle: 'Redeem access code (optional)', codeHint: 'Unlocks only the assigned level (separate multiple codes with commas).', pwErr: 'Please enter a password with at least 6 characters.', ageErr: 'Please confirm you are at least 16 (or have parental consent) and accept the terms.', ageHtml: 'I am at least 16 years old (or have parental consent) and accept the <a href="agb.html" target="_blank" rel="noopener">Terms</a> &amp; <a href="datenschutz.html" target="_blank" rel="noopener">Privacy Policy</a>.', confirmMsg: 'Account created! Please check your email to confirm (if required) and log in.' },
+                   es: { neu: 'Soy nuevo', login: 'Ya tengo cuenta', lead: 'Con tu email y contraseña — o directamente con Google.', pwLbl: 'Contraseña', pwPh: 'Mínimo 6 caracteres', btnNew: 'Crear cuenta', btnLogin: 'Iniciar sesión', forgot: '¿Olvidaste tu contraseña?', forgotOk: 'Te enviamos un enlace a tu email para restablecer tu contraseña.', codeToggle: 'Tengo un código de acceso (opcional)', codeHint: 'Habilita solo el nivel asignado (separá varios códigos con coma).', pwErr: 'Ingresá una contraseña de al menos 6 caracteres.', ageErr: 'Confirmá la edad mínima (16+) y los términos de privacidad.', ageHtml: 'Tengo al menos 16 años (o autorización de mis padres) y acepto los <a href="agb.html" target="_blank" rel="noopener">Términos</a> y la <a href="datenschutz.html" target="_blank" rel="noopener">Privacidad</a>.', confirmMsg: '¡Cuenta creada! Revisá tu email si pide confirmación e iniciá sesión.' },
+                   fr: { neu: 'Nouveau ici', login: 'J’ai déjà un compte', lead: 'Avec e-mail et mot de passe — ou avec Google.', pwLbl: 'Mot de passe', pwPh: '6 caractères min.', btnNew: 'Créer un compte', btnLogin: 'Se connecter', forgot: 'Mot de passe oublié ?', forgotOk: 'Un lien de réinitialisation a été envoyé à votre e-mail.', codeToggle: 'Utiliser un code d’accès (optionnel)', codeHint: 'Débloque uniquement le niveau attribué (séparez plusieurs codes par une virgule).', pwErr: 'Veuillez saisir un mot de passe d’au moins 6 caractères.', ageErr: 'Veuillez confirmer votre âge (16+) et les conditions.', ageHtml: 'J’ai au moins 16 ans (ou l’accord parental) et j’accepte les <a href="agb.html" target="_blank" rel="noopener">CGU</a> &amp; la <a href="datenschutz.html" target="_blank" rel="noopener">Confidentialité</a>.', confirmMsg: 'Compte créé ! Vérifiez votre e-mail si une confirmation est demandée.' },
+                   tr: { neu: 'Yeni kullanıcı', login: 'Hesabım var', lead: 'E-posta ve şifreyle — veya Google ile devam et.', pwLbl: 'Şifre', pwPh: 'En az 6 karakter', btnNew: 'Hesap oluştur', btnLogin: 'Giriş yap', forgot: 'Şifremi unuttum?', forgotOk: 'Şifre sıfırlama bağlantısı e-postana gönderildi.', codeToggle: 'Erişim kodu kullan (isteğe bağlı)', codeHint: 'Yalnızca tanımlı seviyeyi açar (birden fazla kodu virgülle ayır).', pwErr: 'Lütfen en az 6 karakterli bir şifre girin.', ageErr: 'Lütfen en az 16 yaşında olduğunuzu ve gizlilik şartlarını onaylayın.', ageHtml: 'En az 16 yaşındayım (veya veli onayım var) ve <a href="agb.html" target="_blank" rel="noopener">Koşulları</a> &amp; <a href="datenschutz.html" target="_blank" rel="noopener">Gizliliği</a> kabul ediyorum.', confirmMsg: 'Hesap oluşturuldu!' },
+                   pl: { neu: 'Nowy tutaj', login: 'Mam już konto', lead: 'E-mailem i hasłem — lub przez Google.', pwLbl: 'Hasło', pwPh: 'Min. 6 znaków', btnNew: 'Utwórz konto', btnLogin: 'Zaloguj się', forgot: 'Nie pamiętasz hasła?', forgotOk: 'Wysłaliśmy link do resetu hasła na Twój e-mail.', codeToggle: 'Mam kod dostępu (opcjonalnie)', codeHint: 'Odblokowuje tylko przypisany poziom (rozdziel kody przecinkiem).', pwErr: 'Wpisz hasło o długości co najmniej 6 znaków.', ageErr: 'Potwierdź minimalny wiek (16+) i politykę prywatności.', ageHtml: 'Mam co najmniej 16 lat (lub zgodę rodziców) i akceptuję <a href="agb.html" target="_blank" rel="noopener">Regulamin</a> i <a href="datenschutz.html" target="_blank" rel="noopener">Prywatność</a>.', confirmMsg: 'Konto utworzone!' },
+                   hi: { neu: 'यहाँ नए हैं', login: 'मेरा खाता है', lead: 'ईमेल और पासवर्ड से — या Google से जारी रखें।', pwLbl: 'पासवर्ड', pwPh: 'कम से कम 6 अक्षर', btnNew: 'खाता बनाएँ', btnLogin: 'लॉग इन करें', forgot: 'पासवर्ड भूल गए?', forgotOk: 'पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।', codeToggle: 'एक्सेस कोड दर्ज करें (वैकल्पिक)', codeHint: 'केवल निर्धारित स्तर को अनलॉक करता है।', pwErr: 'कम से कम 6 अक्षरों का पासवर्ड दर्ज करें।', ageErr: 'कृपया न्यूनतम आयु (16+) और गोपनीयता शर्तों की पुष्टि करें।', ageHtml: 'मैं कम से कम 16 वर्ष का हूँ (या माता-पिता की सहमति है) और <a href="agb.html" target="_blank" rel="noopener">शर्तें</a> एवं <a href="datenschutz.html" target="_blank" rel="noopener">गोपनीयता</a> स्वीकार करता हूँ।', confirmMsg: 'खाता बन गया!' } };
       const lt = () => LT[I18n.getLang()] || LT.en;
       let mode = 'new';
+      function savePendingCodes() {
+        const raw = (document.getElementById('accessCodeInput').value || '').trim();
+        if (!raw) return;
+        const codes = raw.split(/[\s,;]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+        if (codes.length) {
+          try { localStorage.setItem('dexamio_pending_codes_v1', JSON.stringify(codes)); } catch (e) {}
+        }
+      }
       function drawAuth() {
         const x = lt(), step2 = document.getElementById('authStep2'), label = document.getElementById('authStep2Label');
         if (window.I18n && I18n.t && I18n.t('login.title') !== 'login.title') document.title = I18n.t('login.title');
         document.querySelectorAll('#authTabs button').forEach(b => { b.textContent = b.dataset.mode === 'new' ? x.neu : x.login; b.className = b.dataset.mode === mode ? 'on' : ''; b.setAttribute('aria-selected', b.dataset.mode === mode ? 'true' : 'false'); });
-        const pwLbl = document.getElementById('passwordLabel'), pwIn = document.getElementById('password'), subBtn = document.getElementById('authSubmitBtn'), magicBtn = document.getElementById('magicLinkBtn'), leadEl = document.getElementById('authLead'), forgotBtn = document.getElementById('forgotPwBtn'), ageRow = document.getElementById('ageConsentRow'), ageTxt = document.getElementById('ageConsentText');
+        const pwLbl = document.getElementById('passwordLabel'), pwIn = document.getElementById('password'), subBtn = document.getElementById('authSubmitBtn'), leadEl = document.getElementById('authLead'), forgotBtn = document.getElementById('forgotPwBtn'), ageRow = document.getElementById('ageConsentRow'), ageTxt = document.getElementById('ageConsentText'), codeTgl = document.getElementById('toggleCodeBtn'), codeHint = document.getElementById('accessCodeHint');
         if (leadEl && x.lead) leadEl.textContent = x.lead;
         if (forgotBtn) { forgotBtn.textContent = x.forgot; forgotBtn.hidden = mode !== 'login'; }
         if (ageRow) ageRow.hidden = mode !== 'new';
         if (ageTxt && x.ageHtml) ageTxt.innerHTML = x.ageHtml;
+        if (codeTgl && x.codeToggle) codeTgl.textContent = x.codeToggle;
+        if (codeHint && x.codeHint) codeHint.textContent = x.codeHint;
         if (pwLbl) pwLbl.textContent = x.pwLbl;
         if (pwIn) { pwIn.placeholder = x.pwPh; pwIn.autocomplete = mode === 'new' ? 'new-password' : 'current-password'; }
         if (subBtn) subBtn.textContent = mode === 'new' ? x.btnNew : x.btnLogin;
-        if (magicBtn) magicBtn.textContent = x.magic;
         step2.hidden = false; label.hidden = true;
       }
       document.getElementById('authTabs').addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (b) { mode = b.dataset.mode; drawAuth(); } });
+      document.getElementById('toggleCodeBtn').addEventListener('click', () => {
+        const f = document.getElementById('authCodeField');
+        f.hidden = !f.hidden;
+        if (!f.hidden) document.getElementById('accessCodeInput').focus();
+      });
+      // Pre-fill code if passed via ?zugang=TELC-B1-XXXX or ?ac=TELC-B1-XXXX (avoid ?code= which Supabase OAuth PKCE uses)
+      try {
+        const qp = new URLSearchParams(window.location.search);
+        const urlCode = qp.get('zugang') || qp.get('ac');
+        if (urlCode) {
+          document.getElementById('accessCodeInput').value = urlCode.trim().toUpperCase();
+          document.getElementById('authCodeField').hidden = false;
+        }
+      } catch (e) {}
       document.addEventListener('i18n:applied', drawAuth);
       drawAuth();
 
@@ -146,6 +179,7 @@
         if (password.length < 6) { show(x.pwErr, 'err'); return; }
         const ageChk = document.getElementById('ageConsentCheck');
         if (mode === 'new' && ageChk && !ageChk.checked) { show(x.ageErr, 'err'); return; }
+        savePendingCodes();
         if (window.track) window.track('signup_sent', { method: mode === 'new' ? 'password_signup' : 'password_login' });
         const r = mode === 'new' ? await Auth.signupPassword(email, password) : await Auth.loginPassword(email, password);
         if (r.demo || r.session || (r.ok && mode === 'login')) { window.location.href = 'cuenta.html'; return; }
@@ -169,27 +203,8 @@
         else show((r.error && r.error.message) || I18n.t('login.err.sendfail'), 'err');
       });
 
-      document.getElementById('magicLinkBtn').addEventListener('click', async () => {
-        const email = document.getElementById('email').value.trim();
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { show(I18n.t('login.err.invalid'), 'err'); return; }
-        if (window.track) window.track('signup_sent', { method: 'email' });
-        const r = await Auth.loginEmail(email);
-        if (r.demo) { window.location.href = 'cuenta.html'; return; }
-        if (r.ok) show(I18n.t('login.ok.sent'), 'ok');
-        else show((r.error && r.error.message) || I18n.t('login.err.sendfail'), 'err');
-      });
-
-      document.getElementById('quickTestBtn').addEventListener('click', async () => {
-        const testEmail = 'tester@dexamio.app', testPw = 'DexamioTest2026!';
-        let r = await Auth.loginPassword(testEmail, testPw);
-        if (!r.ok && !r.demo) {
-          r = await Auth.signupPassword(testEmail, testPw);
-        }
-        if (r.demo || r.session || r.ok) { window.location.href = 'cuenta.html'; return; }
-        show((r.error && r.error.message) || I18n.t('login.err.sendfail'), 'err');
-      });
-
       document.getElementById('googleBtn').addEventListener('click', () => {
+        savePendingCodes();
         if (window.track) window.track('signup_sent', { method: 'google' });
         Auth.loginGoogle();
       });

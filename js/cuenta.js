@@ -605,6 +605,23 @@
   (async function init() {
     state = await Auth.init();
     if (!state.user) { window.location.href = 'login.html'; return; }
+    // Vorgemerkte Zugangscodes aus login.html automatisch einlösen (z. B. ?code=TELC-B1-XXXX)
+    try {
+      const pendCodes = JSON.parse(localStorage.getItem('dexamio_pending_codes_v1') || 'null');
+      if (Array.isArray(pendCodes) && pendCodes.length) {
+        localStorage.removeItem('dexamio_pending_codes_v1');
+        const redeemed = [];
+        for (const c of pendCodes) {
+          const res = await Auth.redeemCode(c);
+          if (res && res.ok && res.product) redeemed.push(res.product);
+        }
+        if (redeemed.length) {
+          state = await Auth.init();
+          const l = lang();
+          flash = (l === 'de' ? '✓ Zugang freigeschaltet: ' : l === 'es' ? '✓ Acceso activado: ' : '✓ Access unlocked: ') + redeemed.join(', ');
+        }
+      }
+    } catch (e) {}
     // Reihenfolge, die im Anmeldefenster beim Konto-Erstellen angegeben wurde (js/rank-widget.js, login.html): übernehmen, wenn noch keine gespeichert ist
     try { const pend = JSON.parse(localStorage.getItem('nivelo_pending_rank_v1') || 'null'); if (pend) { if (!getRank() && RankWidget.valid(pend.rank)) setKonto({ rank: pend.rank }); localStorage.removeItem('nivelo_pending_rank_v1'); } } catch (e) { /* ohne Speicher: Abfrage im Konto */ }
     const h = location.hash.replace('#', ''); if (TABS.indexOf(h) >= 0) tab = h;
